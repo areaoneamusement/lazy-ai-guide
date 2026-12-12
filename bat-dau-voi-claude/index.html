@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bắt đầu làm việc với Claude: hướng dẫn miễn phí — Lazy AI Guide</title>
+<meta name="description" content="Hướng dẫn miễn phí cho dân văn phòng: đăng ký Claude Pro, cài Claude Code trên máy tính, cài Claude Duet, giao việc đầu tiên và giữ an toàn dữ liệu.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background-color:#ff90e8;background-image:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#000;line-height:1.65;max-width:100%;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:#000;font-weight:600}
+img{max-width:100%;height:auto}
+.nav{background:#fff;border-bottom:2px solid #000;padding:12px max(20px,calc((100% - 860px)/2 + 20px));display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:10}
+.nav a{color:#000;text-decoration:none;font-size:14px;font-weight:600;padding:4px 10px;border:2px solid transparent;border-radius:4px}
+.nav a:hover{border-color:#000;background:#ff90e8}.nav .brand{color:#000;font-weight:800;font-size:16px;padding-left:0;border-left:0;margin-right:auto}
+.hero{background-color:#ffe600;background-image:none;color:#000;padding:56px 24px 48px;text-align:center;border-bottom:2px solid #000}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:960px;margin:0 auto 16px;color:#000}
+.hero p{color:#000;max-width:680px;margin:0 auto;font-size:17px}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.pill{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:4px 12px;font-size:14px;font-weight:600}
+main{max-width:860px;width:100%;margin:0 auto;padding:40px 20px 80px}
+h2{font-size:clamp(32px,3.5vw,48px);font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:48px 0 14px;color:#000}
+h1,h2,h3{text-wrap:balance}
+h3{font-size:20px;font-weight:800;margin:28px 0 8px;color:#000}
+p,li{font-size:16px}ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+p{margin:8px 0}
+.box{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:18px 20px;margin:20px 0}
+.note{background:#fff3b0}.ok{background:#c9f5d3}.warn{background:#ffc9d1}
+.diagram{font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre;overflow-x:auto;max-width:100%;background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:18px}
+code{font-family:ui-monospace,Menlo,monospace;background:#fff;color:#000;border:1px solid #000;border-radius:4px;padding:0 4px;font-size:14px}
+pre{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:16px;overflow-x:auto;max-width:100%;font-size:13.5px;line-height:1.5;margin:12px 0}
+pre code{background:none;border:0;padding:0;color:inherit}
+table{width:100%;max-width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;background:#fff;color:#000;border:2px solid #000;border-radius:0;box-shadow:4px 4px 0px #000}
+th,td{border:1px solid #000;padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#ff90e8;font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:800;border:2px solid #000;border-radius:4px;padding:1px 6px;white-space:nowrap;color:#000}
+.nguoi{background:#ff90e8;color:#000}.tudong{background:#90d8ff;color:#000}
+figure{margin:20px 0}figure img{display:block;width:100%;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000}
+figcaption{font-size:14px;color:#222;margin-top:10px}
+.cta{display:inline-block;background:#ff6b81;color:#000;text-decoration:none;font-weight:700;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:12px 20px;margin:6px 10px 6px 0;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0px #000}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0px #000}
+.cta.alt{background:#fff;color:#000}
+.small{font-size:14px;color:#222}
+footer{text-align:center;color:#000;font-size:14px;font-weight:600;padding:30px;background:#fff;border-top:2px solid #000}
+@media (max-width:600px){
+.nav{padding:10px 16px;gap:4px 4px}
+.nav a{padding:2px 6px}
+.nav .brand{flex-basis:100%;margin-right:0}
+.nav .brand+a{margin-left:-8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hero{padding:40px 16px 36px}
+main{padding:28px 16px 64px}
+th,td{padding:8px;font-size:14px}
+.tag{white-space:normal}
+}
+</style>
+<!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
+<body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../doi-ai-50k/"><span class="lag-desktop">Bắt đầu: Đội AI 50k</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+
+
+<header class="hero">
+  <h1>Bắt đầu làm việc với Claude</h1>
+  <p>Hướng dẫn miễn phí cho dân văn phòng: đăng ký Claude, cài Claude Code trên máy tính, cài Claude Duet trên điện thoại, rồi giao việc đầu tiên.</p>
+  <div class="pills"><span class="pill">Miễn phí</span><span class="pill">Windows 11 và Mac</span><span class="pill">Cập nhật 12/12/2026</span></div>
+</header>
+<main>
+<p>Bạn cần một gói Claude trả phí (Pro trở lên), cài ứng dụng Claude trên máy tính để có Claude Code, rồi cài Claude Duet trên điện thoại. Làm xong ba việc đó, bạn đã có một trợ lý giúp gom email, nhắc hạn, viết báo cáo lặp lại và sắp xếp file.</p>
+<p>Tài liệu đi theo đúng thứ tự bạn sẽ làm:</p>
+<ol>
+<li><a href="#phan-1">Đăng ký gói Claude có Claude Code và cài trên máy tính.</a></li>
+<li><a href="#phan-2">Cài Claude Duet để Claude theo dõi việc giúp bạn mỗi ngày.</a></li>
+<li><a href="#phan-3">Cách giao việc cho Claude để ra kết quả tốt.</a></li>
+<li><a href="#khi-da-quen">Khi đã quen: bảo mật, cấp dữ liệu và cách nâng cấp môi trường làm việc.</a></li>
+</ol>
+<p>Các hướng dẫn được viết cho máy Windows 11, vì đa số người đăng ký dùng máy này. Máy Mac làm gần như giống hệt, chỗ nào khác sẽ ghi rõ.</p>
+<div class="box note">
+<p><strong>Hướng dẫn cài đặt và setup môi trường làm việc là miễn phí.</strong> Bạn tự cài theo tài liệu này để làm việc được với Claude ngay. Có gì vướng khi cài, bạn nhắn lại ngay ở nơi đã nhận tài liệu (Instagram, Facebook hoặc Threads).</p>
+<p>Trong lúc làm quen, chỉ giao cho Claude dữ liệu không nhạy cảm hoặc dữ liệu mẫu. Khi đã quen và muốn được kèm riêng về bảo mật, cấp dữ liệu và nâng cấp môi trường, bạn nhắn Zalo 0855202558 để tư vấn gói coaching ở <a href="#phan-4">Phần 4</a>. Zalo chỉ dành cho phần tư vấn chuyên sâu, trả phí.</p>
+</div>
+
+<h2 id="phan-1">Phần 1. Đăng ký và cài Claude có Claude Code</h2>
+<p>Gói Claude Pro là gói rẻ nhất có Claude Code: 20 USD mỗi tháng, hoặc 200 USD nếu trả trước cả năm (tương đương 17 USD mỗi tháng). Gói miễn phí không có Claude Code. Việt Nam nằm trong danh sách quốc gia Anthropic hỗ trợ, nên bạn đăng ký trực tiếp bằng thẻ của mình.</p>
+<h3>Chọn gói</h3>
+<table>
+<tr><th>Gói</th><th>Giá niêm yết</th><th>Có Claude Code</th><th>Có Claude Duet</th><th>Hợp với ai</th></tr>
+<tr><td>Free</td><td>0 USD</td><td>Không</td><td>Không</td><td>Chỉ để thử chat</td></tr>
+<tr><td>Pro</td><td>20 USD/tháng, hoặc 200 USD/năm</td><td>Có</td><td>Có</td><td>Hầu hết dân văn phòng mới bắt đầu</td></tr>
+<tr><td>Max</td><td>Từ 100 USD/tháng</td><td>Có</td><td>Có</td><td>Người dùng nặng mỗi ngày, hay chạm giới hạn của Pro</td></tr>
+</table>
+<p>Giá trên là giá niêm yết bằng USD trên trang của Claude. Số tiền trừ vào thẻ có thể chênh vì tỷ giá, phí thẻ hoặc thuế. Lời khuyên: bắt đầu với Pro theo tháng, dùng thử vài tuần rồi mới tính chuyện trả năm hay lên Max.</p>
+<h3>Bước 1: Tạo tài khoản và nâng cấp</h3>
+<ol>
+<li>Vào <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> và đăng ký bằng email hoặc tài khoản Google.</li>
+<li>Vào trang <a href="https://claude.ai/upgrade" target="_blank" rel="noopener">nâng cấp gói</a>, chọn Pro, nhập thẻ có thanh toán quốc tế.</li>
+<li>Sau khi thanh toán xong, mở phần Settings của claude.ai và kiểm tra tài khoản đã ở gói Pro.</li>
+</ol>
+<h3>Bước 2: Cài ứng dụng Claude trên máy tính (cách dễ nhất, không cần gõ lệnh)</h3>
+<p>Ứng dụng Claude trên máy tính đã có sẵn Claude Code trong thẻ <strong>Code</strong>, nên bạn không phải cài thêm gì khác.</p>
+<ol>
+<li>Tải ứng dụng ở <a href="https://claude.com/download" target="_blank" rel="noopener">trang tải Claude</a>, chọn bản Windows (hoặc macOS nếu bạn dùng Mac).</li>
+<li>Chạy file vừa tải, cài như phần mềm thường.</li>
+<li>Mở Claude từ menu Start, đăng nhập đúng tài khoản đã mua Pro.</li>
+<li>Bấm thẻ <strong>Code</strong> ở đầu thanh bên trái. Nếu thanh chỉ hiện biểu tượng, rê chuột lên để xem tên.</li>
+<li>Ở dòng dưới ô nhập, chọn môi trường <strong>Local</strong>, rồi bấm <strong>Open folder…</strong> và chọn một thư mục làm việc. Nên chọn một thư mục nhỏ, ví dụ thư mục báo cáo tuần, để thử trước.</li>
+<li>Gõ thử một yêu cầu, ví dụ: "Đọc các file trong thư mục này và liệt kê file nào có vẻ là bản mới nhất của từng báo cáo."</li>
+</ol>
+<p>Nếu sau khi bấm <strong>Code</strong> mà hiện lời mời nâng cấp, nghĩa là tài khoản đang đăng nhập chưa có gói trả phí. Hãy kiểm tra lại email đăng nhập.</p>
+<h3>Chọn mức để Claude tự làm</h3>
+<p>Ở dòng dưới ô nhập có chế độ quyền. Người mới nên để <strong>Manual</strong>: Claude sẽ hỏi trước mỗi lần sửa file hoặc chạy lệnh, bạn bấm đồng ý hay từ chối. Khi đã quen, bạn có thể chuyển sang <strong>Accept edits</strong> để Claude tự sửa file và bạn xem lại sau.</p>
+<h3>Cách thứ hai: cài Claude Code bằng dòng lệnh (cho ai đã quen gõ lệnh)</h3>
+<p>Bỏ qua phần này nếu bạn đã dùng ứng dụng ở Bước 2. Trên Windows, mở PowerShell (không cần quyền Administrator) và dán lệnh sau:</p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>Trên Mac, mở Terminal và dán:</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Cài xong, mở cửa sổ mới, gõ <code>claude --version</code> để kiểm tra, rồi gõ <code>claude</code> và đăng nhập theo trình duyệt bằng tài khoản Pro. Yêu cầu máy: Windows 10 bản 1809 trở lên hoặc macOS 13 trở lên, RAM từ 4 GB.</p>
+
+<h2 id="phan-2">Phần 2. Cài thêm Claude Duet</h2>
+<p>Claude Duet là ứng dụng để Claude chủ động theo dõi việc giúp bạn: mỗi sáng gửi bản tóm tắt, trong ngày nhắc khi có việc cần bạn, và làm các việc dài trong lúc bạn bận. Duet dùng chung gói Pro bạn vừa mua, không tốn thêm tiền, và đã mở cho người dùng ở Việt Nam.</p>
+<h3>Bước 1: Tải ứng dụng</h3>
+<ol>
+<li>Vào <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">trang Claude Duet</a> và tải bản cho iPhone hoặc Android. Có cả bản cho Mac.</li>
+<li>Trên máy tính Windows, dùng bản web tại <a href="https://claude.ai/duet" target="_blank" rel="noopener">claude.ai/duet</a>.</li>
+<li>Đăng nhập đúng tài khoản Claude đã mua Pro.</li>
+</ol>
+<p>Duet mở theo quốc gia của thẻ thanh toán gói Claude. Thẻ phát hành ở Việt Nam dùng được. Nếu không thấy Duet, hãy kiểm tra tài khoản đang ở gói trả phí.</p>
+<h3>Bước 2: Kết nối ứng dụng hằng ngày</h3>
+<p>Duet hỏi bạn muốn kết nối gì. Nên kết nối trước ba thứ: email (Gmail hoặc Outlook), lịch, và nơi lưu file (Google Drive hoặc OneDrive). Những ứng dụng bạn đã kết nối với Claude trước đó sẽ tự có trong Duet.</p>
+<p>Chỉ kết nối tài khoản công việc khi công ty bạn cho phép dùng AI với dữ liệu đó. Nếu chưa chắc, bắt đầu với email và lịch cá nhân.</p>
+<h3>Bước 3: Giao việc đầu tiên</h3>
+<p>Nhắn cho Duet như nhắn cho một trợ lý. Ví dụ:</p>
+<ul>
+<li>"Xem email tuần này, liệt kê những việc mình đã hứa với người khác mà chưa làm."</li>
+<li>"Mỗi sáng thứ Hai, nhắc mình các hạn chót trong tuần."</li>
+<li>"Tóm tắt các email chưa đọc từ sếp và khách hàng, việc nào cần trả lời hôm nay."</li>
+</ul>
+<h3>Những điều nên biết</h3>
+<ul>
+<li>Duet hỏi trước khi gửi email, nhắn tin hay đặt lịch thay bạn. Bạn xem bản nháp rồi mới bấm gửi.</li>
+<li>Duet dùng chung giới hạn sử dụng với Claude và Claude Code. Bản tóm tắt buổi sáng và các lần kiểm tra trong ngày cũng tính vào giới hạn hằng tuần.</li>
+<li>Khi hết giới hạn, bản tóm tắt buổi sáng và lời nhắc sẽ tạm dừng tới khi giới hạn được làm mới.</li>
+<li>Duet có thể làm việc cùng Claude Code, ví dụ mở một phiên làm việc trên máy tính, nhưng sẽ hỏi bạn trước.</li>
+</ul>
+
+<h2 id="phan-3">Phần 3. Cách làm việc với Claude</h2>
+<p>Giao việc cho Claude như giao cho một nhân viên mới giỏi nhưng chưa biết gì về công ty bạn: nói rõ mục tiêu, đưa đủ tài liệu, và xem lại kết quả trước khi dùng. Ba thói quen dưới đây giúp kết quả tốt lên rõ rệt.</p>
+<h3>Ba thói quen nên có</h3>
+<ol>
+<li><strong>Nói kết quả bạn muốn, không chỉ nói việc.</strong> Thay vì "tóm tắt email", hãy viết "tóm tắt email tuần này thành danh sách việc cần làm, việc gấp lên đầu, mỗi việc một dòng kèm hạn".</li>
+<li><strong>Đưa đủ bối cảnh.</strong> Kéo file vào, mở đúng thư mục, hoặc dán mẫu báo cáo cũ. Claude làm theo mẫu tốt hơn nhiều so với tự đoán.</li>
+<li><strong>Sửa ngay trong cuộc trò chuyện.</strong> Nếu kết quả chưa đúng, nói chỗ sai và cách muốn sửa, Claude sẽ làm lại. Khi đã ưng một cách làm, hãy nhờ Claude ghi nhớ để lần sau khỏi dặn lại.</li>
+</ol>
+<h3>Dùng công cụ nào cho việc nào</h3>
+<table>
+<tr><th>Việc</th><th>Dùng</th><th>Ví dụ câu giao việc</th></tr>
+<tr><td>Email dồn, sót việc</td><td>Duet</td><td>"Mỗi sáng tóm tắt email cần mình trả lời, soạn sẵn nháp cho 3 email gấp nhất."</td></tr>
+<tr><td>Quên hạn, quên việc đã hứa</td><td>Duet</td><td>"Xem email và lịch, liệt kê việc mình đã hứa mà chưa xong, nhắc mình trước hạn 1 ngày."</td></tr>
+<tr><td>Báo cáo lặp lại hằng tuần</td><td>Claude Code</td><td>"Đây là báo cáo tuần trước và số liệu tuần này. Làm báo cáo tuần này theo đúng mẫu cũ."</td></tr>
+<tr><td>Tìm file lâu, nhiều bản final</td><td>Claude Code</td><td>"Rà thư mục này, gom các bản trùng, đề xuất giữ bản nào và đặt tên lại theo ngày."</td></tr>
+<tr><td>Ghi chú rải rác</td><td>Claude Code</td><td>"Gom các file ghi chú trong thư mục này thành một file, chia theo dự án."</td></tr>
+<tr><td>Theo dõi số liệu trong Excel</td><td>Claude Code</td><td>"Đọc file xuất kho tháng này, cho mình biết mặt hàng nào sắp hết và mặt hàng nào xuất bất thường."</td></tr>
+<tr><td>Viết bài, kịch bản nội dung</td><td>Claude hoặc Claude Code</td><td>"Viết 5 ý tưởng bài đăng cho tuần sau, giọng văn giống các bài trong thư mục này."</td></tr>
+</table>
+<p>Quy tắc ngắn: việc cần theo dõi theo thời gian (email, lịch, lời nhắc) giao cho Duet. Việc làm trên file trong máy (báo cáo, Excel, sắp xếp thư mục) mở Claude Code và chọn đúng thư mục.</p>
+<h3>Giữ an toàn dữ liệu</h3>
+<ul>
+<li>Chỉ đưa vào Claude dữ liệu công việc khi công ty bạn cho phép dùng AI.</li>
+<li>Không dán mật khẩu, số thẻ hay mã OTP vào cuộc trò chuyện.</li>
+<li>Với Claude Code, để chế độ Manual cho tới khi bạn hiểu rõ Claude sẽ làm gì với file. Sao lưu thư mục quan trọng trước khi nhờ Claude đổi tên hoặc gộp file hàng loạt.</li>
+<li>Luôn đọc lại email, báo cáo do Claude soạn trước khi gửi đi.</li>
+</ul>
+
+<h2 id="khi-da-quen">Khi đã quen: dữ liệu của bạn thuộc cấp nào?</h2>
+<p>Câu trả lời quyết định cách bạn dùng Claude Code. Dữ liệu chia 3 cấp. Cấp 1 là dữ liệu được lên cloud: làm toàn bộ trên GitHub. Cấp 2 là dữ liệu khách hàng cần bảo mật: chạy trên máy của bạn và điều khiển từ xa. Cấp 3 là dữ liệu không được gửi ra ngoài: phải có hệ server và AI chạy local riêng, không dùng Claude cho dữ liệu đó.</p>
+<p>Khi bạn muốn đưa dữ liệu thật vào làm, mình sẽ hỏi vài câu để xếp cấp. Bạn có thể hỏi công ty trước: <strong>dữ liệu mình muốn AI xử lý có được lưu trên cloud không, và có được gửi ra ngoài công ty để AI đọc không?</strong> Nếu chưa chắc, chỉ làm với dữ liệu mẫu cho tới khi hỏi rõ.</p>
+<table>
+<tr><th></th><th>Cấp 1: cloud (GitHub)</th><th>Cấp 2: chạy trên máy, điều khiển từ xa</th></tr>
+<tr><td>Hợp với</td><td>Dữ liệu được phép lên cloud</td><td>Dữ liệu khách hàng cần bảo mật</td></tr>
+<tr><td>File nằm ở đâu</td><td>Kho GitHub riêng tư của bạn, Claude làm việc trên máy ảo của Anthropic</td><td>Trên máy tính của bạn</td></tr>
+<tr><td>Có cần GitHub</td><td>Có</td><td>Không</td></tr>
+<tr><td>Tắt máy thì sao</td><td>Claude vẫn làm tiếp</td><td>Phiên làm việc dừng cho tới khi bật lại máy và ứng dụng</td></tr>
+<tr><td>Giao việc từ</td><td>claude.ai/code, ứng dụng Claude trên điện thoại hoặc máy tính</td><td>ứng dụng Claude trên máy tính, rồi theo dõi tiếp trên điện thoại hoặc trình duyệt</td></tr>
+</table>
+<p>Ở cấp 1 và cấp 2, nội dung Claude đọc để xử lý vẫn được gửi tới Anthropic qua kết nối mã hoá. Khác biệt là nơi lưu file và nơi Claude chạy lệnh. Với cấp 2, nên tắt quyền dùng dữ liệu để huấn luyện mô hình trong Privacy Settings của tài khoản Claude: tắt thì dữ liệu được giữ 30 ngày, bật thì giữ 5 năm.</p>
+<h3>Cấp 1: làm toàn bộ trên GitHub</h3>
+<ol>
+<li>Tạo tài khoản GitHub, rồi tạo một kho (repository) <strong>Private</strong> có file README cho công việc của bạn.</li>
+<li>Vào <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>, đăng nhập tài khoản Claude Pro, làm theo lời nhắc để kết nối GitHub.</li>
+<li>Cài <a href="https://github.com/apps/claude/installations/new" target="_blank" rel="noopener">ứng dụng Claude cho GitHub</a> vào kho riêng tư đó. Không cài thì Claude không thấy kho riêng tư.</li>
+<li>Chọn kho ở ô bên dưới khung nhập, chọn chế độ <strong>Plan</strong> để Claude trình bày cách làm trước khi sửa file, rồi mô tả việc cần làm.</li>
+<li>Xong việc, Claude đẩy thay đổi lên một nhánh riêng để bạn xem lại trước khi gộp vào.</li>
+</ol>
+<p>Mỗi việc chạy trong một máy ảo riêng, dùng chung giới hạn của gói Pro, không tốn thêm tiền máy ảo.</p>
+<h3>Cấp 2: chạy trên máy và điều khiển từ xa</h3>
+<ol>
+<li>Mở ứng dụng Claude trên máy tính, vào thẻ <strong>Code</strong>, chọn môi trường <strong>Local</strong> và thư mục làm việc như Phần 1.</li>
+<li>Trong ô nhập, gõ <code>/remote-control</code> rồi chọn <strong>Enable Remote Control</strong> ở lần đầu.</li>
+<li>Trên điện thoại, mở ứng dụng Claude (hoặc vào claude.ai/code trên trình duyệt), tìm phiên làm việc trong danh sách và giao việc tiếp từ đó.</li>
+<li>Để máy tính luôn bật và giữ ứng dụng Claude mở trong lúc làm. Muốn ngắt kết nối, gõ lại <code>/remote-control</code>.</li>
+</ol>
+<p>File và lệnh vẫn chạy trên máy của bạn. Máy chỉ gửi kết nối ra ngoài qua đường mã hoá, không mở cổng nào cho bên ngoài vào. Để chặt hơn, bạn có thể bật <strong>Require trusted devices</strong> trong phần cài đặt tài khoản, khi đó chỉ thiết bị đã xác minh mới điều khiển được phiên làm việc.</p>
+<h3>Cấp 3: server và AI chạy local riêng</h3>
+<p>Dữ liệu không được gửi ra ngoài thì không dùng Claude cho dữ liệu đó. Bạn cần một hệ server và AI chạy local riêng trong công ty, tức là máy chủ đủ mạnh để chạy mô hình AI tại chỗ, phần mềm chạy mô hình, và người quản trị hệ thống. Claude vẫn dùng được cho những việc không đụng tới dữ liệu này.</p>
+
+<h2 id="phan-4">Phần 4. Gói coaching theo công việc của bạn</h2>
+<p>Hướng dẫn cài đặt và setup là miễn phí. Khi đã quen làm việc với Claude, nếu muốn có người kèm thêm, gói custom theo từng công việc được đăng ký riêng, giá <strong>2.000.000 đồng cho 1 tháng</strong>, mỗi tuần <strong>2 buổi coaching online</strong> qua MS Teams hoặc Google Meet. Nội dung coaching là bảo mật, cấp dữ liệu và cách nâng cấp môi trường làm việc ở phần trên, áp vào đúng những việc bạn đang vướng. Nếu bạn nghỉ giữa chừng, học phí không được hoàn lại.</p>
+<table>
+<tr><th>Nội dung</th><th>Chi tiết</th></tr>
+<tr><td>Giá</td><td>2.000.000 đồng</td></tr>
+<tr><td>Thời gian</td><td>1 tháng</td></tr>
+<tr><td>Coaching</td><td>2 buổi mỗi tuần, mỗi buổi 1 tiếng</td></tr>
+<tr><td>Hình thức</td><td>Họp online qua MS Teams hoặc Google Meet</td></tr>
+<tr><td>Nội dung các buổi</td><td>Bảo mật, cấp dữ liệu và nâng cấp môi trường làm việc, áp vào đúng những việc bạn đang vướng</td></tr>
+</table>
+<p>Gói này hợp với bạn nếu đã quen làm việc với Claude và muốn đưa dữ liệu thật, việc thật vào một cách an toàn. Ví dụ về những việc hay vướng: báo cáo tuần vẫn phải làm tay, thư mục quá nhiều bản trùng, hoặc muốn theo dõi số liệu trong file Excel mà chưa biết giao cho Claude ra sao.</p>
+<div class="box ok">
+<p>Muốn đăng ký gói coaching, bạn nhắn cho mình qua Zalo số 0855202558. Khi đăng ký, bạn nhận thông tin chuyển khoản qua Zalo. Tháng coaching bắt đầu sau khi mình xác nhận đã nhận tiền.</p>
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn coaching: 0855 202 558</a>
+</div>
+
+<h2>Nguồn tham khảo</h2>
+<p>Thông tin về gói, giá và cách cài lấy từ trang chính thức của Anthropic, cập nhật ngày 12/12/2026. Giá và tính năng có thể thay đổi, nên kiểm tra lại trước khi mua.</p>
+<ul>
+<li><a href="https://claude.com/ja-jp/pricing/pro" target="_blank" rel="noopener">Giá gói Claude Pro</a></li>
+<li><a href="https://support.claude.com/en/articles/11145838" target="_blank" rel="noopener">Dùng Claude Code với gói Pro hoặc Max</a></li>
+<li><a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Bắt đầu với ứng dụng Claude trên máy tính (thẻ Code)</a></li>
+<li><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Cài Claude Code bằng dòng lệnh, yêu cầu máy</a></li>
+<li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">Bắt đầu với Claude Duet, danh sách quốc gia</a></li>
+<li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener">Claude Duet mở cho mọi gói trả phí</a></li>
+<li><a href="https://anthropic.com/supported-countries" target="_blank" rel="noopener">Danh sách quốc gia Anthropic hỗ trợ</a></li>
+<li><a href="https://code.claude.com/docs/en/web-quickstart" target="_blank" rel="noopener">Claude Code trên cloud với GitHub</a></li>
+<li><a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener">Điều khiển phiên trên máy từ xa (Remote Control)</a></li>
+</ul>
+<p class="small">Cập nhật 12/12/2026.</p>
+</main>
+<footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
+</body>
+</html>
