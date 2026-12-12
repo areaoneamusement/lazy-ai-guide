@@ -65,10 +65,23 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho pháp chế: cách cài và cách gọi</h1>
-  <p>Plugin legal của Anthropic: rà hợp đồng, phân loại NDA, kiểm tuân thủ. Cách cài trên Cowork, Claude Code và cách gọi 9 kỹ năng.</p>
-  <div class="pills"><span class="pill">pháp chế</span><span class="pill">9 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>9 kỹ năng: rà hợp đồng, phân loại NDA, kiểm tuân thủ, đánh giá rủi ro, chuẩn bị họp.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude rà một hợp đồng hoặc phân loại nhanh một NDA thành xanh, vàng, đỏ.</p></div>
+<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Một hợp đồng hoặc NDA để dán hay tải lên.</li><li>File <code>legal.local.md</code> sửa theo luật Việt Nam, vì bộ quan điểm mặc định theo luật Mỹ.</li><li>Box, DocuSign, Salesforce nếu muốn nối (không bắt buộc).</li></ul>
+<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>legal</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install legal@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>legal</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Rà hợp đồng này giúp mình, bên mình là bên mua, cần chốt trong tuần này, chú ý điều khoản dữ liệu và trách nhiệm.
+Phân loại NDA mà bên kinh doanh vừa gửi, cho mình biết xanh, vàng hay đỏ.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/legal:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/legal:vendor-check Acme Corp</code></pre></li></ol>
+<h2>Kết quả cần thấy</h2><p>Claude chỉ ra chỗ lệch so với bộ quan điểm đàm phán và soạn đề xuất sửa. NDA được xếp xanh, vàng hoặc đỏ.</p>
+<h2>Lỗi hay gặp</h2><ul><li>Quên ghi hợp đồng chịu luật Việt Nam trong lời nhờ.</li><li>Dùng kết quả mà không để luật sư đối chiếu văn bản pháp luật hiện hành.</li></ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Pháp chế doanh nghiệp là người đọc hợp đồng, sàng NDA, trả lời câu hỏi tuân thủ và chuẩn bị cho các cuộc họp có yếu tố pháp lý. Nhóm kỹ năng <code>legal</code> của Anthropic gom các việc đó lại, để Claude làm phần đọc và soạn, còn người có chuyên môn quyết định.</p>
 <p>Plugin <code>legal</code> có <strong>9 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin nhấn mạnh: plugin hỗ trợ quy trình pháp lý nhưng không đưa ra tư vấn pháp lý, và luật sư có chứng chỉ phải xem lại kết quả trước khi dựa vào.</p>
 
@@ -143,12 +156,9 @@ claude plugin uninstall legal@knowledge-work-plugins</pre>
 
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

@@ -65,10 +65,41 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Mẹo dựng đội AI: rút ra từ lỗi thật của đội chúng mình</h1>
-  <p>Mỗi lần hệ thống lỗi, chúng mình sửa rồi ghi thành luật chung cho cả đội bot. Bài gom các luật đó thành mẹo cho ai đang dựng đội AI.</p>
-  <div class="pills"><span class="pill">Lỗi thật</span><span class="pill">Luật đội bot</span><span class="pill">Mẹo dựng đội</span></div>
+  <p>Mỗi lỗi thật của đội bot thành một luật chung. Bài gom các luật đó thành mẹo.</p>
+  <div class="pills"><span class="pill">Cấp: Vừa</span><span class="pill">Thực hành: khoảng 1 giờ</span><span class="pill">Token: trung bình</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một file luật chung cho đội bot, lớn dần sau mỗi lỗi. Lỗi đã sửa sẽ không lặp lại.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Một đội AI, ít nhất hai bot.</li>
+<li>Một file luật mà mọi bot đọc được.</li>
+<li>Chỗ xem kết quả thật: file, tin nhắn, log.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Tạo file luật chung. Dặn mọi bot đọc file này trước khi nhận việc.</li>
+<li>Mỗi lần sửa xong một lỗi, ghi một dòng: lỗi gì, luật mới là gì.</li>
+<li>Tách người làm và người chấm, kể cả khi chỉ có hai bot.</li>
+<li>Không tin chữ "xong". Mở file, tin nhắn hoặc log của đúng lần chạy đó.</li>
+<li>Giao việc bằng đường dẫn đầy đủ. Dặn bot xong việc phải gọi tên người giao.</li>
+<li>Khai báo đủ nhà cung cấp cho model dự phòng. Đừng để dự phòng chung hạn mức với model chính.</li>
+<li>Quét khóa bí mật ngay trước khi gửi dữ liệu ra model bên ngoài.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Sau vài tuần, file luật thành bộ hướng dẫn riêng cho đội. Bot đọc luật trước khi làm nên lỗi cũ không lặp lại.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Job báo "ok" nhưng không có kết quả: luôn mở kết quả thật ra xem.</li>
+<li>Lệnh một dòng quá dài bị từ chối: ghi ra file script rồi chạy.</li>
+<li>Ảnh trên trang mới đẩy lên có thể chậm hơn chữ: đợi một hai phút rồi kiểm lại.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Đội chúng mình có tám bot AI chạy cùng lúc trên Discord. Mỗi lần hệ thống lỗi, chúng mình sửa xong thì ghi ngay một dòng vào sổ luật chung của đội. Mọi bot đọc sổ này trước khi nhận việc, nên lỗi đó không lặp lại.</p>
 <p>Sau vài tuần, sổ luật thành một bộ mẹo khá hữu ích cho ai đang dựng đội AI. Bài này gom lại những mẹo đó. Mỗi mẹo đều bắt nguồn từ một lỗi thật mà chúng mình đã gặp.</p>
 
@@ -138,12 +169,10 @@ th,td{padding:8px;font-size:14px}
 
 <h2>Các bạn đang dựng đội AI và hay vấp lỗi?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
+
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

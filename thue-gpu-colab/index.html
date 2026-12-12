@@ -64,11 +64,56 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../doi-ai-50k/"><span class="lag-desktop">Bắt đầu: Đội AI 50k</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Thuê GPU Google Colab cho đội AI vẽ ảnh, làm video: chuẩn bị, cài đặt, kết quả</h1>
-  <p>Hướng dẫn thuê GPU Colab chạy mô hình mở MiniMax-H3 qua ComfyUI để vẽ ảnh và làm video có tiếng: chuẩn bị, từng bước cài, thời gian chạy thật.</p>
-  <div class="pills"><span class="pill">GPU Colab, Vẽ ảnh AI, Làm video AI</span></div>
+  <h1>Thuê GPU Google Colab để vẽ ảnh và làm video AI</h1>
+  <p>Chạy mô hình mở MiniMax-H3 qua ComfyUI trên GPU Colab, lấy ảnh và video về rồi tắt máy.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Gõ một câu mô tả tiếng Anh và nhận về ảnh từ máy Colab. Làm thêm được video ngắn có tiếng.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Tài khoản Google có gói Colab trả phí. Xem số dư đơn vị tính trước khi chạy.</li>
+<li>Một notebook Colab mới, chọn GPU A100 80 GB. L4 quá nhỏ cho MiniMax-H3.</li>
+<li>Đọc giấy phép MiniMax-H3, vì có giới hạn lãnh thổ sử dụng.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Kiểm tra máy có GPU.
+<pre><code>!nvidia-smi --query-gpu=name,memory.total --format=csv</code></pre></li>
+<li>Cài ComfyUI bản 0.45.0.
+<pre><code>!git clone --branch v0.45.0 --depth 1 https://github.com/Comfy-Org/ComfyUI /content/ComfyUI
+!pip install -q -r /content/ComfyUI/requirements.txt hf_xet</code></pre></li>
+<li>Tải ba file mô hình bản int8, khoảng 49 GB.
+<pre><code>from huggingface_hub import hf_hub_download
+
+MODELS = "/content/ComfyUI/models"
+files = [
+    ("Comfy-Org/MiniMax-H3", "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"),
+    ("Comfy-Org/MiniMax-H3-Image", "diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors"),
+    ("Comfy-Org/MiniMax-H3-Image", "vae/minimax_h3_image_vae_fp16.safetensors"),
+]
+for repo, path in files:
+    hf_hub_download(repo, path, local_dir=MODELS)</code></pre></li>
+<li>Bật ComfyUI chạy nền và chờ nó trả lời. Chép ô code Bước 4 trong bản đầy đủ.</li>
+<li>Gửi yêu cầu vẽ ảnh: 6 bước, cfg bằng 1, rộng và cao là bội của 64. Chép ô code Bước 5.</li>
+<li>Chờ xong, lưu ảnh, rồi tải về qua ngăn Files bên trái. Chép ô code Bước 6.</li>
+<li>Tắt máy ngay khi tải kết quả xong.
+<pre><code>from google.colab import runtime
+runtime.unassign()</code></pre></li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Ảnh hiện trong thư mục <code>/content</code> và tải được về máy. Trên A100, một lượt ảnh của đội mất khoảng 6 phút, phần lớn là cài và tải mô hình.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Báo hết máy A100: chờ vài phút rồi xin lại. Chưa cấp máy thì chưa tốn gì.</li>
+<li>Quên tắt máy thì vẫn bị tính đơn vị. Luôn chạy ô tắt máy và kiểm số máy đang chạy bằng 0.</li>
+<li>Tải bản fp8 hoặc nvfp4: không hợp A100. Dùng bản int8.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Chúng mình hay cần vẽ ảnh minh họa và làm vài đoạn video ngắn, mà máy tính văn phòng không có card đồ họa đủ mạnh. Cách chúng mình chọn là thuê tạm một máy có GPU của Google Colab, chạy một mô hình mã nguồn mở, lấy ảnh và video về rồi tắt máy. Bài này ghi lại đúng cách làm đó, từ chuẩn bị, cài đặt đến kết quả đo thật, để các bạn tự làm được trong một notebook Colab.</p>
 
 <h2>1. Bài này làm được gì</h2>
@@ -250,9 +295,9 @@ runtime.unassign()</code></pre>
 <p>Việc thuê GPU chỉ là một việc trong rất nhiều việc mà đội AI chúng mình làm theo quy trình Spec, Review, Dev, Test, Go-live. Các bạn xem cách dựng cả đội từ đầu ở bài <a href="../doi-ai-50k/">Đội AI 50k</a>.</p>
 <h2>Muốn dựng đội AI cho việc của các bạn?</h2>
 <p>Follow chúng mình trên Threads, hoặc nhắn Zalo tư vấn để kể vấn đề của mình.</p>
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="may-scan-wifi"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../may-scan-wifi/">Máy scan chỉ có cổng USB: nối wifi bằng bo ESP32, cài đặt theo PrintDrop</a></h3><p>Hướng biến cổng USB của máy cũ thành thứ lấy file qua wifi bằng ESP32-S3. Bài ghi các bước theo README PrintDrop; đội chưa chạy thật trên phần cứng.</p></li><li class="lag-card" data-group="do-choi" data-slug="esp32-ung-dung"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../esp32-ung-dung/">ESP32 làm được gì và cách cài firmware cho board S3 màn 2.8 inch cảm ứng</a></h3><p>Ứng dụng của ESP32, cách chọn firmware, cài ESPHome và xiaozhi cho board ESP32-S3 màn cảm ứng 2.8 inch, kèm kết quả biên dịch thật của đội.</p></li></ul></section><!-- LAG:NEXT END --></main>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="may-scan-wifi"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../may-scan-wifi/">Máy scan chỉ có cổng USB: nối wifi bằng bo ESP32, cài đặt theo PrintDrop</a></h3><p>Hướng biến cổng USB của máy cũ thành thứ lấy file qua wifi bằng ESP32-S3. Bài ghi các bước theo README PrintDrop; đội chưa chạy thật trên phần cứng.</p></li><li class="lag-card" data-group="do-choi" data-slug="esp32-ung-dung"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../esp32-ung-dung/">ESP32 làm được gì và cách cài firmware cho board S3 màn 2.8 inch cảm ứng</a></h3><p>Ứng dụng của ESP32, cách chọn firmware, cài ESPHome và xiaozhi cho board ESP32-S3 màn cảm ứng 2.8 inch, kèm kết quả biên dịch thật của đội.</p></li></ul></section><!-- LAG:NEXT END -->
+</main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>
 </html>

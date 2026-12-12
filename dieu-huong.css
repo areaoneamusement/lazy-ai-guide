@@ -45,3 +45,15 @@ body:has(.lag-catalogue){margin:0;background:#ff90e8;color:#000;font:16px/1.65 I
 
 .lag-toggle:focus:not(:focus-visible){outline:none}
 .lag-page-status{align-self:center}
+
+/* Học theo cấp độ */
+.lag-capdo{margin:32px 0}.lag-capdo h2{font-size:clamp(28px,3vw,40px);font-weight:800;margin:0 0 8px}
+.lag-capdo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.lag-capdo-col{background:#fff;border:2px solid #000;border-radius:4px;box-shadow:4px 4px #000;padding:16px}
+.lag-capdo-col h3{display:inline-block;font-size:18px;font-weight:800;border:2px solid #000;border-radius:4px;padding:2px 10px;margin:0 0 6px}
+.cap-de h3{background:#c9f5d3}.cap-vua h3{background:#ffe600}.cap-kho h3{background:#ffc9d1}
+.lag-capdo-mo{font-size:14px;margin:4px 0 8px}
+.lag-capdo-col ol{padding-left:20px;margin:0}.lag-capdo-col li{margin:8px 0;font-size:15px}
+.lag-capdo-col li a{color:#000;font-weight:700}.lag-capdo-col li span{display:block;font-size:13px;color:#333}
+.lag-cap{display:inline-block;font-size:13px;font-weight:700;border:2px solid #000;border-radius:4px;padding:0 6px;background:#fff3b0}
+details.box>summary{cursor:pointer;font-size:17px}

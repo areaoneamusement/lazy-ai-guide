@@ -65,10 +65,23 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho xem và ký PDF: cách cài và cách gọi</h1>
-  <p>Plugin pdf-viewer của Anthropic: mở PDF, tô sáng, điền biểu mẫu, đặt chữ ký hình. Cách cài trên Cowork, Claude Code và cách gọi 1 kỹ năng, 4 lệnh.</p>
-  <div class="pills"><span class="pill">xem và ký PDF</span><span class="pill">1 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>Mở PDF trong khung xem, cùng Claude tô sáng, điền biểu mẫu và đặt ảnh chữ ký.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Mở một PDF trong khung xem, cùng Claude tô sáng, điền biểu mẫu hoặc đặt ảnh chữ ký. Xong thì tải bản đã chỉnh về.</p></div>
+<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Node.js 18 trở lên. Máy chủ PDF chạy trên máy các bạn, không cần khóa API.</li><li>Một file PDF trong thư mục làm việc, hoặc link PDF trực tiếp.</li><li>Ảnh chữ ký PNG hoặc JPG nếu muốn ký.</li></ul>
+<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>pdf-viewer</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install pdf-viewer@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>pdf-viewer</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Mở hợp đồng này cho mình xem và tô các điều khoản về chấm dứt.
+Giúp mình điền tờ khai này, ô nào chưa rõ thì hỏi mình.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/pdf-viewer:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/pdf-viewer:sign don-xin-viec.pdf chu-ky.png</code></pre></li></ol>
+<h2>Kết quả cần thấy</h2><p>Khung xem PDF mở ra, các đánh dấu hiện ngay trên trang. Các bạn tải bản đã chỉnh từ thanh công cụ của khung xem.</p>
+<h2>Lỗi hay gặp</h2><ul><li>Ảnh chữ ký chỉ là hình, không phải chữ ký số có giá trị pháp lý.</li><li>Bản scan không có ô nhập nên <code>fill-form</code> không điền được. Khi đó dùng <code>annotate</code> và <code>sign</code>.</li><li>Chỉ cần tóm tắt hay trích chữ thì đừng mở khung xem. Claude đọc thẳng file PDF nhanh hơn.</li></ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Nhiều công việc văn phòng xoay quanh một file PDF: đọc hợp đồng, đánh dấu chỗ cần sửa, điền biểu mẫu, đóng dấu duyệt, ký. Nhóm kỹ năng <code>pdf-viewer</code> của Anthropic mở PDF trong một khung xem trực tiếp, để Claude và các bạn cùng nhìn một trang, cùng chỉnh, rồi tải bản đã đánh dấu về.</p>
 <p>Plugin <code>pdf-viewer</code> có <strong>1 kỹ năng</strong> (<code>view-pdf</code>) và <strong>4 lệnh</strong> (<code>open</code>, <code>annotate</code>, <code>fill-form</code>, <code>sign</code>). Chúng mình đếm từ thư mục <code>skills</code> và <code>commands</code> của kho gốc.</p>
 
@@ -129,12 +142,9 @@ claude plugin uninstall pdf-viewer@knowledge-work-plugins</pre>
 
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

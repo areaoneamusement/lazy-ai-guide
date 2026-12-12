@@ -65,11 +65,72 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Thuê VPS 100–200k/tháng để AI trực Zalo, chốt đơn 24/7</h1>
-  <p>Khách nhắn lúc 11 giờ đêm, AI trả lời ngay, hỏi nhu cầu, báo giá đúng bảng giá và gửi mã QR chuyển khoản. Máy chạy trên mạng, không cần bật máy tính ở nhà. Hướng dẫn ngắn, làm trong một buổi.</p>
-  <div class="pills"><span class="pill">VPS 1–2GB RAM</span><span class="pill">Ubuntu</span><span class="pill">Node.js</span><span class="pill">Zalo + VietQR</span></div>
+  <p>AI trả lời khách Zalo, báo giá và gửi mã QR chuyển khoản, kể cả lúc nửa đêm.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: nhiều</span></div>
 </header>
 
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một bot AI trên VPS trả lời Zalo 24/7. Bot hỏi nhu cầu, báo giá đúng bảng giá và gửi mã QR chuyển khoản.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Một nick Zalo riêng cho bot, không dùng nick chính.</li>
+<li>Khóa API của dịch vụ AI, nạp ít tiền để thử.</li>
+<li>File kiến thức của shop: sản phẩm, bảng giá, giao hàng, câu khách hay hỏi.</li>
+<li>Số tài khoản ngân hàng để tạo mã QR.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Thuê VPS 1GB RAM trở lên, Ubuntu 24.04, nên đặt ở Việt Nam.</li>
+<li>Mở Terminal (Windows: PowerShell), vào VPS.
+<pre><code>ssh root@ĐỊA-CHỈ-IP</code></pre></li>
+<li>Cài Node.js và 1GB bộ nhớ phụ. Thấy dòng v22 là xong.
+<pre><code>apt update &amp;&amp; apt install -y curl ufw
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+apt install -y nodejs
+fallocate -l 1G /swapfile &amp;&amp; chmod 600 /swapfile &amp;&amp; mkswap /swapfile &amp;&amp; swapon /swapfile
+echo '/swapfile none swap sw 0 0' &gt;&gt; /etc/fstab
+ufw allow OpenSSH &amp;&amp; ufw --force enable
+node -v</code></pre></li>
+<li>Dán <a href="#loi-nho">lời nhờ</a> vào ChatGPT, Claude hoặc Gemini, kèm file kiến thức. AI viết thư mục bot.</li>
+<li>Chép bot lên VPS, cài thư viện, dán khóa API và số tài khoản vào .env.
+<pre><code>scp -r zalo-bot root@ĐỊA-CHỈ-IP:/root/
+# trên VPS:
+cd /root/zalo-bot &amp;&amp; npm install
+nano .env</code></pre></li>
+<li>Chạy <code>node bot.js</code>. Ở máy bạn, tải ảnh QR về, quét bằng điện thoại của nick bot. Xong bấm Ctrl+C.
+<pre><code>scp root@ĐỊA-CHỈ-IP:/root/zalo-bot/qr.png .</code></pre></li>
+<li>Cho bot chạy 24/7, tự bật lại khi lỗi.
+<pre><code>cat &gt; /etc/systemd/system/zalobot.service &lt;&lt;'EOF'
+[Unit]
+Description=Zalo AI bot
+After=network-online.target
+[Service]
+WorkingDirectory=/root/zalo-bot
+ExecStart=/usr/bin/node --env-file=.env bot.js
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload &amp;&amp; systemctl enable --now zalobot
+journalctl -u zalobot -f</code></pre></li>
+<li>Lấy một nick Zalo khác nhắn thử: hỏi giá, rồi đồng ý mua.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Log báo bot đã kết nối. Bot trả lời, báo đúng giá và gửi ảnh mã QR có đúng số tiền. Lưu ý: người viết đang chạy bot trên MacBook ở nhà, phần VPS chưa chạy thật.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Khách nhận mỗi câu hai lần: bot chạy ở hai nơi cùng một nick. Tắt hẳn một nơi.</li>
+<li>Zalo bắt xác minh: dùng VPS ở Việt Nam, nuôi nick vài ngày trước khi cho bot chạy.</li>
+<li>AI báo sai giá: để giá trong code, không cho AI tự viết số tiền.</li>
+</ul>
+<div class="box ok">
+<h3 style="margin-top:0">Làm không kịp? Nhắn để được hỗ trợ</h3>
+<p>Mỗi shop một kiểu khách, một bảng giá. Bạn kể shop bán gì, khách hay hỏi gì, người viết gợi ý lộ trình: nên tự động bước nào trước, kiến thức viết thế nào để bot trả lời đúng.</p>
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<p class="small">Bạn vẫn tự làm được theo hướng dẫn ở trên, miễn phí.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 
 <h2>Bạn sẽ có gì</h2>
 <div class="diagram">Khách nhắn Zalo (bất kể giờ nào)
@@ -206,14 +267,10 @@ Viết đủ file bot.js, package.json, .env mẫu, và hướng dẫn chạy th
 <li>Bot chỉ gửi mã QR, không bao giờ hỏi khách mật khẩu hay mã OTP.</li>
 </ul>
 
-<div class="box ok">
-<h3 style="margin-top:0">Làm không kịp? Nhắn để được hỗ trợ</h3>
-<p>Mỗi shop một kiểu khách, một bảng giá. Bạn kể shop bán gì, khách hay hỏi gì, người viết gợi ý lộ trình: nên tự động bước nào trước, kiến thức viết thế nào để bot trả lời đúng.</p>
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<p class="small">Bạn vẫn tự làm được theo hướng dẫn ở trên, miễn phí.</p>
-</div>
+
 
 <p class="small">Cập nhật 11/12/2026. Đã chạy thật: bot Zalo trả lời khách, lưu form, tạo đơn và gửi mã VietQR, trên MacBook để ở nhà. Phần VPS chưa chạy thật, sẽ cập nhật.</p>
+</details>
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

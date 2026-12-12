@@ -65,10 +65,23 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho nhà thiết kế: cách cài và cách gọi</h1>
-  <p>Nhóm design của Anthropic có 7 kỹ năng cho designer, UX writer, researcher: cách cài trên Cowork và Claude Code, cách gọi bằng /design và danh sách đầy đủ.</p>
-  <div class="pills"><span class="pill">Thiết kế</span><span class="pill">7 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>7 kỹ năng cho designer, UX writer, researcher: góp ý thiết kế, rà tiếp cận, viết chữ giao diện, tổng hợp nghiên cứu.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude góp ý một mockup, rà chuẩn tiếp cận hoặc viết chữ cho nút bấm. Không cần nối công cụ nào.</p></div>
+<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Ảnh chụp màn hình thiết kế, mô tả, hoặc bản ghi phỏng vấn.</li><li>Figma, Notion, Slack, Linear nếu muốn nối (không bắt buộc).</li></ul>
+<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>design</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>design</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Nhận xét giúp mình mockup trang thanh toán này, mình gửi ảnh chụp màn hình.
+Nút xác nhận chuyển khoản này nên ghi gì? Cho mình vài phương án.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/design:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/design:accessibility-review</code></pre></li></ol>
+<h2>Kết quả cần thấy</h2><p>Claude trả góp ý có cấu trúc về khả năng dùng, thứ bậc thị giác và độ nhất quán. Với câu hỏi chữ, Claude đưa vài phương án.</p>
+<h2>Lỗi hay gặp</h2><ul><li>Chưa có tài khoản Figma hay Notion thì cứ chạy không nối, dán ảnh là đủ.</li></ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Nhóm thiết kế dành cho designer, UX writer, UX researcher và những ai phải giao thiết kế cho lập trình viên. Các kỹ năng trong nhóm giúp góp ý thiết kế, rà soát khả năng tiếp cận, viết nội dung giao diện, quản lý design system, tổng hợp nghiên cứu người dùng và soạn tài liệu bàn giao. Plugin <code>design</code> có 7 kỹ năng (chúng mình đếm thật trong kho gốc của Anthropic).</p>
 <p>Theo README của plugin, mọi kỹ năng chạy được mà không cần nối công cụ nào. Các bạn mô tả thiết kế, dán ảnh chụp màn hình hoặc dán bản ghi phỏng vấn là đủ.</p>
 
@@ -135,12 +148,9 @@ claude plugin install design@knowledge-work-plugins</pre></li>
 
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

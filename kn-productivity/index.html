@@ -65,10 +65,46 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho dân văn phòng: cách cài và cách gọi</h1>
-  <p>Nhóm productivity của Anthropic: quản lý việc, bộ nhớ nơi làm việc, dashboard. 4 kỹ năng, cách cài cho Cowork và Claude Code, cách gọi.</p>
-  <div class="pills"><span class="pill">Năng suất cá nhân</span><span class="pill">4 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>Plugin productivity của Anthropic: quản lý việc, bộ nhớ nơi làm việc và bảng điều khiển, gồm 4 kỹ năng.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Bạn cài plugin productivity, có danh sách việc TASKS.md, và dạy Claude từ viết tắt trong công ty.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Claude Cowork, hoặc Claude Code trên máy tính.</li>
+<li>Danh sách việc thật bạn đang làm.</li>
+<li>Tuỳ chọn: công cụ để nối như Slack, Microsoft 365, Notion, Asana. Không nối vẫn dùng được.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Cài trên Cowork từ trang claude.com/plugins. Hoặc trên Claude Code, chạy:
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install productivity@knowledge-work-plugins</code></pre></li>
+<li>Kiểm đã cài: trong phiên Claude Code gõ /plugin, xem thẻ Installed.</li>
+<li>Khởi tạo hệ thống việc và bộ nhớ:
+<pre><code>/productivity:start</code></pre></li>
+<li>Thêm việc bằng lời thường:
+<pre><code>Thêm việc: soạn báo cáo tuần cho chị Lan trước thứ Sáu.</code></pre></li>
+<li>Dạy Claude một từ nội bộ:
+<pre><code>Nhớ giúp: "PSR" là báo cáo tiến độ đơn hàng.</code></pre></li>
+<li>Quét sâu chat, email, lịch để tìm việc bị sót:
+<pre><code>/productivity:update --comprehensive</code></pre></li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>File TASKS.md có việc vừa thêm, và có file dashboard.html để xem việc. Claude hiểu từ viết tắt bạn đã dạy.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Trong Cowork, Claude không tự mở trình duyệt. Bạn tự mở file dashboard.html.</li>
+<li>Chưa có kết nối mẫu cho Zalo hay Google Workspace.</li>
+<li>Đưa dữ liệu mật vào bộ nhớ khi chưa hỏi bộ phận an toàn thông tin.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Nhóm này dành cho bất kỳ ai làm văn phòng và muốn có một trợ lý nhớ việc, nhớ người, nhớ cách các bạn nói chuyện trong công ty. Plugin <code>productivity</code> giúp theo dõi việc trong một danh sách chung, dạy Claude tiếng nội bộ của các bạn, và cho các bạn một bảng điều khiển để xem việc.</p>
 <p>Plugin có 4 kỹ năng (đếm theo thư mục trong kho gốc). README ghi plugin chủ yếu thiết kế cho Cowork, nhưng cũng chạy trong Claude Code.</p>
 <figure><img src="anh/readme.jpg" alt="Trang README của plugin productivity trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
@@ -109,12 +145,11 @@ claude plugin install productivity@knowledge-work-plugins</pre></li>
 <p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
+
+
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

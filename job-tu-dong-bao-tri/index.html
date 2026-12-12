@@ -65,10 +65,49 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Job tự động: tạo thì dễ, nuôi mới khó</h1>
-  <p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p>
-  <div class="pills"><span class="pill">Job tự động</span><span class="pill">Bảo trì</span><span class="pill">Dashboard giám sát</span></div>
+  <p>Tạo job tự động thì dễ. Giữ nó chạy đúng sau vài tháng mới khó.</p>
+  <div class="pills"><span class="pill">Cấp: Vừa</span><span class="pill">Thực hành: khoảng 1–2 giờ</span><span class="pill">Token: trung bình</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một sổ job: mỗi job tự động có phiếu, có người chủ, có cảnh báo khi lỗi hoặc khi không chạy.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Danh sách job đang có trên máy.</li>
+<li>Một ghi chú để chép checklist.</li>
+<li>ChatGPT, Claude hoặc Gemini bản web miễn phí.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Liệt kê mọi job ở cả ba nơi: crontab, launchd, trình hẹn giờ của công cụ AI.</li>
+<li>Nhờ AI lập phiếu cho từng job. Đọc lại kết quả trước khi làm theo.
+<pre><code>Mình có một danh sách job tự động (dán danh sách vào đây).
+Hãy lập cho mỗi job một phiếu gồm: việc gì, lịch chạy, kết quả gửi đâu,
+lỗi gửi đâu, cách kiểm tra đã làm xong, người chịu trách nhiệm.
+Sau đó chỉ ra những job chạy dày mà có thể không ai đọc kết quả,
+những job có vẻ trùng việc nhau, và job nào thiếu thông tin.
+Không tự xóa gì cả, chỉ liệt kê để mình quyết định.</code></pre></li>
+<li>Ghi tên người chịu trách nhiệm cho từng job.</li>
+<li>Chạy thử thật một lần, mở kết quả ra đọc. Cố ý làm hỏng một điều kiện xem cảnh báo có tới không.</li>
+<li>Gom mọi lỗi về một nơi duy nhất.</li>
+<li>Đặt ngưỡng lỗi liên tiếp. Ghi số lần lỗi vào một tệp riêng.</li>
+<li>Thêm dead-man switch: job báo khi xong, thiếu báo thì có người hay tin.</li>
+<li>Job nào dừng thì ghi lý do và ngày xem lại.</li>
+<li>Mỗi tuần 15 phút: đóng job không ai đọc, job trùng việc, job chỉ sinh tin ồn.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Bạn biết mình có bao nhiêu job, chạy ở đâu, gửi kết quả cho ai. Job hỏng hoặc không chạy thì có tin báo. Hết lỗi thì có đúng một tin "đã ổn lại".</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Chỉ nhìn mã thoát bằng 0: nên kiểm thêm kích thước file, số dòng.</li>
+<li>Đếm lỗi bằng lịch sử của dashboard: lịch sử bị cắt nên đếm sai.</li>
+<li>Giám sát chạy cùng máy với job: máy chết thì cả hai cùng im.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Ai mới làm quen với AI cũng có một khoảnh khắc sướng như nhau: bảo AI viết một job chạy tự động, rồi sáng hôm sau thấy nó làm xong thật. Bài này kể tiếp phần ít ai kể, là chuyện gì xảy ra với những job đó sau vài tuần. Số liệu trong bài đếm từ sổ job thật của đội chúng mình đến ngày 09/12/2026. Phần giám sát mới là đề xuất chúng mình đang làm, chưa phải thứ đã chạy xong, và bài sẽ ghi rõ chỗ nào là đã có, chỗ nào là chưa.</p>
 
 <h2>1. Cron đầu tiên: sướng thật</h2>
@@ -179,12 +218,10 @@ Không tự xóa gì cả, chỉ liệt kê để mình quyết định.</pre>
 
 <h2>Các bạn đang có một đống job chưa ai nhớ?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558 chuyên sâu và lộ trình riêng cho vấn đề của các bạn.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li><li class="lag-card" data-group="doi-ai" data-slug="claude-hay-chatgpt"><time datetime="2026-11-08">2026-11-08</time><h3><a href="../claude-hay-chatgpt/">Claude hay ChatGPT tốt hơn? Đội AI của chúng mình đo bằng việc thật</a></h3><p>Chúng mình không chọn một hãng AI. Bài kể việc nào giao hãng nào, số test đo cùng một đề, và 3 bước để các bạn tự thử.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
+
 <p class="small">Cập nhật 09/12/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li><li class="lag-card" data-group="doi-ai" data-slug="claude-hay-chatgpt"><time datetime="2026-11-08">2026-11-08</time><h3><a href="../claude-hay-chatgpt/">Claude hay ChatGPT tốt hơn? Đội AI của chúng mình đo bằng việc thật</a></h3><p>Chúng mình không chọn một hãng AI. Bài kể việc nào giao hãng nào, số test đo cùng một đề, và 3 bước để các bạn tự thử.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

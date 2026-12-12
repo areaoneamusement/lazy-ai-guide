@@ -65,10 +65,41 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>My Office: văn phòng 3D để xem AI lập trình đang làm gì</h1>
-  <p>My Office biến mỗi phiên Claude Code thành nhân vật trong văn phòng 3D. Có bản xem thử online, không cần cài. Bài nêu cách cài và lưu ý.</p>
-  <div class="pills"><span class="pill">Claude Code</span><span class="pill">Văn phòng 3D</span><span class="pill">Xem thử online</span></div>
+  <p>Mỗi phiên Claude Code thành một nhân vật trong văn phòng 3D.</p>
+  <div class="pills"><span class="pill">Cấp: Vừa</span><span class="pill">Thực hành: khoảng 1 giờ</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Xem mỗi phiên Claude Code thành một nhân vật trong văn phòng 3D. Biết ngay phiên nào đang đọc, sửa code hay chờ bạn duyệt.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Máy đã dùng Claude Code. Công cụ AI khác không hiện lên.</li>
+<li>Node từ bản 20.9 trở lên.</li>
+<li>Trình duyệt bật WebGL.</li>
+<li>Máy công ty: hỏi bộ phận phụ trách trước, nên thử trên máy phụ.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Xem thử bản demo online, không cần cài: <a href="https://khanh020905.github.io/my-office/vi/">khanh020905.github.io/my-office/vi</a>.</li>
+<li>Đọc lưu ý: lệnh cài sửa file cấu hình Claude Code và chạy một dịch vụ nền.</li>
+<li>Mở <a href="https://github.com/khanh020905/my-office">trang chính thức</a>, lấy bốn lệnh cài mới nhất.</li>
+<li>Dán bốn lệnh vào Terminal: tải mã nguồn, cài thư viện, cài My Office kèm chạy nền, chạy lệnh kiểm tra.</li>
+<li>Mở văn phòng trong trình duyệt, đổi sang tiếng Việt.</li>
+<li>Chạy một phiên Claude Code, thử duyệt quyền một lần trên trang.</li>
+<li>Không thích nữa thì chạy lệnh gỡ cài đặt của tác giả.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Mỗi phiên Claude Code hiện thành một nhân vật. Đọc file thì đi tới thư viện, sửa code thì ngồi gõ ở bàn. Người viết chưa cài thử, các bước lấy từ tài liệu của tác giả.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Trình duyệt không bật WebGL: trang báo lỗi, không hiện văn phòng.</li>
+<li>Lệnh cài cũ: dự án sửa liên tục, đối chiếu trang chính thức trước khi làm.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Khi để AI viết code, các bạn thường chỉ thấy một khung chữ chạy liên tục. Khó biết AI đang đọc gì, sửa gì, hay đang chờ các bạn bấm cho phép. <strong>My Office</strong> giải quyết đúng chỗ đó. Chúng mình đọc kỹ dự án này, và bài này tóm lại những gì chúng mình hiểu.</p>
 
 <h2>My Office là gì?</h2>
@@ -143,12 +174,10 @@ th,td{padding:8px;font-size:14px}
 
 <h2>Các bạn muốn nhìn thấy đội AI của mình đang làm gì?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
+
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

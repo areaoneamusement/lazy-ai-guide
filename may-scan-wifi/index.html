@@ -65,10 +65,45 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Máy scan chỉ có cổng USB: nối wifi bằng bo ESP32, cài đặt theo PrintDrop</h1>
-  <p>Hướng biến cổng USB của máy cũ thành thứ lấy file qua wifi bằng ESP32-S3. Bài ghi các bước theo README PrintDrop; đội chưa chạy thật trên phần cứng.</p>
-  <div class="pills"><span class="pill">ESP32, Máy scan, Wifi</span></div>
+  <p>Dùng bo ESP32-S3 giả làm ổ USB để đưa file qua wifi, theo README PrintDrop. Đội chưa chạy thật trên phần cứng.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Cài PrintDrop lên bo ESP32-S3 để kéo thả file qua wifi vào máy chỉ nhận USB. Đây là các bước theo README, đội chưa tự chạy.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Bo ESP32-S3-DevKitC-1 và mô-đun thẻ microSD chạy 3,3 V.</li>
+<li>Thẻ nhớ định dạng FAT32, dây jumper, cáp USB truyền dữ liệu.</li>
+<li>Máy tính có Python và Git để cài PlatformIO.</li>
+<li>Mạng wifi 2.4 GHz.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Cài PlatformIO theo <a href="https://docs.platformio.org/en/latest/core/installation/index.html">trang cài đặt chính thức</a>.</li>
+<li>Lấy mã nguồn PrintDrop.
+<pre><code>git clone https://github.com/Kabani-Tech/PrintDrop
+cd PrintDrop</code></pre></li>
+<li>Nối dây thẻ SD vào bo theo bảng chân trong README.</li>
+<li>Nạp firmware, rồi nạp giao diện web. Lần đầu cần cả hai lệnh.
+<pre><code>pio run -e printdrop -t upload
+pio run -e printdrop -t uploadfs</code></pre></li>
+<li>Nối vào wifi <code>PrintDrop-Setup</code>, vào Settings chọn wifi của mình.</li>
+<li>Mở <code>printdrop.local</code> và kéo thả file vào.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Máy cũ thấy bo như một ổ USB thường. Theo README, file 20 MB mất khoảng 100 giây để lên qua wifi.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Ổ USB không hiện: hai cờ <code>ARDUINO_USB_MODE</code> và <code>ARDUINO_USB_CDC_ON_BOOT</code> phải bằng 0. Đừng sửa cấu hình có sẵn.</li>
+<li>Thẻ exFAT không mount được: định dạng lại FAT32.</li>
+<li>Máy scan cần ghi, còn PrintDrop mặc định chỉ đọc: chưa dùng ngay được cho máy scan.</li>
+</ul>
+<div class="box ok">
+<p>Các bạn có món thiết bị cũ chỉ có cổng USB? Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558 để được tư vấn chuyên sâu và lộ trình riêng.</p>
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Chúng mình có một chiếc máy scan HP ScanJet Pro 3600 f1 chỉ nối được bằng dây USB. Muốn lấy file scan, chúng mình phải cắm USB vào máy, đợi scan xong, rút ra rồi mang sang máy tính. Bài này ghi lại hướng chúng mình đang tìm: dùng một bo mạch ESP32 nhỏ để biến cổng USB đó thành thứ lấy file được qua wifi.</p>
 <p><strong>Nói thẳng trước:</strong> chúng mình <strong>chưa chạy thật trên phần cứng</strong>. Hiện đội mới xong phần nghiên cứu. Phần cài đặt bên dưới là các bước <em>theo tài liệu của dự án gốc</em> (PrintDrop), không phải kết quả chúng mình đã tự kiểm. Khi có kết quả thật, chúng mình sẽ cập nhật bài này.</p>
 
@@ -171,12 +206,10 @@ Nếu bo không vào được chế độ nạp, README hướng dẫn giữ nú
 
 <h2>Đọc tiếp</h2>
 <p>Xem cách dựng cả đội làm theo quy trình này ở <a href="../doi-ai-50k/">Đội AI 50k</a>, và các ứng dụng khác của bo ESP32 ở <a href="../esp32-ung-dung/">bài ESP32</a>.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="thue-gpu-colab"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../thue-gpu-colab/">Thuê GPU Google Colab cho đội AI vẽ ảnh, làm video: chuẩn bị, cài đặt, kết quả</a></h3><p>Hướng dẫn thuê GPU Colab chạy mô hình mở MiniMax-H3 qua ComfyUI để vẽ ảnh và làm video có tiếng: chuẩn bị, từng bước cài, thời gian chạy thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="esp32-ung-dung"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../esp32-ung-dung/">ESP32 làm được gì và cách cài firmware cho board S3 màn 2.8 inch cảm ứng</a></h3><p>Ứng dụng của ESP32, cách chọn firmware, cài ESPHome và xiaozhi cho board ESP32-S3 màn cảm ứng 2.8 inch, kèm kết quả biên dịch thật của đội.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<p>Các bạn có món thiết bị cũ chỉ có cổng USB? Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558 để được tư vấn chuyên sâu và lộ trình riêng.</p>
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-</div>
+
 <p class="small">Cập nhật 03/12/2026. Bài đang ở giai đoạn nghiên cứu, chưa có kết quả chạy thật.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="thue-gpu-colab"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../thue-gpu-colab/">Thuê GPU Google Colab cho đội AI vẽ ảnh, làm video: chuẩn bị, cài đặt, kết quả</a></h3><p>Hướng dẫn thuê GPU Colab chạy mô hình mở MiniMax-H3 qua ComfyUI để vẽ ảnh và làm video có tiếng: chuẩn bị, từng bước cài, thời gian chạy thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="esp32-ung-dung"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../esp32-ung-dung/">ESP32 làm được gì và cách cài firmware cho board S3 màn 2.8 inch cảm ứng</a></h3><p>Ứng dụng của ESP32, cách chọn firmware, cài ESPHome và xiaozhi cho board ESP32-S3 màn cảm ứng 2.8 inch, kèm kết quả biên dịch thật của đội.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

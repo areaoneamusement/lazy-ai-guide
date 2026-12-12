@@ -65,10 +65,23 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho hỗ trợ khách hàng: cách cài và cách gọi</h1>
-  <p>Cài plugin customer-support (5 kỹ năng) cho Claude Cowork và Claude Code, kèm cách gọi từng kỹ năng bằng lời thường hoặc lệnh gõ tắt.</p>
-  <div class="pills"><span class="pill">hỗ trợ khách hàng</span><span class="pill">5 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>5 kỹ năng: phân loại phiếu, tra cứu, soạn thư trả lời, leo thang và viết bài kho kiến thức.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Dán một phiếu hỗ trợ để Claude xếp mức ưu tiên, rồi soạn thư trả lời khách.</p></div>
+<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Nội dung một phiếu hoặc đoạn hội thoại với khách, đã che tên và số điện thoại.</li><li>Zendesk, Intercom, HubSpot, Slack nếu muốn nối (không bắt buộc).</li></ul>
+<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>customer-support</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install customer-support@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>customer-support</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Phân loại giúp mình phiếu này, khách nói app báo lỗi khi thanh toán từ sáng nay.
+Soạn thư xin lỗi khách vì tích hợp của họ ngưng hai ngày, giọng chân thành, có kế hoạch xử lý.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/customer-support:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/customer-support:kb-article Cách cấu hình thông báo webhook</code></pre></li></ol>
+<h2>Kết quả cần thấy</h2><p>Phiếu được xếp mức P1 đến P4 và gợi ý nhóm xử lý. Thư trả lời có nhận trách nhiệm và kế hoạch xử lý.</p>
+<h2>Lỗi hay gặp</h2><ul><li>Hội thoại trên Zalo, Messenger chưa nối được thì dán nội dung vào cuộc trò chuyện.</li><li>Quên che dữ liệu cá nhân của khách trước khi dán.</li></ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Nhân viên hỗ trợ khách hàng là người nhận phiếu, tra cứu, trả lời khách và đẩy các ca khó lên đúng người. Plugin <code>customer-support</code> của Anthropic gom 5 kỹ năng cho chuỗi việc đó: phân loại phiếu, tra cứu, soạn thư, đóng gói ca leo thang và viết bài cho kho kiến thức.</p>
 <p>Các kỹ năng nằm trong kho Knowledge Work Plugins của Anthropic, giấy phép cho phép các bạn tải về dùng lại. Bài này chỉ cách cài và cách gọi từng kỹ năng.</p>
 
@@ -119,12 +132,9 @@ claude plugin install customer-support@knowledge-work-plugins</pre></li>
 
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

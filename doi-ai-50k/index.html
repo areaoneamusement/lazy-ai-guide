@@ -65,11 +65,49 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Dựng một đội AI làm việc trên Discord với 50.000đ</h1>
-  <p>Bạn nhắn việc trên Discord. Bot Điều phối chia việc lên bảng Kanban, các bot khác làm, bot Chấm kiểm lại rồi mới báo bạn. Bản demo, chạy thật trên máy của người viết, có ảnh và chi phí đo thật.</p>
-  <div class="pills"><span class="pill">Hermes Agent</span><span class="pill">CLIProxy</span><span class="pill">Kira AI (model rẻ)</span><span class="pill">Discord + Kanban</span></div>
+  <p>Bạn nhắn việc trên Discord. Đội 5 bot chia việc, làm, chấm rồi mới báo bạn.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: nhiều</span></div>
 </header>
 
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một đội 5 bot AI trên Discord. Bot Điều phối chia việc lên bảng Kanban, bot khác làm, bot Chấm kiểm lại rồi mới báo bạn.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Máy tính macOS hoặc Windows.</li>
+<li>Tài khoản Discord.</li>
+<li>50.000đ nạp ví Kira (<a href="https://kiraai.vn/?ref=areaoneamusement">kiraai.vn</a>) để chạy model rẻ.</li>
+<li>Một AI web (ChatGPT, Claude, Gemini) để hỏi khi kẹt.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Mở AI web, dán "Lời nhờ số 1" (trong bản đầy đủ). AI dẫn bạn từng bước.</li>
+<li>Vào <a href="https://kiraai.vn/?ref=areaoneamusement">kiraai.vn</a>, đăng ký, nạp 50.000đ vào ví VND, tạo khóa API tên doi-ai.</li>
+<li>Mở Terminal, cài Hermes. Gõ <code>hermes --version</code> ra số phiên bản là xong.
+<pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code></pre></li>
+<li>Dán "Lời nhờ số 2" vào Hermes. Hermes tự cài CLIProxy, nối Kira, tạo cấu hình 5 bot.</li>
+<li>Trong Discord, tạo máy chủ tên "Đội AI".</li>
+<li>Tạo 5 ứng dụng bot ở discord.com/developers/applications. Captcha phải tự giải.</li>
+<li>Mỗi bot: bật Message Content Intent và Server Members Intent, Reset Token, dán vào file Hermes tạo.</li>
+<li>Mở link mời Hermes đưa, bấm Phê duyệt.</li>
+<li>Trong kênh, gõ @, chọn tên bot có nhãn APP, rồi nhắn thử.</li>
+<li>Mở bảng Kanban: chạy lệnh dưới, vào http://127.0.0.1:9119, bấm KANBAN. Giao thử một việc.
+<pre><code>hermes dashboard</code></pre></li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Bot trả lời trong một chủ đề mới tự mở (lần chạy thật: 4,9 giây). Trên Kanban, thẻ việc và thẻ Chấm sang cột Done, lời chấm ghi PASS.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Chọn nhầm vai trò trùng tên bot (không có nhãn APP) thì bot không nhận tin.</li>
+<li>Model rẻ trả lời tiếng Trung: dặn trong SOUL.md "Luôn trả lời bằng tiếng Việt".</li>
+<li>Điều phối giao thẻ cho bot chưa tạo: tạo đủ 5 bot trước khi giao việc thật.</li>
+</ul>
+<div class="box ok">
+<h3 style="margin-top:0">Inbox để được tư vấn chuyên sâu</h3>
+<p>Mỗi người một công việc, một kiểu dữ liệu, một chỗ đang tắc. Bạn kể vấn đề của mình, người viết tư vấn riêng và đưa ra lộ trình giải quyết: việc nào nên tự động trước, dựng đội AI thế nào cho vừa, dữ liệu sắp lại ra sao.</p>
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<p class="small">Đội demo 50k bạn vẫn tự làm được theo hướng dẫn ở trên.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 
 <h2>Bạn sẽ có gì</h2>
 <div class="diagram">Bạn (nhắn trên Discord)
@@ -339,14 +377,11 @@ Không bao giờ in khóa, mật khẩu, token ra màn hình.</code></pre>
 </ol>
 <figure><img src="anh/51-avatar-12-con-giap.jpg" alt="Bộ hình đại diện cho bot"><figcaption>Ví dụ bộ hình đại diện người viết làm cho đội của mình.</figcaption></figure>
 
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<h3 style="margin-top:0">Inbox để được tư vấn chuyên sâu</h3>
-<p>Mỗi người một công việc, một kiểu dữ liệu, một chỗ đang tắc. Bạn kể vấn đề của mình, người viết tư vấn riêng và đưa ra lộ trình giải quyết: việc nào nên tự động trước, dựng đội AI thế nào cho vừa, dữ liệu sắp lại ra sao.</p>
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<p class="small">Đội demo 50k bạn vẫn tự làm được theo hướng dẫn ở trên.</p>
-</div>
+
 
 <p class="small">Cập nhật 30/10/2026. Đã chạy thật trên Mac: bot Điều phối trên Discord, bảng Kanban, 1 việc làm và chấm PASS. Đủ 5 bot trên máy sạch đang chạy thử, sẽ cập nhật số liệu.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

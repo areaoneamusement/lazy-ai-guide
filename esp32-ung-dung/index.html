@@ -65,10 +65,56 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>ESP32 làm được gì và cách cài firmware cho board S3 màn 2.8 inch cảm ứng</h1>
-  <p>Ứng dụng của ESP32, cách chọn firmware, cài ESPHome và xiaozhi cho board ESP32-S3 màn cảm ứng 2.8 inch, kèm kết quả biên dịch thật của đội.</p>
-  <div class="pills"><span class="pill">ESP32</span><span class="pill">Firmware</span><span class="pill">ESPHome</span><span class="pill">xiaozhi</span></div>
+  <p>ESP32 làm được gì, chọn firmware nào, và cách biên dịch ESPHome, xiaozhi cho board S3 màn 2.8 inch.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Chọn firmware hợp mục đích, rồi biên dịch ESPHome hoặc xiaozhi cho board ESP32-S3 màn 2.8 inch. Đội đã biên dịch được, chưa nạp lên board.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Board ESP32-S3 màn 2.8 inch cảm ứng, có mic và loa.</li>
+<li>Cáp USB-C có truyền dữ liệu, không phải cáp chỉ sạc.</li>
+<li>Máy tính có Python 3 và git. Mạng Wi-Fi 2.4 GHz.</li>
+<li>Đi hướng xiaozhi thì cần máy chủ xiaozhi (mặc định là xiaozhi.me).</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Chọn firmware: trợ lý giọng nói thì xiaozhi, bảng điều khiển có Home Assistant thì ESPHome.</li>
+<li>Cài ESPHome vào một môi trường Python riêng.
+<pre><code>python3 -m venv .venv-esphome
+. .venv-esphome/bin/activate
+pip install esphome</code></pre></li>
+<li>Lấy file cấu hình board từ <a href="https://github.com/fortuna/ESPHomeCollection/blob/main/boards/hosyond-es3c28p/board.yaml">repo này</a>, viết <code>demo.yaml</code> gọi nó, rồi biên dịch.
+<pre><code>esphome compile demo.yaml</code></pre></li>
+<li>Cắm cáp và nạp vào board.
+<pre><code>esphome run demo.yaml</code></pre></li>
+<li>Hướng xiaozhi: cài ESP-IDF v6.1.1 cho chip S3.
+<pre><code>git clone -b v6.1.1 --depth 1 --recursive --shallow-submodules https://github.com/espressif/esp-idf.git
+cd esp-idf
+./install.sh esp32s3
+. ./export.sh</code></pre></li>
+<li>Lấy mã xiaozhi và biên dịch cho cấu hình Freenove 2.8 inch, trong cùng cửa sổ terminal.
+<pre><code>git clone --depth 1 https://github.com/78/xiaozhi-esp32.git
+cd xiaozhi-esp32
+python3 scripts/build.py freenove-esp32s3-display-2.8-lcd</code></pre></li>
+<li>Nạp file gộp ở địa chỉ 0. Board không vào chế độ nạp thì giữ nút BOOT khi cắm.
+<pre><code>esptool --chip esp32s3 write-flash 0x0 build/merged-binary.bin</code></pre></li>
+<li>Kiểm lần lượt: màn hình, cảm ứng, loa, mic.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Log biên dịch kết thúc bằng mã thoát 0. Sau khi nạp, màn hình phải lên và cảm ứng, loa, mic chạy. Bước nạp đội chưa thử.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Cáp chỉ sạc: máy không thấy board. Đổi sang cáp có dữ liệu.</li>
+<li>Quên chạy <code>. ./export.sh</code>: xiaozhi báo không thấy ESP-IDF. Chạy lại trong đúng cửa sổ đang build.</li>
+<li>Thư mục có dấu cách làm hỏng bước liên kết: đặt dự án ở thư mục không có dấu cách.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự dựng đội AI trước? Xem <a href="../doi-ai-50k/">Đội AI 50k</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Chúng mình đang làm việc với một bảng mạch ESP32-S3 có màn hình cảm ứng 2.8 inch, kèm mic và loa. Bài này kể lại những gì chúng mình đã tìm hiểu và làm thật: ESP32 dùng để làm gì, nên chọn firmware nào, cài đặt ra sao, và đội đã đi được tới đâu. Có một điều chúng mình nói trước cho rõ: tới thời điểm viết bài, chúng mình <strong>đã biên dịch được</strong> firmware, nhưng <strong>chưa có log nào chứng minh đã nạp và chạy trên board</strong>. Bước nạp và thử là việc tiếp theo, và bài sẽ ghi đúng như vậy.</p>
 
 <h2>ESP32 là gì, làm được gì</h2>
@@ -242,12 +288,10 @@ Cắm cáp trước, nếu board không tự vào chế độ nạp thì giữ n
 
 <h2>Các bạn muốn làm một thiết bị ESP32 riêng?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558 để chúng mình nhắn lại tư vấn chuyên sâu và lộ trình riêng.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="thue-gpu-colab"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../thue-gpu-colab/">Thuê GPU Google Colab cho đội AI vẽ ảnh, làm video: chuẩn bị, cài đặt, kết quả</a></h3><p>Hướng dẫn thuê GPU Colab chạy mô hình mở MiniMax-H3 qua ComfyUI để vẽ ảnh và làm video có tiếng: chuẩn bị, từng bước cài, thời gian chạy thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="may-scan-wifi"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../may-scan-wifi/">Máy scan chỉ có cổng USB: nối wifi bằng bo ESP32, cài đặt theo PrintDrop</a></h3><p>Hướng biến cổng USB của máy cũ thành thứ lấy file qua wifi bằng ESP32-S3. Bài ghi các bước theo README PrintDrop; đội chưa chạy thật trên phần cứng.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự dựng đội AI trước? Xem <a href="../doi-ai-50k/">Đội AI 50k</a>.</p>
-</div>
+
 <p class="small">Cập nhật 03/12/2026. Số liệu GitHub kiểm ngày 28/11/2026, ảnh chụp trang repo ngày 03/12/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="thue-gpu-colab"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../thue-gpu-colab/">Thuê GPU Google Colab cho đội AI vẽ ảnh, làm video: chuẩn bị, cài đặt, kết quả</a></h3><p>Hướng dẫn thuê GPU Colab chạy mô hình mở MiniMax-H3 qua ComfyUI để vẽ ảnh và làm video có tiếng: chuẩn bị, từng bước cài, thời gian chạy thật.</p></li><li class="lag-card" data-group="do-choi" data-slug="may-scan-wifi"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../may-scan-wifi/">Máy scan chỉ có cổng USB: nối wifi bằng bo ESP32, cài đặt theo PrintDrop</a></h3><p>Hướng biến cổng USB của máy cũ thành thứ lấy file qua wifi bằng ESP32-S3. Bài ghi các bước theo README PrintDrop; đội chưa chạy thật trên phần cứng.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

@@ -65,10 +65,49 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</h1>
-  <p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p>
-  <div class="pills"><span class="pill">Văn phòng 3D</span><span class="pill">Đội Hermes</span><span class="pill">Hướng dẫn</span></div>
+  <p>Dựng văn phòng 3D chỉ để xem đội bot làm gì, từ mã nguồn mở My Office.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: nhiều</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Chạy được văn phòng 3D My Office trên máy mình. Sau đó nối dữ liệu trạng thái bot vào, ở chế độ chỉ đọc.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Máy tính có Node bản 20.9 trở lên, kèm npm và git.</li>
+<li>Trình duyệt có bật WebGL. Nên có card đồ họa cho mượt.</li>
+<li>Một nguồn trạng thái bot đọc được ở chế độ chỉ đọc. Chưa có thì dùng bản demo giả lập.</li>
+<li>Đọc giấy phép MIT của My Office và giấy phép từng tài sản đi kèm.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Lấy mã gốc về máy, chọn đúng một mốc để sau còn so sánh.
+<pre><code>git clone https://github.com/khanh020905/my-office.git
+cd my-office
+git checkout 89f6766</code></pre></li>
+<li>Cài thư viện.
+<pre><code>npm install</code></pre></li>
+<li>Dựng và chạy bản demo gốc. Mở địa chỉ terminal in ra, thêm <code>vi/</code> để xem tiếng Việt.
+<pre><code>node scripts/build-demo.mjs
+python3 -m http.server --directory demo-site</code></pre></li>
+<li>Bỏ phần máy chủ gốc, các hook, logo thương hiệu và mọi cuộc gọi ra mạng ngoài.</li>
+<li>Viết lớp đọc dữ liệu chỉ đọc: từ chối mọi lệnh ghi, chỉ cho qua các trường đã chọn.</li>
+<li>Che dữ liệu nhạy cảm bằng mã trước khi lên trang: đường dẫn tệp, email, khóa truy cập.</li>
+<li>Nối mỗi bot với một nhân vật. Không có tín hiệu thì hiện "chưa rõ", không điền số 0.</li>
+<li>Mở trang bằng trình duyệt thật, bấm mọi nút, kiểm không có yêu cầu nào khác kiểu đọc.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Mỗi bot là một nhân vật ngồi ở bàn trong phòng đúng vai. Bấm vào nhân vật thì mở bảng chi tiết, trang không có nút ghi nào.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Build dừng vì lỗi bảo mật của Next: nâng lên bản 16.4.6 bằng <code>npm install next@16.4.6</code>.</li>
+<li>Trang trắng hoặc báo lỗi: thường do trình duyệt chưa bật WebGL. Bật tăng tốc đồ họa.</li>
+<li>Trang ngầm gọi mạng ngoài (bản gốc gọi dịch vụ thời tiết): quét mã nguồn tìm địa chỉ <code>http</code>.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">Đội AI 50k</a> để biết cách dựng đội theo 5 bước, và <a href="../my-office/">My Office</a> để xem dự án gốc.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Bài trước chúng mình giới thiệu <a href="../my-office/">My Office</a>, một văn phòng 3D mã nguồn mở để xem AI lập trình đang làm gì. Bài này là phần tiếp: đội Hermes dùng chính dự án đó làm nền để dựng một văn phòng 3D riêng cho đội bot của mình. Chúng mình làm từ 23/11 đến 25/11/2026, qua các bản từ V01 đến V07. Bài viết theo thứ tự các bạn sẽ làm: cần chuẩn bị gì, dựng từng bước ra sao, kết quả trông thế nào, và những chỗ chúng mình đã vấp.</p>
 
 <figure>
@@ -221,12 +260,10 @@ Lệnh đầu tạo thư mục <code>demo-site</code> (tiếng Anh ở thư mụ
 
 <h2>Các bạn muốn có văn phòng 3D cho đội AI của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc để lại vấn đề của các bạn để được tư vấn chuyên sâu và lộ trình riêng.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="claude-hay-chatgpt"><time datetime="2026-11-08">2026-11-08</time><h3><a href="../claude-hay-chatgpt/">Claude hay ChatGPT tốt hơn? Đội AI của chúng mình đo bằng việc thật</a></h3><p>Chúng mình không chọn một hãng AI. Bài kể việc nào giao hãng nào, số test đo cùng một đề, và 3 bước để các bạn tự thử.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">Đội AI 50k</a> để biết cách dựng đội theo 5 bước, và <a href="../my-office/">My Office</a> để xem dự án gốc.</p>
-</div>
+
 <p class="small">Cập nhật 03/12/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="claude-hay-chatgpt"><time datetime="2026-11-08">2026-11-08</time><h3><a href="../claude-hay-chatgpt/">Claude hay ChatGPT tốt hơn? Đội AI của chúng mình đo bằng việc thật</a></h3><p>Chúng mình không chọn một hãng AI. Bài kể việc nào giao hãng nào, số test đo cùng một đề, và 3 bước để các bạn tự thử.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

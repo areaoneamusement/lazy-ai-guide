@@ -65,10 +65,23 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Kỹ năng Claude cho nghiên cứu sinh học: cách cài và cách gọi</h1>
-  <p>Plugin bio-research của Anthropic: QC đơn bào, nf-core, scvi-tools, chọn đề tài. Cách cài trên Cowork, Claude Code và cách gọi 6 kỹ năng.</p>
-  <div class="pills"><span class="pill">nghiên cứu sinh học</span><span class="pill">6 kỹ năng</span><span class="pill">Cách cài</span></div>
+  <p>6 kỹ năng: QC dữ liệu đơn bào, chạy nf-core, scvi-tools, chuyển dữ liệu máy đo, chọn đề tài.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 30 phút</span><span class="pill">Token: ít</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Xem plugin đang nối những công cụ nào, rồi nhờ Claude chạy QC một file đơn bào hoặc đánh giá một ý tưởng đề tài.</p></div>
+<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Máy hoặc máy chủ chạy được mã, nếu dùng các kỹ năng phân tích.</li><li>Một file dữ liệu mẫu, ví dụ .h5ad, hoặc một ý tưởng đề tài.</li><li>Quyền truy cập tạp chí của đơn vị cho một số nguồn (Wiley, Elsevier, Springer Nature).</li></ul>
+<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>bio-research</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install bio-research@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>bio-research</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Cho mình xem plugin bio-research đang nối những công cụ nào.
+Chạy QC cho file .h5ad này và lọc các tế bào chất lượng thấp.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/bio-research:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/bio-research:scientific-problem-selection</code></pre></li></ol>
+<h2>Kết quả cần thấy</h2><p>Claude liệt kê các công cụ đã nối. Với file đơn bào, Claude lọc tế bào theo MAD và vẽ biểu đồ đi kèm.</p>
+<h2>Lỗi hay gặp</h2><ul><li>Kỹ năng phân tích cần môi trường chạy mã và dữ liệu trên máy các bạn.</li><li>Kho gốc ghi các kỹ năng là ví dụ. Kiểm lại kết quả với dữ liệu thật.</li><li>Dữ liệu bệnh nhân cần cơ sở y tế cho phép trước khi đưa vào AI.</li></ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Nhà nghiên cứu khoa học sự sống ở giai đoạn tiền lâm sàng thường mất nhiều thời gian cho việc tra tài liệu, chạy quy trình phân tích dữ liệu giải trình tự, chuẩn hóa dữ liệu máy đo và chọn hướng nghiên cứu. Nhóm kỹ năng <code>bio-research</code> của Anthropic gom các việc đó lại, để Claude hỗ trợ phần tra cứu, chạy quy trình và gợi ý, còn nhà khoa học vẫn là người đọc kết quả và quyết định.</p>
 <p>Plugin <code>bio-research</code> có <strong>6 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin ghi là 5 kỹ năng phân tích, vì kỹ năng <code>start</code> là kỹ năng làm quen, dùng để xem công cụ nào đã được nối. Ngoài kỹ năng, plugin còn đi kèm sẵn các kết nối tới nguồn dữ liệu và công cụ nghiên cứu (xem mục Nối công cụ).</p>
 
@@ -138,12 +151,9 @@ claude plugin uninstall bio-research@knowledge-work-plugins</pre>
 
 <h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

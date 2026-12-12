@@ -141,15 +141,48 @@ body {
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../doi-ai-50k/"><span class="lag-desktop">Bắt đầu: Đội AI 50k</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<style>
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.pill{background:#fff;color:#1a1a1a;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.lag-short{max-width:820px;width:100%;margin:0 auto;padding:32px 24px 48px;line-height:1.6}
+.lag-short h2{font-size:24px;font-weight:800;margin:32px 0 10px}
+.lag-short h3{font-size:18px;font-weight:800}
+.lag-short ul,.lag-short ol{padding-left:22px}.lag-short li{margin:5px 0}
+.lag-short a{color:#4F46E5;font-weight:600}
+.lag-short .box{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:20px 24px;margin:20px 0}
+.lag-short .ok{background:#ecfdf3}
+.lag-short details .cards{margin:16px 0 0;padding:0}
+.lag-short summary{cursor:pointer}
+</style>
+
 
 
 
 <div class="hero">
   <h1>Setup đội AI trên Discord</h1>
   <div class="subtitle">Build your AI team on Discord</div>
-  <p>Hướng dẫn từng bước: từ cài đặt Hermes Agent, kết nối Discord, đến vận hành đội AI chuyên biệt — chạy local, miễn phí.</p>
+  <p>Cài Hermes Agent, nối Discord, vận hành đội AI chạy local, miễn phí.</p>
+  <div class="pills"><span class="pill">Cấp: Vừa</span><span class="pill">Thực hành: khoảng 1–2 giờ</span><span class="pill">Token: trung bình</span></div>
 </div>
 
+<main class="lag-short">
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một đội AI trên Discord chạy bằng Hermes Agent ngay trên máy của bạn. Mỗi bot lo một việc riêng.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Một máy tính để chạy local.</li>
+<li>Tài khoản Discord.</li>
+<li>Một AI để dán prompt cài đặt tự động, nếu muốn AI cài giúp.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Đọc <a href="part1.html">Phần 1</a>: Hermes Agent là gì, cần chuẩn bị những gì.</li>
+<li>Làm theo <a href="part2.html">Phần 2</a>: cài Hermes Agent, thiết lập CLIProxy, tạo bot Discord, kết nối lại.</li>
+<li>Muốn AI cài giúp: copy <a href="prompt.html">prompt cài đặt tự động</a> và dán cho AI.</li>
+<li>Sang <a href="part3.html">Phần 3</a>: tạo nhiều bot chuyên biệt và phân quyền.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Các bot có mặt trong máy chủ Discord của bạn. Mỗi bot giữ một vai riêng trong đội.</p>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <div class="cards">
   <a href="part1.html" class="card">
     <div class="card-label">Phần 1</div>
@@ -176,6 +209,8 @@ body {
     <div class="card-arrow">Xem prompt →</div>
   </a>
 </div>
+</details>
+</main>
 
 <div class="footer">
   <a href="https://github.com/linhnlm">linhnlm</a> · © 2026

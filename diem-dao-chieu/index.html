@@ -66,10 +66,40 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Điểm đảo chiều: công cụ chúng mình đang xây để trả lời câu hỏi &quot;khi nào vào lệnh&quot;</h1>
-  <p>Từ câu hỏi "khi nào vào lệnh" đến một trang tra mã VN100 và crypto do đội bot AI dựng, kèm quy trình kiểm thử và khuyến cáo.</p>
-  <div class="pills"><span class="pill">VN100 + 10 crypto</span><span class="pill">Đội bot AI làm</span><span class="pill">Thử nghiệm</span></div>
+  <p>Trang tra mã VN100 và crypto báo tín hiệu đảo chiều, do đội bot AI dựng. Đang thử nghiệm.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng vài ngày</span><span class="pill">Token: nhiều</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Dựng thử một công cụ tra mã báo tín hiệu đảo chiều từ dữ liệu giá thật. Kèm cách kiểm để không tự lừa mình.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Dữ liệu giá lịch sử của các mã cần theo dõi. Bài dùng cổ phiếu Việt Nam từ 2015, crypto từ 2019.</li>
+<li>Danh sách mã cố định, đối chiếu với văn bản chính thức của sở giao dịch.</li>
+<li>Một đội bot AI phân vai: viết đặc tả, duyệt, viết bài kiểm, code, chấm.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Chia dữ liệu như đề thi: phần cũ để xây quy tắc, phần mới giữ kín để chấm, chỉ mở một lần.</li>
+<li>Chọn khung nhìn trước. Bài dùng 5 phiên cho cổ phiếu, 5 nến 4 giờ cho crypto.</li>
+<li>Viết đặc tả cho trang: ô "Tín hiệu mới" và ô tra mã có đồ thị nến. Cho bot khác duyệt.</li>
+<li>Cho một bot viết bộ bài kiểm giấu kín, rồi mới cho bot khác code.</li>
+<li>Cho bot chấm cài lỗi cố ý để thử bộ bài kiểm. Chưa đạt thì làm lại, tối đa ba vòng.</li>
+<li>Ghi mọi tín hiệu thật vào nhật ký có khóa thời gian, không quay lại sửa.</li>
+<li>Chỉ tin một mã khi nó đã tích lũy đủ tín hiệu thật từ ngày chạy thật.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Gõ một mã là thấy giá, một câu kết luận và đồ thị đánh dấu các lần báo đúng hay sai. Mọi tín hiệu mang nhãn thử nghiệm, không phải khuyến nghị đầu tư.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Quy tắc vô tình "nhìn trộm" phần dữ liệu giữ kín: hủy toàn bộ kết quả và đổi luật chấm.</li>
+<li>Bản có quá nhiều bảng thống kê, khó dùng: đội đổi sang tra mã trực tiếp.</li>
+<li>Để AI tự khen mình: luôn cần bên chấm độc lập và một người quyết định cuối.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <h2>1. Nhu cầu</h2>
 <p>Ai chơi chứng khoán hoặc crypto cũng gặp cùng một câu hỏi: lúc nào thì giá sắp quay đầu, nên mua hay nên bán, mã nào đang có biến động gì và trong khoảng thời gian nào. Mình cũng vậy, đọc nhiều kênh phím chỉ báo mua bán nhưng không có cách nào biết họ nói trúng bao nhiêu, và mình muốn một thứ đơn giản hơn: gõ đúng một mã là biết ngay có tín hiệu đảo chiều sắp tới hay không. Từ nhu cầu đó, chúng mình bắt tay xây công cụ Điểm đảo chiều.</p>
 <h2>2. Xây dựng dựa trên gì, chọn mẫu ra sao</h2>
@@ -90,12 +120,10 @@ th,td{padding:8px;font-size:14px}
 <h2>5. Khuyến cáo</h2>
 <p>Công cụ này vẫn đang ở giai đoạn thử nghiệm. Mọi tín hiệu đưa ra đều mang nhãn rõ ràng: thử nghiệm, chưa chứng minh là tốt hơn đoán ngẫu nhiên. Hiện chưa có mã nào tích lũy đủ tín hiệu thật để được công nhận là đáng tin, và trang hiện chỉ chạy nội bộ, chưa mở rộng cho ai khác dùng. Đây không phải là khuyến nghị đầu tư, các bạn tự chịu trách nhiệm với quyết định của mình. Cách tính toán chi tiết bên trong, ai quan tâm thì cứ inbox cho chúng mình.</p>
 <p>Nếu các bạn muốn theo dõi các bài kiểu này, để lại Zalo cho chúng mình, follow Threads @aiforfun2810, và đọc thêm hướng dẫn tự dựng đội AI chi phí thấp tại: <a href="https://lazyai.cloud/doi-ai-50k/">https://lazyai.cloud/doi-ai-50k/</a></p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="san-pham" data-slug="aqualator"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../aqualator/">Aqualator: game nuôi cá trên web và cách nhờ AI làm trò tương tự</a></h3><p>Aqualator là game nuôi cá chạy ngay trên trình duyệt. Chúng mình giới thiệu cách chơi và lời nhờ mẫu để các bạn nhờ AI làm một trò nhỏ tương tự.</p></li><li class="lag-card" data-group="san-pham" data-slug="doi-ai-lam-game-2-ngay"><time datetime="2026-11-01">2026-11-01</time><h3><a href="../doi-ai-lam-game-2-ngay/">Đội AI làm một game viếng chùa online: từ nghiên cứu đến tên miền thật</a></h3><p>Trình tự đội bot AI làm game viếng chùa online: lấy nguồn, viết spec, đưa lên tên miền, cài test và chấm độc lập. Dự án đang tạm dừng.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-</div>
-<p class="small">Cập nhật 04/11/2026.</p>
 
+<p class="small">Cập nhật 04/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="san-pham" data-slug="aqualator"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../aqualator/">Aqualator: game nuôi cá trên web và cách nhờ AI làm trò tương tự</a></h3><p>Aqualator là game nuôi cá chạy ngay trên trình duyệt. Chúng mình giới thiệu cách chơi và lời nhờ mẫu để các bạn nhờ AI làm một trò nhỏ tương tự.</p></li><li class="lag-card" data-group="san-pham" data-slug="doi-ai-lam-game-2-ngay"><time datetime="2026-11-01">2026-11-01</time><h3><a href="../doi-ai-lam-game-2-ngay/">Đội AI làm một game viếng chùa online: từ nghiên cứu đến tên miền thật</a></h3><p>Trình tự đội bot AI làm game viếng chùa online: lấy nguồn, viết spec, đưa lên tên miền, cài test và chấm độc lập. Dự án đang tạm dừng.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>

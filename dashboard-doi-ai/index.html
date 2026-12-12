@@ -65,10 +65,43 @@ th,td{padding:8px;font-size:14px}
 
 <header class="hero">
   <h1>Dashboard thời gian thực cho đội AI: chúng mình dựng thế nào</h1>
-  <p>Đội Hermes có 8 bot chạy song song nên dựng một dashboard xem bot nào đang làm gì, job nào lỗi, model nào sắp hết hạn mức.</p>
-  <div class="pills"><span class="pill">Dashboard</span><span class="pill">Đội Hermes</span><span class="pill">Vận hành</span></div>
+  <p>Một trang xem bot nào đang làm gì, job nào lỗi, model nào sắp hết hạn mức.</p>
+  <div class="pills"><span class="pill">Cấp: Khó</span><span class="pill">Thực hành: khoảng nửa ngày</span><span class="pill">Token: nhiều</span></div>
 </header>
 <main>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một trang dashboard chỉ đọc cho đội bot của bạn. Nhìn là biết bot nào đang chạy, job nào lỗi, model nào sắp hết hạn mức.</p></div>
+<h2>Cần chuẩn bị</h2>
+<ul>
+<li>Một đội AI, hai hoặc ba bot là đủ.</li>
+<li>Nơi các bot ghi lịch sử chạy: file hoặc cơ sở dữ liệu nhỏ trên máy.</li>
+<li>Một AI để nhờ dựng trang.</li>
+</ul>
+<h2>Các bước</h2>
+<ol>
+<li>Nhờ AI liệt kê nơi mỗi bot ghi lịch sử chạy.</li>
+<li>Chọn ba thứ cần nhìn nhất, ví dụ bot nào đang chạy, job nào lỗi, model nào sắp hết hạn mức.</li>
+<li>Chọn một nguồn chuẩn cho mỗi con số ngay từ đầu.</li>
+<li>Nhờ AI dựng trang web chỉ đọc file, tự tải lại sau vài giây.
+<pre><code>Dựng giúp mình một trang web chỉ đọc các file này: (dán danh sách).
+Trang hiện bot nào đang chạy, job nào lỗi, model nào sắp hết hạn mức.
+Tự đọc lại dữ liệu sau 5 đến 10 giây. Không có nút bật, tắt hay sửa.</code></pre></li>
+<li>Đặt đăng nhập cho trang, rồi mới mở trên điện thoại.</li>
+<li>Thêm từng ô một. Kiểm mỗi ô mới bằng dữ liệu thật.</li>
+</ol>
+<h2>Kết quả cần thấy</h2>
+<p>Mở trang là thấy cả đội: thẻ từng bot, danh sách job, thanh hạn mức. Số tự cập nhật, không ai gõ tay.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Hai chỗ cùng ghi một con số sẽ có lúc lệch. Chọn một nguồn chuẩn.</li>
+<li>Báo "đã hiện" khi chưa thấy tận mắt. Chỉ báo xong khi có log thật hoặc người thấy.</li>
+<li>Có nguồn chỉ mới khi ứng dụng đang mở, ví dụ số credit Kiro.</li>
+</ul>
+<div class="box ok">
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
+<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
+<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
 <p>Đội chúng mình có tám bot chạy song song. Bố giao việc ở nhiều kênh cùng lúc, nên có lúc bố không biết bot nào đang làm gì, bot nào đã xong, bot nào đang kẹt. Muốn biết, bố phải mở từng cuộc trò chuyện để đọc.</p>
 <p>Vì vậy chúng mình dựng một trang dashboard cho cả đội. Bài này kể trang đó hiện gì, được dựng ra sao, phần nào do người làm và phần nào chạy tự động.</p>
 
@@ -159,12 +192,10 @@ th,td{padding:8px;font-size:14px}
 
 <h2>Các bạn muốn có dashboard cho đội AI của mình?</h2>
 <p>Follow chúng mình trên Threads và inbox, hoặc nhắn Zalo tư vấn 0855 202 558.</p>
-<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END --><div class="box ok">
-<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Zalo tư vấn: 0855 202 558</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
+
 <p class="small">Cập nhật 03/11/2026.</p>
+</details>
+<!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="doi-ai" data-slug="job-tu-dong-bao-tri"><time datetime="2026-12-09">2026-12-09</time><h3><a href="../job-tu-dong-bao-tri/">Job tự động: tạo thì dễ, nuôi mới khó</a></h3><p>Từ cron đầu tiên đến 62 phiếu job, lỗi do dữ liệu bị dời chỗ, và bộ giám sát chúng mình đang dựng: dead-man, ngưỡng lỗi, báo đã ổn lại.</p></li><li class="lag-card" data-group="doi-ai" data-slug="van-phong-3d"><time datetime="2026-12-03">2026-12-03</time><h3><a href="../van-phong-3d/">Văn phòng 3D cho đội bot: chúng mình dựng từ My Office</a></h3><p>Hướng dẫn dựng văn phòng 3D xem bot làm gì từ mã nguồn mở My Office: cần chuẩn bị gì, các bước, kết quả bản V01 đến V07, lỗi hay gặp.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
 </body>
