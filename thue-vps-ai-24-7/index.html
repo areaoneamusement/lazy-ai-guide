@@ -70,6 +70,7 @@ th,td{padding:8px;font-size:14px}
 </header>
 
 <main>
+<div class="box note"><p><b>Chưa chắc shop có cần bot?</b> Đọc trước bài <a href="../tro-ly-ai-truc-zalo-cho-shop/">Trợ lý AI trực Zalo cho shop nhỏ: làm được gì, không làm được gì, tốn bao nhiêu</a>, có câu lệnh thử ngay trên Claude hoặc ChatGPT, chưa cần cài gì.</p></div>
 <div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Một bot AI trên VPS trả lời Zalo 24/7. Bot hỏi nhu cầu, báo giá đúng bảng giá và gửi mã QR chuyển khoản.</p></div>
 <h2>Cần chuẩn bị</h2>
 <ul>
@@ -123,11 +124,12 @@ journalctl -u zalobot -f</code></pre></li>
 <li>Khách nhận mỗi câu hai lần: bot chạy ở hai nơi cùng một nick. Tắt hẳn một nơi.</li>
 <li>Zalo bắt xác minh: dùng VPS ở Việt Nam, nuôi nick vài ngày trước khi cho bot chạy.</li>
 <li>AI báo sai giá: để giá trong code, không cho AI tự viết số tiền.</li>
+<li>Khách gửi ảnh, sticker mà bot không trả lời đúng: bot kiểu này chỉ đọc chữ. Cho bot báo "đã nhận ảnh" và để người thật xem.</li>
 </ul>
 <div class="box ok">
 <h3 style="margin-top:0">Làm không kịp? Nhắn để được hỗ trợ</h3>
 <p>Mỗi shop một kiểu khách, một bảng giá. Bạn kể shop bán gì, khách hay hỏi gì, người viết gợi ý lộ trình: nên tự động bước nào trước, kiến thức viết thế nào để bot trả lời đúng.</p>
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta" href="https://zalo.me/0855202558" target="_blank" rel="noopener">Nhắn Zalo Lazy AI</a>
 <p class="small">Bạn vẫn tự làm được theo hướng dẫn ở trên, miễn phí.</p>
 </div>
 <details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
@@ -141,10 +143,11 @@ Bot AI trên VPS ──► hỏi nhu cầu ──► lưu form khách
    ├──► báo giá đúng bảng giá (giá lấy từ code, AI không tự bịa)
    ├──► khách đồng ý: tạo đơn + gửi ảnh mã QR chuyển khoản
    └──► ca khó: hẹn chủ shop gọi lại</div>
-<p>Bot của chúng mình làm đúng việc này trên Zalo <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Lazy AI</a>. Các bạn nhắn thử để xem bot hỏi chuyện thế nào.</p>
+<p>Bot của chúng mình làm đúng việc này trên Zalo <a href="https://zalo.me/0855202558" target="_blank" rel="noopener">Lazy AI</a>. Các bạn nhắn thử để xem bot hỏi chuyện thế nào.</p>
 
 <div class="box note">
 <p><b>Nói thật trước:</b> bot của chúng mình đang chạy 24/7 trên một MacBook cũ để ở nhà, chưa chạy trên VPS. Phần VPS dưới đây là cách làm chuẩn cho người không có máy để cắm cả ngày. Khi chuyển bot sang VPS, chúng mình sẽ cập nhật số liệu thật vào bài.</p>
+<p><b>Cập nhật 13/12/2026:</b> từ 11/12 bot chạy 24/7 trên một MacBook Air M1 cắm sạc, cài không ngủ khi gập nắp. Một chương trình canh kiểm tra 5 phút một lần, bot tắt thì tự bật lại. Điểm yếu còn lại của máy ở nhà: mất điện đột ngột thì phải có người gõ mật khẩu máy. Đó chính là lý do nên tính tới VPS.</p>
 </div>
 
 <h2>Vì sao thuê VPS</h2>
@@ -242,6 +245,8 @@ journalctl -u zalobot -f</code></pre>
 <tr><td>Zalo bắt xác minh, phiên bị thoát</td><td>Đăng nhập từ IP lạ, hoặc nick mới gửi quá nhiều tin</td><td>Dùng VPS ở Việt Nam, nick nuôi vài ngày trước khi cho bot chạy, đừng cho bot nhắn chủ động hàng loạt.</td></tr>
 <tr><td>Bot im sau vài ngày</td><td>Hết tiền API, hoặc tràn RAM</td><td>Xem <code>journalctl -u zalobot -n 50</code>. Nạp tiền API, kiểm tra bộ nhớ phụ ở bước 2.</td></tr>
 <tr><td>AI báo sai giá</td><td>Để AI tự viết số tiền</td><td>Chuyển giá vào code như phần trên.</td></tr>
+<tr><td>Khách gửi ảnh, sticker, bot trả lời lạc đề</td><td>Bot chỉ đọc chữ</td><td>Cho bot ghi lại "khách gửi ảnh" và báo người thật xem.</td></tr>
+<tr><td>Hai phiên bot cùng chạy, phiên đang chạy bị đá ra</td><td>Chạy thử một bản bot thứ hai trên cùng nick (chúng mình gặp 12/12)</td><td>Chỉ thử bằng chế độ không kết nối Zalo; bot tự kết nối lại sau vài phút.</td></tr>
 </table>
 
 <h2 id="loi-nho">Lời nhờ: dán vào ChatGPT / Claude / Gemini bản web</h2>
@@ -269,7 +274,8 @@ Viết đủ file bot.js, package.json, .env mẫu, và hướng dẫn chạy th
 
 
 
-<p class="small">Cập nhật 11/12/2026. Đã chạy thật: bot Zalo trả lời khách, lưu form, tạo đơn và gửi mã VietQR, trên MacBook để ở nhà. Phần VPS chưa chạy thật, sẽ cập nhật.</p>
+<p class="small">Đọc thêm: <a href="../tro-ly-ai-truc-zalo-cho-shop/">Trợ lý AI trực Zalo cho shop nhỏ làm được gì, không làm được gì</a>.</p>
+<p class="small">Cập nhật 13/12/2026 (bản đầu 11/12/2026). Đã chạy thật: bot Zalo trả lời khách, lưu form, tạo đơn và gửi mã VietQR, trên MacBook để ở nhà. Phần VPS chưa chạy thật, sẽ cập nhật.</p>
 </details>
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
