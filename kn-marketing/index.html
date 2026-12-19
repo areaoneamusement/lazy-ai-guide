@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho tiếp thị: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin marketing của Anthropic: soạn nội dung, lập chiến dịch, kiểm SEO. Cách cài trên Cowork, Claude Code và cách gọi 8 kỹ năng.">
-<meta property="og:title" content="Kỹ năng Claude cho tiếp thị: cách cài và cách gọi">
+<title>Kỹ năng Claude cho marketing: 8 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="8 kỹ năng Claude cho người làm marketing: soạn nội dung, lập chiến dịch, chuỗi email, rà giọng thương hiệu, kiểm SEO, báo cáo hiệu quả. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho marketing: 8 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,100 +62,131 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho tiếp thị: cách cài và cách gọi</h1>
-  <p>8 kỹ năng: soạn nội dung, lập chiến dịch, chuỗi email, báo cáo và kiểm SEO.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Người làm marketing ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>8 kỹ năng Claude viết riêng cho người làm tiếp thị: soạn nội dung, lập chiến dịch, chuỗi email, giữ giọng thương hiệu, kiểm SEO, báo cáo. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">8 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude viết một bài đăng, lập kế hoạch chiến dịch hoặc kiểm SEO cho website. Dán nội dung hay số liệu là dùng được.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Thông tin sản phẩm, đối tượng khách và giọng văn mong muốn.</li><li>HubSpot, Klaviyo, Ahrefs nếu muốn nối (không bắt buộc).</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>marketing</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install marketing@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>marketing</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Viết bài giới thiệu sản phẩm cho trang Facebook, giọng thân thiện, dưới 150 chữ.
-Lập kế hoạch chiến dịch ra mắt sản phẩm mới trong sáu tuần, nhắm vào chủ cửa hàng nhỏ.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/marketing:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/marketing:seo-audit</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude trả bản nháp theo định dạng từng kênh, hoặc kế hoạch có mục tiêu, kênh, lịch nội dung theo tuần. Kết quả SEO chia việc làm nhanh và việc dài hạn.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Gõ <code>/marketing:content-creation</code> không chạy được. Kỹ năng này Claude tự dùng khi các bạn nhờ viết.</li><li>Làm trên Facebook, Zalo, TikTok thì không cần nối gì, cứ dán nội dung vào.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Ngày nào cũng phải ra bài cho Facebook, website, email mà ý tưởng thì cạn dần.</li>
+<li>Mỗi chiến dịch lại dựng kế hoạch, lịch nội dung từ trang trắng.</li>
+<li>Cuối tháng gom số liệu từ mấy nền tảng để làm báo cáo, xong chẳng còn sức nghĩ xem nên tối ưu gì.</li>
+<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc marketing.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Người làm tiếp thị lo nội dung, chiến dịch, giọng thương hiệu, theo dõi đối thủ và báo cáo kết quả. Nhóm kỹ năng <code>marketing</code> của Anthropic gom các việc đó lại để Claude làm phần soạn và phân tích nháp.</p>
-<p>Plugin <code>marketing</code> có <strong>8 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin nói thêm rằng các bạn nên khai báo giọng thương hiệu, hướng dẫn phong cách và chân dung khách hàng trong một file cài đặt cục bộ, để Claude khỏi hỏi lại mỗi lần.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin marketing trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề marketing.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"viết bài giới thiệu sản phẩm cho trang Facebook, giọng thân thiện, dưới 150 chữ"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Claude soạn bản nháp và phân tích, bạn là người chốt.</p>
+
+<h2>8 kỹ năng, chia 4 lớp theo nhịp công việc</h2>
+<p>Đừng học cả 8 một lúc. Chọn lớp đang làm bạn mệt nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Soạn nội dung hằng ngày</h3>
+<p><strong>Soạn nội dung</strong> (<code>draft-content</code>): bài blog, bài mạng xã hội, bản tin email, trang đích, thông cáo báo chí, ca nghiên cứu, đúng định dạng từng kênh, có gợi ý SEO và nhiều lựa chọn tiêu đề.</p>
+<p><strong>Nền tảng viết nội dung</strong> (<code>content-creation</code>): cách viết nội dung theo từng kênh mà Claude tự dùng khi bạn nhờ viết. Bạn không gõ lệnh cho kỹ năng này.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết bài giới thiệu sản phẩm cho trang Facebook, giọng thân thiện, dưới 150 chữ.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Chiến dịch và chuỗi email</h3>
+<p><strong>Lập kế hoạch chiến dịch</strong> (<code>campaign-plan</code>): mục tiêu, đối tượng, thông điệp, kênh, lịch nội dung theo tuần và chỉ số thành công.</p>
+<p><strong>Chuỗi email</strong> (<code>email-sequence</code>): chuỗi nhiều email đầy đủ nội dung, thời điểm gửi, rẽ nhánh, điều kiện dừng; dùng cho chào khách mới, nuôi khách tiềm năng, kéo khách cũ quay lại, ra mắt sản phẩm; có gợi ý thử A/B.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Lập kế hoạch chiến dịch ra mắt sản phẩm mới trong sáu tuần, nhắm vào chủ cửa hàng nhỏ.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Thương hiệu và đối thủ</h3>
+<p><strong>Rà giọng thương hiệu</strong> (<code>brand-review</code>): soát nội dung theo giọng thương hiệu và hướng dẫn phong cách, chỉ chỗ lệch kèm cách sửa trước và sau; soát cả lời khẳng định thiếu căn cứ, thiếu miễn trừ và các cờ pháp lý.</p>
+<p><strong>So sánh đối thủ</strong> (<code>competitive-brief</code>): so định vị và thông điệp với đối thủ, chỉ ra khoảng trống nội dung, cơ hội và mối đe dọa.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Rà bản nháp này theo giọng thương hiệu của bên mình rồi chỉ chỗ cần sửa.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Đo lường và SEO</h3>
+<p><strong>Báo cáo hiệu quả</strong> (<code>performance-report</code>): chỉ số chính, xu hướng, điểm thắng và điểm hụt, kèm đề xuất tối ưu theo thứ tự ưu tiên; dùng khi kết thúc chiến dịch hoặc báo cáo tuần, tháng, quý.</p>
+<p><strong>Kiểm tra SEO</strong> (<code>seo-audit</code>): nghiên cứu từ khóa, phân tích trên trang, khoảng trống nội dung, kiểm tra kỹ thuật, so với đối thủ; chia thành việc làm nhanh và việc đầu tư dài hạn.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Dựng báo cáo hiệu quả chiến dịch tháng này từ số liệu mình dán vào.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>marketing</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>marketing</code> và bấm cài. Cài xong là dùng được ngay.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm tiếp thị.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install marketing@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. README gốc ghi: kỹ năng tự chạy khi đúng việc, và lệnh gõ tắt dùng được ngay trong phiên làm việc.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>marketing</code>. Theo Docs, các bạn cũng có thể gõ <code>/</code> rồi tìm kỹ năng của plugin dưới dạng <code>/marketing:&lt;tên-kỹ-năng&gt;</code>.</li>
-<li><strong>NGƯỜI (nên làm):</strong> khai báo giọng thương hiệu, hướng dẫn phong cách và chân dung khách hàng trong file cài đặt cục bộ. README gốc khuyên làm vậy để <code>/marketing:draft-content</code> và <code>/marketing:brand-review</code> tự áp dụng chuẩn của bên các bạn. README không nêu tên file hay mẫu cụ thể, nên các bạn hỏi Claude hướng dẫn chi tiết. Nếu chưa khai báo, Claude sẽ hỏi hoặc rà theo tiêu chí chung về độ rõ, nhất quán, chuyên nghiệp.</li>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install marketing@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>marketing</code> là được.</li>
 </ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable marketing@knowledge-work-plugins
-claude plugin uninstall marketing@knowledge-work-plugins</pre>
-<p><strong>Nối công cụ (không bắt buộc):</strong> README không đặt việc nối công cụ làm điều kiện để cài. CONNECTORS.md của nhóm liệt kê các loại sau.</p>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Chuẩn bị vài dòng về sản phẩm, khách hàng bạn nhắm tới và một đoạn bài cũ đúng giọng thương hiệu của bên mình. Đoạn mẫu này giúp bản nháp bớt cứng hơn nhiều.</li>
+<li><strong>Dùng sản phẩm mẫu hoặc số liệu đã che</strong> cho lần thử đầu, nhất là khi làm báo cáo.</li>
+<li>Nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên), nhớ nói rõ kênh: Facebook, Zalo, TikTok, website hay email.</li>
+<li>Đọc lại như đang duyệt bài của một bạn mới vào team. Chỗ nào chưa đúng giọng thì nói lại chỗ đó.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho người làm marketing ở Việt Nam</h3>
 <ul>
-<li>Chat: Slack, hoặc Microsoft Teams.</li>
-<li>Thiết kế: Canva, Figma, hoặc Adobe Creative Cloud.</li>
-<li>Tự động hóa tiếp thị: HubSpot, hoặc Marketo, Pardot, Mailchimp.</li>
-<li>Phân tích sản phẩm: Amplitude, hoặc Mixpanel, Google Analytics.</li>
-<li>Cơ sở tri thức: Notion, hoặc Confluence, Guru.</li>
-<li>SEO: Ahrefs, Similarweb, hoặc Semrush, Moz.</li>
-<li>Email marketing: Klaviyo, hoặc Mailchimp, Brevo, Customer.io.</li>
-<li>Phân tích tiếp thị: Supermetrics, hoặc Google Analytics, Mailchimp, Semrush.</li>
+<li>Kỹ năng viết theo thông lệ Mỹ: ví dụ trong tài liệu gốc là blog B2B, khách doanh nghiệp lớn, công cụ như HubSpot, Klaviyo, Ahrefs. Kênh ở Việt Nam khác, nên <strong>nói rõ kênh và đối tượng</strong> của bạn, và yêu cầu viết bằng tiếng Việt.</li>
+<li>Làm việc trên Facebook, Zalo, TikTok và bảng tính thì không cần nối gì, cứ dán nội dung hoặc số liệu vào.</li>
+<li>Bài có lời khẳng định về sản phẩm (công dụng, so sánh, khuyến mãi) thì nhờ <code>brand-review</code> soát trước, rồi <strong>đối chiếu với quy định quảng cáo hiện hành của Việt Nam</strong> và quy định của công ty.</li>
+<li>Số liệu khách hàng và danh sách email là dữ liệu nhạy cảm. Hỏi IT và pháp chế công ty trước khi tải dữ liệu thật lên hoặc nối công cụ.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm marketing và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm marketing</h2>
+<ul>
+<li><a href="../kn-sales/">Kỹ năng Claude cho bán hàng</a>: nối từ khách tiềm năng sang thương vụ.</li>
+<li><a href="../kn-design/">Kỹ năng Claude cho nhà thiết kế</a>: khi cần phối hợp phần hình ảnh.</li>
+<li><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ</a>: nếu bạn tự làm marketing cho shop của mình.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs của Claude Code.</p>
-<ul>
-<li><strong>Nói việc bằng lời thường.</strong> Các bạn cứ kể việc cần làm, kỹ năng tự chạy khi đúng việc.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> <code>/marketing:&lt;tên-kỹ-năng&gt;</code>. Theo Docs, kỹ năng của plugin luôn có tên dạng <code>/tên-plugin:tên-kỹ-năng</code>.</li>
-</ul>
-<p>Ba ví dụ cho nhóm tiếp thị:</p>
-<ul>
-<li><code>/marketing:draft-content</code>, rồi nói loại nội dung, chủ đề, đối tượng, thông điệp chính, giọng văn và độ dài. README gốc có ví dụ gọi lệnh theo cách này.</li>
-<li><code>/marketing:campaign-plan</code>, rồi nói mục tiêu, đối tượng và khung thời gian của chiến dịch.</li>
-<li><code>/marketing:seo-audit</code>, rồi đưa địa chỉ website hoặc chủ đề cần kiểm.</li>
-</ul>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<p>Danh sách dưới đây gồm đủ 8 kỹ năng, đếm từ thư mục <code>skills</code> của plugin.</p>
-<ul>
-<li><code>/marketing:brand-review</code>: Rà nội dung theo giọng thương hiệu, hướng dẫn phong cách và các trụ cột thông điệp; chỉ ra chỗ lệch theo mức độ, kèm cách sửa trước và sau. Cũng soát lời khẳng định thiếu căn cứ, thiếu miễn trừ và các cờ pháp lý. <em>Câu gọi mẫu:</em> "Rà bản nháp này theo giọng thương hiệu của bên mình rồi chỉ chỗ cần sửa."</li>
-<li><code>/marketing:campaign-plan</code>: Lập bản kế hoạch chiến dịch đầy đủ: mục tiêu, đối tượng, thông điệp, kênh, lịch nội dung theo tuần và chỉ số thành công. <em>Câu gọi mẫu:</em> "Lập kế hoạch chiến dịch ra mắt sản phẩm mới trong sáu tuần, nhắm vào chủ cửa hàng nhỏ."</li>
-<li><code>/marketing:competitive-brief</code>: Nghiên cứu đối thủ và lập bản so sánh định vị, thông điệp, kèm khoảng trống nội dung, cơ hội và mối đe dọa. Dùng khi làm tài liệu bán hàng hoặc khi đối thủ có động thái mới. <em>Câu gọi mẫu:</em> "Lập bản so sánh định vị của bên mình với hai đối thủ chính."</li>
-<li><code>/marketing:content-creation</code>: Kỹ năng nền để soạn nội dung tiếp thị theo kênh (bài blog, mạng xã hội, bản tin email, trang đích, thông cáo báo chí, ca nghiên cứu). Theo khai báo trong kho gốc, kỹ năng này không gõ trực tiếp được: Claude tự dùng khi các bạn nhờ viết nội dung. <em>Câu gọi mẫu:</em> "Viết giúp mình ba tiêu đề và một đoạn mở bài cho bài blog về cách chọn máy lọc nước."</li>
-<li><code>/marketing:draft-content</code>: Soạn bài blog, bài mạng xã hội, bản tin email, trang đích, thông cáo báo chí, ca nghiên cứu, theo định dạng từng kênh và gợi ý SEO. Có thể đưa nhiều lựa chọn tiêu đề hoặc dòng tiêu đề email. <em>Câu gọi mẫu:</em> "Viết bài giới thiệu sản phẩm cho trang Facebook, giọng thân thiện, dưới 150 chữ."</li>
-<li><code>/marketing:email-sequence</code>: Thiết kế và soạn chuỗi nhiều email đầy đủ nội dung, thời điểm gửi, rẽ nhánh, điều kiện dừng và mốc tham chiếu hiệu quả. Dùng cho chuỗi chào khách mới, nuôi khách tiềm năng, kéo khách cũ quay lại, ra mắt sản phẩm; có gợi ý thử A/B. <em>Câu gọi mẫu:</em> "Soạn chuỗi năm email chào khách mới đăng ký dùng thử."</li>
-<li><code>/marketing:performance-report</code>: Dựng báo cáo hiệu quả tiếp thị: chỉ số chính, xu hướng, điểm thắng và điểm hụt, kèm đề xuất tối ưu theo thứ tự ưu tiên. Dùng khi kết thúc chiến dịch hoặc làm báo cáo tuần, tháng, quý. <em>Câu gọi mẫu:</em> "Dựng báo cáo hiệu quả chiến dịch tháng này từ số liệu mình dán vào."</li>
-<li><code>/marketing:seo-audit</code>: Kiểm tra SEO toàn diện: nghiên cứu từ khóa, phân tích trên trang, khoảng trống nội dung, kiểm tra kỹ thuật, so sánh đối thủ. Kết quả chia thành việc làm nhanh có hiệu quả sớm và đầu tư dài hạn. <em>Câu gọi mẫu:</em> "Kiểm tra SEO cho website của mình và cho biết việc nào làm trước."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Các ví dụ trong README (blog B2B, khách doanh nghiệp lớn) viết cho thị trường Mỹ. Nhận xét của chúng mình: các bạn nên nói rõ kênh mình dùng, vì chợ trực tuyến và mạng xã hội ở Việt Nam khác kênh trong ví dụ.</li>
-<li>Các công cụ trong CONNECTORS.md (HubSpot, Klaviyo, Ahrefs…) là ví dụ của thị trường Mỹ. Nhận xét của chúng mình: nhiều đội ở Việt Nam làm việc trên Facebook, Zalo, TikTok và bảng tính, các bạn vẫn dán nội dung hoặc số liệu vào cuộc trò chuyện là dùng được, không cần nối gì.</li>
-<li>Nhận xét của chúng mình: kỹ năng soạn nội dung viết sẵn khung tiếng Anh. Các bạn nên yêu cầu viết bằng tiếng Việt và cho một đoạn mẫu giọng thương hiệu thật của bên mình để bản nháp bớt cứng.</li>
-<li>Khi bản nháp có lời khẳng định về sản phẩm, các bạn nên nhờ <code>/marketing:brand-review</code> soát lời khẳng định thiếu căn cứ trước khi đăng, rồi đối chiếu với quy định quảng cáo hiện hành. Phần đối chiếu quy định là ý của chúng mình.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, khai báo giọng thương hiệu, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/marketing:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng. Ví dụ:</p>
+<pre><code>/marketing:draft-content Bài Facebook giới thiệu sản phẩm mới, cho chủ cửa hàng nhỏ, giọng thân thiện, dưới 150 chữ
+/marketing:campaign-plan Ra mắt sản phẩm mới trong sáu tuần, nhắm vào chủ cửa hàng nhỏ
+/marketing:seo-audit</code></pre>
+<p>Với <code>draft-content</code>, nói kèm loại nội dung, chủ đề, đối tượng, thông điệp chính, giọng văn và độ dài. Với <code>campaign-plan</code>, nói mục tiêu, đối tượng và khung thời gian. Với <code>seo-audit</code>, đưa địa chỉ website hoặc chủ đề cần kiểm.</p>
+<p>Riêng <code>content-creation</code> được khai báo là không gõ trực tiếp được: Claude tự dùng khi bạn nhờ viết nội dung, gõ <code>/marketing:content-creation</code> sẽ không chạy.</p>
+<p>Khai báo giọng thương hiệu (nên làm): README gốc khuyên khai báo giọng thương hiệu, hướng dẫn phong cách và chân dung khách hàng trong file cài đặt cục bộ, để <code>draft-content</code> và <code>brand-review</code> tự áp dụng. README không nêu tên file hay mẫu cụ thể, nên bạn hỏi Claude hướng dẫn chi tiết. Chưa khai báo thì Claude sẽ hỏi, hoặc rà theo tiêu chí chung về độ rõ, nhất quán, chuyên nghiệp.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable marketing@knowledge-work-plugins
+claude plugin uninstall marketing@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): danh sách trong kho gốc gồm chat (Slack, Teams), thiết kế (Canva, Figma, Adobe Creative Cloud), tự động hóa tiếp thị (HubSpot, Marketo, Pardot, Mailchimp), phân tích sản phẩm (Amplitude, Mixpanel, Google Analytics), cơ sở tri thức (Notion, Confluence, Guru), SEO (Ahrefs, Similarweb, Semrush, Moz), email marketing (Klaviyo, Mailchimp, Brevo, Customer.io) và phân tích tiếp thị (Supermetrics, Google Analytics, Mailchimp, Semrush). Chưa nối gì vẫn dùng được bằng cách dán nội dung hoặc tải file lên.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

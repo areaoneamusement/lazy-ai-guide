@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho nhân viên bán hàng: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Nhóm sales của Anthropic có 36 kỹ năng cho người bán hàng: cách cài trên Cowork và Claude Code, cách gọi bằng /sales và danh sách đầy đủ.">
-<meta property="og:title" content="Kỹ năng Claude cho nhân viên bán hàng: cách cài và cách gọi">
+<title>Kỹ năng Claude cho bán hàng: 36 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="36 kỹ năng Claude cho nhân viên kinh doanh và trưởng nhóm: chuẩn bị cuộc gọi, thư theo dõi, tìm hiểu khách, rà thương vụ, dự báo. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho bán hàng: 36 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,148 +62,157 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho nhân viên bán hàng: cách cài và cách gọi</h1>
-  <p>Cài plugin sales của Anthropic và gọi 36 kỹ năng bán hàng bằng lệnh /sales.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 15 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Người bán hàng ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>36 kỹ năng Claude viết riêng cho nhân viên kinh doanh và trưởng nhóm bán hàng: chuẩn bị cuộc gọi, thư theo dõi, tìm hiểu khách, rà thương vụ, dự báo. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">36 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Cài plugin <code>sales</code> và nhờ Claude chuẩn bị cuộc gọi, soạn thư theo dõi, viết dự báo quý.</p></div>
-<h2>Cần chuẩn bị</h2>
-<ul><li>Claude Cowork hoặc Claude Code.</li><li>Một việc bán hàng thật: cuộc họp sắp tới, ghi chú cuộc gọi, hoặc file xuất pipeline.</li><li>Xem quy định công ty về dữ liệu khách trước khi nối hộp thư hay công cụ ghi âm.</li></ul>
-<h2>Các bước</h2>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Trước mỗi cuộc gặp khách lại lục email, ghi chú, tin nhắn cũ để nhớ lần trước đã nói gì.</li>
+<li>Gọi xong khách là biết phải viết thư theo dõi, cập nhật CRM, mà cứ để đến cuối ngày rồi quên.</li>
+<li>Cuối tuần, cuối quý bị hỏi "quý này chốt được bao nhiêu?" mà phải ngồi gom số cả buổi.</li>
+<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc bán hàng.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
+</div>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề bán hàng.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"chuẩn bị cho mình cuộc họp 3 giờ chiều với công ty Minh Phát"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Thư gửi khách và thay đổi trong CRM đều là bản nháp, chưa có gì được gửi hay ghi cho tới khi bạn đồng ý.</p>
+
+<h2>36 kỹ năng, chia 4 lớp theo nhịp bán hàng</h2>
+<p>36 nghe thì nhiều, nhưng bạn không cần học hết. Bắt đầu với lớp 1, vì đó là việc ngày nào cũng làm. Lớp nào chưa cần thì để đó.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Một ngày làm việc</h3>
+<p><strong>Thiết lập lần đầu</strong> (<code>setup</code>): xem công cụ nào đã nối và mở thêm được gì, học cách bạn viết thư từ email đã gửi, dựng một bảng theo dõi mẫu.</p>
+<p><strong>Bản tin buổi sáng</strong> (<code>daily-briefing</code>): họp hôm nay kèm thông tin khách, thương vụ sắp chốt (đánh dấu cái đã nguội), email khách đang chờ, việc nên làm trước.</p>
+<p><strong>Chuẩn bị cuộc gọi</strong> (<code>call-prep</code>): người dự họp, lịch sử khách, nội dung các cuộc gọi trước, tình trạng thương vụ, câu hỏi khám phá gợi ý.</p>
+<p><strong>Tóm tắt cuộc gọi</strong> (<code>call-summary</code>): biến ghi chú hoặc bản ghi cuộc gọi thành thư theo dõi gửi khách, tóm tắt cho nhóm và đề xuất cập nhật CRM.</p>
+<p><strong>Quét hộp thư</strong> (<code>inbox-sweep</code>): phân loại email khách chưa đọc, xếp ưu tiên, soạn sẵn thư trả lời.</p>
+<p><strong>Đặt lịch họp</strong> (<code>schedule-meeting</code>): tìm giờ phù hợp, soạn thư mời, đặt lịch trên Google Calendar hoặc Outlook, ghi sự kiện vào CRM.</p>
+<p><strong>Ghi hoạt động</strong> (<code>log-activity</code>): ghi cuộc gọi, cuộc họp, email đã diễn ra vào đúng khách và thương vụ trong CRM; chỉ lưu khi bạn bảo.</p>
+<p><strong>Chốt ngày</strong> (<code>end-of-day</code>): rà các cuộc gọi trong ngày, cập nhật CRM, ghi lại cam kết, đưa ra ba việc đầu tiên của ngày mai. Đi cặp với bản tin buổi sáng.</p>
+<p><strong>Tổng kết tuần</strong> (<code>weekly-wrap</code>): cái gì đã chốt, đã tiến, bị trượt, thứ Hai có gì; có thể soạn sẵn bài đăng cho kênh chat của nhóm.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Tóm tắt cuộc gọi với công ty Minh Phát từ ghi chú này và soạn thư theo dõi giúp mình.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Hiểu khách và tìm khách mới</h3>
+<p><strong>Tìm hiểu công ty</strong> (<code>account-research</code>): tổng quan, tin gần đây, ưu tiên có thể có, mức hợp với khách hàng lý tưởng (ICP), đối chiếu xem CRM đã có công ty này chưa.</p>
+<p><strong>Bối cảnh khách đang có</strong> (<code>account-context</code>): một bản tóm tắt gom từ CRM, email, tài liệu, bản ghi cuộc gọi và chat nội bộ.</p>
+<p><strong>Sơ đồ người trong thương vụ</strong> (<code>stakeholder-map</code>): vai trò, ảnh hưởng, thái độ, ai còn thiếu và đường tiếp cận người bạn chưa gặp.</p>
+<p><strong>Soạn thư tiếp cận</strong> (<code>draft-outreach</code>): email tiếp cận cá nhân hóa hoặc chuỗi nhiều lần liên hệ, để dạng bản nháp cho bạn xem lại.</p>
+<p><strong>Chấm điểm khách tiềm năng</strong> (<code>lead-triage</code>): chấm một khách mới hoặc xếp hạng cả danh sách tồn theo ICP, đề xuất mức ưu tiên và việc tiếp theo.</p>
+<p><strong>Phân công khách</strong> (<code>route-lead</code>): quyết định ai nhận một khách chưa có người phụ trách theo quy tắc của tổ chức, kèm ghi chú bàn giao.</p>
+<p><strong>Chia hạng khách</strong> (<code>account-tiering</code>): chấm điểm và chia hạng danh sách khách theo mức hợp ICP và tín hiệu quan tâm, để biết nên dành thời gian cho ai.</p>
+<p><strong>Kế hoạch khách hàng</strong> (<code>account-plan</code>): hiện trạng, mục tiêu, độ phủ người liên hệ, bản đồ cơ hội, rủi ro và kế hoạch hành động cho khách chiến lược.</p>
+<p><strong>Tìm chỗ bán thêm</strong> (<code>expansion-whitespace</code>): khách đang dùng gì, có thể dùng thêm gì, bằng chứng cho từng hướng.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Xếp hạng giúp mình danh sách khách tiềm năng trong file này, nhóm nào nên gọi trước?</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Đẩy thương vụ đến lúc chốt</h3>
+<p><strong>Rà một thương vụ</strong> (<code>deal-review</code>): điểm sức khỏe theo tín hiệu, rủi ro, chỗ còn thiếu và việc nên làm tiếp.</p>
+<p><strong>Còn thiếu gì để đi tiếp</strong> (<code>deal-advance-gap</code>): cần gì để sang giai đoạn kế tiếp và để chốt, ai làm, hạn khi nào.</p>
+<p><strong>Tín hiệu thương vụ</strong> (<code>deal-signals</code>): theo dõi cả danh mục, cảnh báo thương vụ im ắng, ngày chốt trượt dần, người ủng hộ đổi vị trí, đối thủ được nhắc tới. Có thể đặt chạy theo lịch.</p>
+<p><strong>Kịch bản thương vụ trượt</strong> (<code>deal-slip-scenario</code>): nếu một thương vụ lùi, nhỏ lại hoặc mất thì chỉ tiêu bị ảnh hưởng ra sao, cần bù bao nhiêu pipeline.</p>
+<p><strong>Kế hoạch chốt</strong> (<code>close-plan</code>): lý do khách nên mua và mua lúc này, cách tính lợi ích, từng bước có ngày tháng tới lúc ký.</p>
+<p><strong>Xử lý phản đối</strong> (<code>handle-objection</code>): khách thực sự đang nói gì, cách đáp từng hiệu quả, bằng chứng nên dùng, dựa trên lịch sử thắng thua của chính bạn.</p>
+<p><strong>Thông tin đối thủ</strong> (<code>competitive-intelligence</code>): cách đánh một đối thủ trong một thương vụ, và thẻ so sánh (battlecard) trên cả danh mục.</p>
+<p><strong>Làm tài liệu cho khách</strong> (<code>create-an-asset</code>): bài thuyết trình, tờ một trang, tài liệu để lại, từ dữ liệu khách và tài liệu đã duyệt, không bịa số liệu.</p>
+<p><strong>Cập nhật thương vụ</strong> (<code>update-opportunity</code>): đẩy giai đoạn, dời ngày chốt, ghi bước tiếp theo; cho xem trước và sau, chỉ ghi điều bạn chấp nhận.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Khách nói bên mình đắt hơn đối thủ, mình nên đáp thế nào?</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Pipeline, dự báo và khách sau khi mua</h3>
+<p><strong>Rà pipeline</strong> (<code>pipeline-review</code>): sức khỏe từng giai đoạn: độ bao phủ, tuổi thương vụ, tỷ lệ chuyển, thương vụ có rủi ro.</p>
+<p><strong>Kiểm dữ liệu CRM</strong> (<code>crm-hygiene-check</code>): chỉ đọc, liệt kê trường còn trống, ngày quá hạn, giai đoạn không khớp để bạn sửa.</p>
+<p><strong>Dự báo</strong> (<code>forecast</code>): phần chắc chắn (commit), phần có thể thêm (best-case) và phần pipeline, cho họp dự báo hoặc buổi 1:1 với quản lý.</p>
+<p><strong>Pipeline cả nhóm</strong> (<code>team-pipeline</code>): cho trưởng nhóm, gộp theo người và giai đoạn, đánh dấu chỗ cần kèm cặp.</p>
+<p><strong>Chuẩn bị 1:1</strong> (<code>rep-context</code>): trưởng nhóm xem pipeline, hoạt động gần đây và chỗ một nhân viên có thể cần giúp.</p>
+<p><strong>Phân tích thắng thua</strong> (<code>win-loss-review</code>): tìm quy luật trong các thương vụ vừa đóng: mất ở giai đoạn nào, phản đối hay gặp.</p>
+<p><strong>Sức khỏe khách hàng</strong> (<code>customer-health</code>): độ gắn bó, xu hướng tương tác, tín hiệu rủi ro, chuẩn bị họp rà soát định kỳ (QBR).</p>
+<p><strong>Tiếng nói khách hàng</strong> (<code>customer-voice</code>): lời khách nói thật về một chủ đề, có ghi nguồn, từ bản ghi cuộc gọi và email.</p>
+<p><strong>Radar gia hạn</strong> (<code>renewal-radar</code>): hợp đồng sắp gia hạn, thời điểm, rủi ro và khả năng tăng giá trị.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết dự báo quý này giúp mình từ file xuất pipeline này.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li>Trên Claude Cowork: vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>sales</code> và bấm cài.</li>
-<li>Hoặc trên Claude Code: mở terminal, chạy hai lệnh sau.
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>sales</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
 <pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install sales@knowledge-work-plugins</code></pre></li>
-<li>Kiểm tra: trong Claude Code gõ <code>/plugin</code>, xem thẻ Installed có <code>sales</code>.</li>
-<li>Gọi kỹ năng đầu tiên: gõ lệnh kèm việc cần làm (hoặc chỉ nói việc bằng lời thường).
-<pre><code>/sales:call-prep Chuẩn bị cho mình cuộc họp 3 giờ chiều với công ty Minh Phát.</code></pre></li>
-<li>Thử thêm việc khác, mỗi lần một dòng.
-<pre><code>/sales:call-summary Tóm tắt cuộc gọi với công ty Minh Phát và soạn thư theo dõi giúp mình.
-/sales:forecast Viết dự báo quý này giúp mình từ file xuất pipeline này.</code></pre></li>
-<li>Đọc lại kết quả, sửa chỗ chưa đúng trước khi dùng.</li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>sales</code> là được.</li>
 </ol>
-<h2>Kết quả cần thấy</h2>
-<p>Gõ <code>/sales:</code> sẽ thấy các lệnh của plugin. Claude trả về bản chuẩn bị cuộc gọi, thư theo dõi, hoặc bản dự báo. Chưa có gì được gửi hay ghi vào CRM khi các bạn chưa đồng ý.</p>
-<h2>Lỗi hay gặp</h2>
-<ul><li>Không thấy lệnh <code>/sales:</code>: mở phiên mới rồi gõ <code>/plugin</code> kiểm lại.</li><li>Chưa nối công cụ nào: cứ dán nội dung hoặc tải file lên, kỹ năng vẫn chạy.</li><li>Thư gửi khách chưa ổn: đọc lại kỹ trước khi đồng ý gửi.</li></ul>
 <div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhóm bán hàng dành cho nhân viên kinh doanh và trưởng nhóm bán hàng. Các kỹ năng trong nhóm giúp chuẩn bị cuộc gọi, tóm tắt và theo dõi sau cuộc gọi, tìm hiểu khách, xử lý thương vụ, rà pipeline và viết dự báo. Plugin <code>sales</code> có 36 kỹ năng (chúng mình đếm thật trong kho gốc của Anthropic).</p>
-<p>Các kỹ năng làm việc với công cụ nhóm các bạn đang dùng (CRM, email, lịch, chat, công cụ ghi âm cuộc gọi). Chưa nối công cụ nào thì các bạn tải file lên hoặc dán ghi chú, kỹ năng vẫn chạy từ đó.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin sales trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<p>Có hai cách, tùy các bạn dùng ứng dụng nào.</p>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Thử ngay việc đầu tiên</h2>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>sales</code> và cài.</li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt. Kỹ năng chạy khi các bạn nói đúng việc.</li>
+<li>Lấy ghi chú của một cuộc gọi gần đây, hoặc xuất danh sách khách, pipeline ra Excel hoặc CSV. Bạn quản lý khách bằng Zalo hay Google Sheets cũng được, cứ dán hoặc tải file lên, không cần nối CRM.</li>
+<li><strong>Dùng tên khách giả và số liệu mẫu</strong> cho lần thử đầu, như công ty "Minh Phát" trong các câu mẫu ở trên.</li>
+<li>Nói một việc ở lớp 1 (câu mẫu ở trên). Claude trả về bản nháp, chưa gửi gì cho ai.</li>
+<li>Đọc lại như đang duyệt bản nháp của một đồng nghiệp mới. Thư gửi khách chưa đúng giọng thì nói lại chỗ đó.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở cửa sổ dòng lệnh (terminal), chạy hai lệnh sau. Lệnh đầu thêm kho của Anthropic, lệnh sau cài plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install sales@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt trong các phiên làm việc sau đó.</li>
-<li><strong>NGƯỜI:</strong> kiểm tra đã cài chưa. Mở Claude Code, gõ <code>/plugin</code> rồi xem thẻ Installed (đã cài).</li>
-<li><strong>NGƯỜI:</strong> khi cần tắt hoặc gỡ, chạy <code>claude plugin disable sales@knowledge-work-plugins</code> hoặc <code>claude plugin uninstall sales@knowledge-work-plugins</code>.</li>
-</ol>
-<h3>Nối công cụ (không bắt buộc)</h3>
-<p>Mọi kỹ năng đều chạy khi chưa nối gì, bằng file tải lên hoặc ghi chú dán vào. Nối công cụ thì kỹ năng đọc được dữ liệu thật. Theo file CONNECTORS.md của nhóm, các loại công cụ gồm:</p>
-<ul>
-<li>CRM: HubSpot, Salesforce, Close, Monday (thêm Pipedrive, Attio, Zoho CRM, Copper).</li>
-<li>Email: Gmail, Microsoft 365 (Outlook). Lịch: Google Calendar, Calendly, Microsoft 365 (Outlook).</li>
-<li>Chat: Slack, Microsoft 365 (Teams). Tài liệu: Google Drive, Notion, Atlassian (Confluence), Microsoft 365 (SharePoint).</li>
-<li>Ghi âm và phân tích cuộc gọi: Gong, Fireflies, Zoom, Otter.ai. Dữ liệu khách: Clay, ZoomInfo, Apollo, Lusha, Crunchbase.</li>
-<li>Sales engagement: Outreach, Apollo. Tình báo đối thủ: Similarweb. Quản lý công việc: Atlassian (Jira).</li>
-</ul>
-<p>Với Salesforce và Microsoft 365, quản trị viên của tổ chức phải bật kết nối trong Claude trước, người dùng mới đăng nhập được. Mỗi kết nối cho phép đặt từng công cụ ở mức cho phép, hỏi trước hoặc chặn, và kỹ năng không vượt quá mức đó.</p>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách.</p>
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho người bán hàng ở Việt Nam</h3>
 <ul>
-<li>Nói việc bằng lời thường. Kỹ năng tự chạy khi đúng việc. Ví dụ: "Research Acme Corp before my call tomorrow" sẽ gọi <code>account-research</code>, hay "Write my forecast for this quarter" sẽ gọi <code>forecast</code> (hai ví dụ lấy từ README gốc; các bạn có thể nói tiếng Việt).</li>
-<li>Gọi thẳng bằng lệnh gõ tắt <code>/sales:&lt;ten-ky-nang&gt;</code>. Ví dụ: <code>/sales:call-prep</code> trước cuộc họp, <code>/sales:call-summary</code> sau cuộc gọi, <code>/sales:forecast</code> khi cần dự báo.</li>
+<li>Kỹ năng viết theo cách bán hàng phổ biến ở Mỹ (CRM, ICP, commit/best-case), và danh sách công cụ nghiêng về phần mềm Mỹ (HubSpot, Salesforce, Gong…). Nhiều đội ở Việt Nam quản lý khách bằng Zalo, Google Sheets hoặc CRM trong nước: xuất dữ liệu ra file rồi tải lên là kỹ năng vẫn làm được.</li>
+<li>Câu hỏi mẫu trong tài liệu gốc viết bằng tiếng Anh. Bạn cứ nói tiếng Việt, nhưng <strong>thư gửi khách luôn đọc lại kỹ</strong> cách xưng hô và giọng điệu trước khi đồng ý gửi.</li>
+<li>Kỹ năng có thể ghi vào CRM, soạn email và đặt lịch khi bạn yêu cầu. Tài liệu gốc khuyên đặt quyền gửi và ghi ở mức <strong>hỏi trước</strong>, nhất là khi chạy theo lịch.</li>
+<li>Bản ghi cuộc gọi và email của khách có thể chứa thông tin cá nhân. <strong>Xem quy định công ty về dữ liệu khách</strong> trước khi nối hộp thư hay công cụ ghi âm.</li>
 </ul>
-<p>Theo README, sau <code>/sales:call-summary</code> các bạn dán ghi chú hoặc bản ghi cuộc gọi, hoặc nêu tên cuộc gọi nếu đã nối công cụ ghi âm. Các bạn nhận được bản tóm tắt, thư theo dõi, tóm tắt cho nhóm và đề xuất cập nhật CRM. Chưa có gì được ghi vào CRM hay gửi đi cho tới khi các bạn đồng ý.</p>
+</div>
 
-<h2>Các kỹ năng trong nhóm</h2>
-<p>36 kỹ năng, chia theo năm nhóm như README gốc.</p>
-<h3>Một ngày làm việc</h3>
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm bán hàng và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm bán hàng</h2>
 <ul>
-<li><code>/sales:setup</code>: Chạy lần đầu: cho xem công cụ nào đã nối và mỗi công cụ mở thêm được gì, học cách các bạn viết thư từ email đã gửi, rồi dựng ngay một bảng theo dõi mẫu. <em>Câu gọi mẫu:</em> "Thiết lập giúp mình lần đầu dùng nhóm bán hàng."</li>
-<li><code>/sales:daily-briefing</code>: Bản tin buổi sáng: các cuộc họp hôm nay kèm thông tin khách, thương vụ sắp chốt (có đánh dấu cái đã nguội), email khách đang chờ và những việc nên làm trước. <em>Câu gọi mẫu:</em> "Cho mình bản tin sáng hôm nay."</li>
-<li><code>/sales:call-prep</code>: Bản chuẩn bị trước cuộc gọi: người dự họp, lịch sử khách, nội dung các cuộc gọi trước, tình trạng thương vụ và câu hỏi khám phá gợi ý. <em>Câu gọi mẫu:</em> "Chuẩn bị cho mình cuộc họp 3 giờ chiều với công ty Minh Phát."</li>
-<li><code>/sales:call-summary</code>: Biến bản ghi hoặc ghi chú cuộc gọi thành thư theo dõi gửi khách, bản tóm tắt cho nhóm và các đề xuất cập nhật CRM. Chưa có gì được gửi hay ghi cho tới khi các bạn đồng ý. <em>Câu gọi mẫu:</em> "Tóm tắt cuộc gọi với công ty Minh Phát và soạn thư theo dõi giúp mình."</li>
-<li><code>/sales:inbox-sweep</code>: Quét email khách chưa đọc, phân loại, xếp thứ tự ưu tiên và soạn sẵn thư trả lời. <em>Câu gọi mẫu:</em> "Quét hộp thư giúp mình, email khách nào cần trả lời gấp?"</li>
-<li><code>/sales:schedule-meeting</code>: Tìm giờ phù hợp, soạn thư mời, đặt lịch trên Google Calendar hoặc Outlook, rồi ghi sự kiện vào CRM. <em>Câu gọi mẫu:</em> "Đặt giúp mình buổi demo với anh Hùng bên công ty Minh Phát vào tuần sau."</li>
-<li><code>/sales:log-activity</code>: Ghi một cuộc gọi, cuộc họp hoặc email đã diễn ra vào đúng khách, thương vụ và người liên hệ trong CRM. Bản nháp kèm nguồn, chỉ lưu khi các bạn bảo. <em>Câu gọi mẫu:</em> "Ghi giúp mình là sáng nay mình đã gọi cho chị Lan bên công ty Minh Phát."</li>
-<li><code>/sales:end-of-day</code>: Khép ngày làm việc: mọi cuộc gọi đã xử lý hoặc chủ động bỏ qua, CRM được cập nhật, các cam kết được ghi lại và ba việc đầu tiên của ngày mai. Đi cặp với daily-briefing. <em>Câu gọi mẫu:</em> "Chốt ngày giúp mình, mai mình cần làm gì đầu tiên?"</li>
-<li><code>/sales:weekly-wrap</code>: Tổng kết cuối tuần cho nhân viên hoặc trưởng nhóm: cái gì đã chốt, cái gì đã tiến, cái gì bị trượt, thứ Hai có gì. Có thể soạn sẵn bài đăng cho kênh chat của nhóm. <em>Câu gọi mẫu:</em> "Tổng kết tuần này giúp mình để gửi cho cả nhóm."</li>
-</ul>
-<h3>Khách hàng và tìm khách mới</h3>
-<ul>
-<li><code>/sales:account-research</code>: Tìm hiểu một công ty, và nếu muốn thì cả một người liên hệ: tổng quan, tin gần đây, ưu tiên có thể có, mức hợp với khách hàng lý tưởng (ICP). Đối chiếu với CRM xem công ty đã có chưa. <em>Câu gọi mẫu:</em> "Tìm hiểu công ty Minh Phát trước buổi gọi ngày mai."</li>
-<li><code>/sales:account-context</code>: Một bản tóm tắt về khách đang có, gom từ CRM, email, tài liệu, bản ghi cuộc gọi và chat nội bộ. <em>Câu gọi mẫu:</em> "Cập nhật cho mình tình hình khách Minh Phát đang ra sao."</li>
-<li><code>/sales:stakeholder-map</code>: Vẽ sơ đồ những người trong thương vụ: vai trò, ảnh hưởng, thái độ, ai còn thiếu và đường tiếp cận tốt nhất tới người các bạn chưa gặp. <em>Câu gọi mẫu:</em> "Ai là người quyết định ở Minh Phát, mình có đang chỉ nói chuyện với một người không?"</li>
-<li><code>/sales:draft-outreach</code>: Soạn email tiếp cận cá nhân hóa hoặc chuỗi nhiều lần liên hệ, tạo thành bản nháp để các bạn xem lại. Khi được nhờ, thêm người liên hệ vào chuỗi trong công cụ sales engagement. <em>Câu gọi mẫu:</em> "Soạn giúp mình email đầu tiên gửi chị Lan bên Minh Phát."</li>
-<li><code>/sales:lead-triage</code>: Chấm điểm một khách tiềm năng mới, hoặc xếp hạng cả danh sách tồn, theo ICP và khung đánh giá của các bạn; sau đó đề xuất mức ưu tiên và việc tiếp theo. <em>Câu gọi mẫu:</em> "Xếp hạng giúp mình danh sách khách tiềm năng trong file này."</li>
-<li><code>/sales:route-lead</code>: Quyết định ai nhận một khách hoặc thương vụ chưa có người phụ trách theo quy tắc của tổ chức, đưa ra thẻ phân công để người điều phối chấp nhận hoặc sửa, và soạn ghi chú bàn giao. <em>Câu gọi mẫu:</em> "Khách mới này nên giao cho ai trong nhóm?"</li>
-<li><code>/sales:account-tiering</code>: Chấm điểm và chia hạng một danh sách khách (hoặc cả tập khách các bạn phụ trách) theo mức hợp ICP và tín hiệu quan tâm, để biết nên dành thời gian cho ai. <em>Câu gọi mẫu:</em> "Chia hạng danh sách khách của mình, nhóm nào nên ưu tiên?"</li>
-<li><code>/sales:account-plan</code>: Lập hoặc làm mới kế hoạch khách hàng chiến lược: hiện trạng, mục tiêu, độ phủ người liên hệ, bản đồ cơ hội, rủi ro và kế hoạch hành động. Viết ra tài liệu và đồng bộ các trường chính vào CRM. <em>Câu gọi mẫu:</em> "Lập kế hoạch khách hàng cho Minh Phát trước kỳ họp quý."</li>
-<li><code>/sales:expansion-whitespace</code>: Tìm chỗ còn trống để bán thêm ở một khách hoặc cả tập khách: họ đang có gì, có thể có gì, bằng chứng cho từng hướng và các cơ hội cần tạo. <em>Câu gọi mẫu:</em> "Khách Minh Phát còn có thể bán thêm gì?"</li>
-</ul>
-<h3>Thương vụ</h3>
-<ul>
-<li><code>/sales:deal-review</code>: Xem sâu một thương vụ: điểm sức khỏe đã điều chỉnh theo tín hiệu, rủi ro, chỗ còn thiếu trong việc đánh giá khách và các việc nên làm tiếp. <em>Câu gọi mẫu:</em> "Rà thương vụ Minh Phát giúp mình, khả năng chốt có cao không?"</li>
-<li><code>/sales:deal-advance-gap</code>: Nhìn về phía trước cho một thương vụ: còn thiếu gì để sang giai đoạn kế tiếp và để chốt, ai làm việc gì, hạn khi nào. <em>Câu gọi mẫu:</em> "Thương vụ Minh Phát đang kẹt, còn thiếu gì để đi tiếp?"</li>
-<li><code>/sales:deal-signals</code>: Theo dõi chủ động cả danh mục: thương vụ im ắng, ngày chốt trượt dần, người ủng hộ đổi vị trí, cửa sổ gia hạn mở ra, đối thủ được nhắc tới. Gửi ra một bản cảnh báo ngắn. Có thể đặt chạy theo lịch. <em>Câu gọi mẫu:</em> "Tuần này có thương vụ nào nguội đi không?"</li>
-<li><code>/sales:deal-slip-scenario</code>: Tính điều gì xảy ra với chỉ tiêu nếu một thương vụ trượt, nhỏ lại hoặc mất: ảnh hưởng tới quota, tỷ lệ bao phủ và lượng pipeline thay thế cần có. <em>Câu gọi mẫu:</em> "Nếu thương vụ Minh Phát lùi sang quý sau thì mình còn đạt chỉ tiêu không?"</li>
-<li><code>/sales:close-plan</code>: Lập luận mua hàng và kế hoạch hành động chung với khách: vì sao mua, vì sao mua lúc này, cách tính lợi ích, và từng bước có ngày tháng tới lúc ký. <em>Câu gọi mẫu:</em> "Lập kế hoạch chốt cho thương vụ Minh Phát để gửi cho khách."</li>
-<li><code>/sales:handle-objection</code>: Xử lý một ý phản đối hoặc đối thủ đang chen vào: khách thực sự đang nói gì, cách đáp đã từng hiệu quả, bằng chứng nên dùng. Dựa trên lịch sử thắng thua và lời khách của chính các bạn. <em>Câu gọi mẫu:</em> "Khách nói bên mình đắt hơn đối thủ, mình nên đáp thế nào?"</li>
-<li><code>/sales:competitive-intelligence</code>: Phân tích đối thủ theo hai hướng: cách đánh một đối thủ cụ thể trong một thương vụ, và quy luật thắng thua, lần đối thủ được nhắc, thẻ so sánh (battlecard) trên cả danh mục. <em>Câu gọi mẫu:</em> "Làm thẻ so sánh giữa bên mình và đối thủ A cho thương vụ Minh Phát."</li>
-<li><code>/sales:create-an-asset</code>: Làm bài thuyết trình, tờ một trang hoặc tài liệu để lại cho khách từ dữ liệu khách, ghi chú cuộc gọi và tài liệu đã duyệt, không bịa số liệu. <em>Câu gọi mẫu:</em> "Làm giúp mình tờ một trang để lại cho Minh Phát sau buổi demo."</li>
-<li><code>/sales:update-opportunity</code>: Cập nhật thương vụ có hướng dẫn: đẩy giai đoạn, dời ngày chốt, ghi bước tiếp theo, sửa giá trị hoặc nhóm dự báo. Cho xem trước và sau, chỉ ghi điều các bạn yêu cầu hoặc chấp nhận, rồi kiểm lại bằng đường dẫn tới bản ghi. <em>Câu gọi mẫu:</em> "Dời ngày chốt thương vụ Minh Phát sang cuối tháng sau."</li>
-</ul>
-<h3>Pipeline và dự báo</h3>
-<ul>
-<li><code>/sales:pipeline-review</code>: Kiểm tra sức khỏe pipeline theo từng giai đoạn: độ bao phủ, tuổi thương vụ, tỷ lệ chuyển và thương vụ có rủi ro, dựa trên dữ liệu trong CRM. <em>Câu gọi mẫu:</em> "Rà pipeline của mình, chỗ nào đang kẹt?"</li>
-<li><code>/sales:crm-hygiene-check</code>: Kiểm tra chỉ đọc các thương vụ trong CRM: trường còn trống, ngày quá hạn, giai đoạn không khớp. Cho ra danh sách cần sửa để làm tay hoặc làm qua update-opportunity. <em>Câu gọi mẫu:</em> "Kiểm tra giúp mình dữ liệu CRM có chỗ nào thiếu hoặc cũ không."</li>
-<li><code>/sales:forecast</code>: Viết bản dự báo gồm phần chắc chắn (commit), phần có thể thêm (best-case) và phần pipeline, cho buổi họp dự báo hoặc buổi 1:1 với quản lý: cái gì sắp chốt, cái gì rủi ro, cái gì đổi từ lần trước. <em>Câu gọi mẫu:</em> "Viết dự báo quý này giúp mình từ file xuất pipeline này."</li>
-<li><code>/sales:team-pipeline</code>: Góc nhìn của trưởng nhóm: gộp pipeline của cả nhóm theo người và giai đoạn, đánh dấu thương vụ có rủi ro và những chỗ cần kèm cặp. <em>Câu gọi mẫu:</em> "Cho mình xem pipeline cả nhóm, ai đang cần hỗ trợ?"</li>
-<li><code>/sales:rep-context</code>: Trưởng nhóm chuẩn bị trước buổi 1:1 với một nhân viên: pipeline, hoạt động gần đây, việc họ đang làm theo chat và lịch, và chỗ họ có thể cần giúp. <em>Câu gọi mẫu:</em> "Chuẩn bị cho mình buổi 1:1 với bạn Hoa."</li>
-<li><code>/sales:win-loss-review</code>: Phân tích các thương vụ vừa đóng để tìm quy luật thắng và thua: giai đoạn bị mất, ý phản đối hay gặp trong bản ghi cuộc gọi, đặc điểm thương vụ. Dành cho trưởng nhóm. <em>Câu gọi mẫu:</em> "Vì sao quý này mình thua nhiều thương vụ?"</li>
-</ul>
-<h3>Khách hàng sau khi mua</h3>
-<ul>
-<li><code>/sales:customer-health</code>: Kiểm tra sức khỏe một khách và chuẩn bị họp rà soát định kỳ (QBR): độ gắn bó, xu hướng tương tác, tín hiệu rủi ro, giá trị đã mang lại và chương trình họp. <em>Câu gọi mẫu:</em> "Khách Minh Phát đang khỏe hay yếu, chuẩn bị giúp mình buổi QBR."</li>
-<li><code>/sales:customer-voice</code>: Lấy ra lời khách nói thật, có ghi nguồn, về một chủ đề từ các bản ghi cuộc gọi và email, trên nhiều khách. <em>Câu gọi mẫu:</em> "Khách đang nói gì về tính năng báo cáo?"</li>
-<li><code>/sales:renewal-radar</code>: Các hợp đồng sắp gia hạn: thời điểm, rủi ro, khả năng tăng giá trị, kèm bản ghi cơ hội gia hạn để theo dõi cho đúng. <em>Câu gọi mẫu:</em> "Quý sau có hợp đồng nào sắp gia hạn, cái nào đáng lo?"</li>
+<li><a href="../kn-marketing/">Kỹ năng Claude cho marketing</a>: chiến dịch, email nuôi khách, so sánh đối thủ.</li>
+<li><a href="../kn-customer-support/">Kỹ năng Claude cho chăm sóc khách hàng</a>: khi khách đã mua và cần hỗ trợ.</li>
+<li><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ</a>: nếu bạn vừa bán hàng vừa làm chủ shop.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Danh sách công cụ trong CONNECTORS.md nghiêng về phần mềm của Mỹ (HubSpot, Salesforce, Gong…). Nhận xét của chúng mình: nhiều đội ở Việt Nam quản lý khách bằng Zalo, Google Sheets hoặc CRM trong nước. Những nơi đó chưa có trong danh sách, nên các bạn xuất dữ liệu ra file rồi tải lên, kỹ năng vẫn làm được từ file.</li>
-<li>Các câu hỏi mẫu trong tài liệu gốc viết bằng tiếng Anh. Theo nhận xét của chúng mình, các bạn nên thử nói tiếng Việt và kiểm tra kết quả; thư gửi khách thì đọc lại kỹ trước khi gửi.</li>
-<li>Kỹ năng có thể ghi vào CRM, soạn email và đặt lịch khi các bạn yêu cầu. Tài liệu gốc khuyên đặt quyền gửi và ghi ở mức hỏi trước (ask), nhất là khi chạy theo lịch. Chúng mình cũng khuyên các bạn đọc lại kết quả trước khi đồng ý.</li>
-<li>Bản ghi cuộc gọi và email của khách có thể chứa thông tin cá nhân. Nhận xét của chúng mình: các bạn nên xem quy định của công ty về dữ liệu khách trước khi nối công cụ ghi âm hoặc hộp thư.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/sales:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng. Ví dụ:</p>
+<pre><code>/sales:call-prep Chuẩn bị cho mình cuộc họp 3 giờ chiều với công ty Minh Phát.
+/sales:call-summary Tóm tắt cuộc gọi với công ty Minh Phát và soạn thư theo dõi giúp mình.
+/sales:forecast Viết dự báo quý này giúp mình từ file xuất pipeline này.</code></pre>
+<p>Sau <code>/sales:call-summary</code>, bạn dán ghi chú hoặc bản ghi cuộc gọi, hoặc nêu tên cuộc gọi nếu đã nối công cụ ghi âm. Kết quả gồm bản tóm tắt, thư theo dõi, tóm tắt cho nhóm và đề xuất cập nhật CRM; chưa có gì được ghi hay gửi đi cho tới khi bạn đồng ý.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable sales@knowledge-work-plugins
+claude plugin uninstall sales@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): mọi kỹ năng đều chạy khi chưa nối gì. Danh sách trong kho gốc gồm CRM (HubSpot, Salesforce, Close, Monday, thêm Pipedrive, Attio, Zoho CRM, Copper), email (Gmail, Microsoft 365), lịch (Google Calendar, Calendly, Microsoft 365), chat (Slack, Teams), tài liệu (Google Drive, Notion, Confluence, SharePoint), ghi âm cuộc gọi (Gong, Fireflies, Zoom, Otter.ai), dữ liệu khách (Clay, ZoomInfo, Apollo, Lusha, Crunchbase), sales engagement (Outreach, Apollo), tình báo đối thủ (Similarweb) và quản lý công việc (Jira). Với Salesforce và Microsoft 365, quản trị viên của tổ chức phải bật kết nối trong Claude trước. Mỗi kết nối cho phép đặt từng công cụ ở mức cho phép, hỏi trước hoặc chặn.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho nghiên cứu sinh học: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin bio-research của Anthropic: QC đơn bào, nf-core, scvi-tools, chọn đề tài. Cách cài trên Cowork, Claude Code và cách gọi 6 kỹ năng.">
-<meta property="og:title" content="Kỹ năng Claude cho nghiên cứu sinh học: cách cài và cách gọi">
+<title>Kỹ năng Claude cho nghiên cứu sinh học: 6 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="6 kỹ năng Claude cho nhà nghiên cứu sinh học: QC dữ liệu đơn bào, scvi-tools, chạy nf-core, chuẩn hóa dữ liệu máy đo, chọn đề tài. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho nghiên cứu sinh học: 6 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,95 +64,131 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho nghiên cứu sinh học: cách cài và cách gọi</h1>
-  <p>6 kỹ năng: QC dữ liệu đơn bào, chạy nf-core, scvi-tools, chuyển dữ liệu máy đo, chọn đề tài.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 30 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Làm nghiên cứu sinh học? Để Claude đỡ phần chạy quy trình và tra cứu</h1>
+  <p>6 kỹ năng Claude cho nhà nghiên cứu khoa học sự sống: QC dữ liệu đơn bào, scvi-tools, chạy nf-core, chuẩn hóa dữ liệu máy đo, chọn đề tài. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">6 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Xem plugin đang nối những công cụ nào, rồi nhờ Claude chạy QC một file đơn bào hoặc đánh giá một ý tưởng đề tài.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Máy hoặc máy chủ chạy được mã, nếu dùng các kỹ năng phân tích.</li><li>Một file dữ liệu mẫu, ví dụ .h5ad, hoặc một ý tưởng đề tài.</li><li>Quyền truy cập tạp chí của đơn vị cho một số nguồn (Wiley, Elsevier, Springer Nature).</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>bio-research</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install bio-research@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>bio-research</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Cho mình xem plugin bio-research đang nối những công cụ nào.
-Chạy QC cho file .h5ad này và lọc các tế bào chất lượng thấp.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/bio-research:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/bio-research:scientific-problem-selection</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude liệt kê các công cụ đã nối. Với file đơn bào, Claude lọc tế bào theo MAD và vẽ biểu đồ đi kèm.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Kỹ năng phân tích cần môi trường chạy mã và dữ liệu trên máy các bạn.</li><li>Kho gốc ghi các kỹ năng là ví dụ. Kiểm lại kết quả với dữ liệu thật.</li><li>Dữ liệu bệnh nhân cần cơ sở y tế cho phép trước khi đưa vào AI.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
-</div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhà nghiên cứu khoa học sự sống ở giai đoạn tiền lâm sàng thường mất nhiều thời gian cho việc tra tài liệu, chạy quy trình phân tích dữ liệu giải trình tự, chuẩn hóa dữ liệu máy đo và chọn hướng nghiên cứu. Nhóm kỹ năng <code>bio-research</code> của Anthropic gom các việc đó lại, để Claude hỗ trợ phần tra cứu, chạy quy trình và gợi ý, còn nhà khoa học vẫn là người đọc kết quả và quyết định.</p>
-<p>Plugin <code>bio-research</code> có <strong>6 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin ghi là 5 kỹ năng phân tích, vì kỹ năng <code>start</code> là kỹ năng làm quen, dùng để xem công cụ nào đã được nối. Ngoài kỹ năng, plugin còn đi kèm sẵn các kết nối tới nguồn dữ liệu và công cụ nghiên cứu (xem mục Nối công cụ).</p>
-
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin bio-research trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>bio-research</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
-</ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm nghiên cứu sinh học.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install bio-research@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. README gốc ghi: kỹ năng tự chạy khi đúng việc, và lệnh gõ tắt dùng được ngay trong phiên làm việc.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>bio-research</code>. Theo Docs, các bạn cũng có thể gõ <code>/</code> rồi tìm kỹ năng của plugin dưới dạng <code>/bio-research:&lt;tên-kỹ-năng&gt;</code>.</li>
-<li><strong>NGƯỜI:</strong> nối công cụ nếu cần, xem mục dưới đây.</li>
-</ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable bio-research@knowledge-work-plugins
-claude plugin uninstall bio-research@knowledge-work-plugins</pre>
-<h3>Nối công cụ</h3>
-<p>Theo CONNECTORS.md của plugin, kỹ năng viết theo nhóm công cụ chứ không gắn với một sản phẩm cụ thể. Cột "đi kèm" là máy chủ MCP cấu hình sẵn, cột "lựa chọn khác" là công cụ cùng nhóm mà các bạn có thể nối thay:</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
 <ul>
-<li>Tài liệu khoa học: đi kèm PubMed, bioRxiv, Consensus; lựa chọn khác là Google Scholar, Semantic Scholar.</li>
+<li>Có file dữ liệu đơn bào trong tay mà mỗi lần QC, lọc tế bào lại phải lục lại code cũ.</li>
+<li>Muốn phân tích lại một bộ dữ liệu công khai trên GEO/SRA nhưng ngại dựng quy trình nf-core từ đầu.</li>
+<li>Đang có một ý tưởng đề tài và muốn có người cùng soi rủi ro trước khi bỏ công sức vào.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Phần cài đặt không cần biết lập trình; các kỹ năng phân tích thì cần một máy chạy được mã.</p>
+</div>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài, bài này là nghiên cứu sinh học.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"chạy QC cho file .h5ad này và lọc các tế bào chất lượng thấp"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Ngoài kỹ năng, plugin còn đi kèm sẵn kết nối tới các nguồn như PubMed, bioRxiv, ClinicalTrials.gov, ChEMBL (danh sách đủ ở phần kỹ thuật cuối bài).</p>
+
+<h2>6 kỹ năng, chia 3 lớp theo nhịp nghiên cứu</h2>
+<p>Đừng học cả 6 một lúc. Chọn lớp gần với việc bạn đang làm nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Làm quen và chọn hướng</h3>
+<p><strong>Làm quen với plugin</strong> (<code>start</code>): xem các nguồn tài liệu, dữ liệu thuốc, công cụ minh họa đã nối chưa, và điểm qua các kỹ năng phân tích trước khi bắt đầu dự án mới. Nên chạy đầu tiên.</p>
+<p><strong>Chọn vấn đề nghiên cứu</strong> (<code>scientific-problem-selection</code>): khung chọn đề tài dựa trên bài của Fischbach và Walsh (Cell, 2024). Dùng khi cần đưa ý tưởng, gỡ một dự án đang kẹt hoặc đánh giá rủi ro.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Mình có một ý tưởng đề tài, giúp mình đánh giá rủi ro trước khi bắt đầu.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Dữ liệu đơn bào</h3>
+<p><strong>QC dữ liệu RNA-seq đơn bào</strong> (<code>single-cell-rna-qc</code>): kiểm soát chất lượng file .h5ad hoặc .h5 theo thực hành tốt của scverse, lọc theo MAD và vẽ biểu đồ đi kèm.</p>
+<p><strong>Phân tích đơn bào bằng học sâu</strong> (<code>scvi-tools</code>): tích hợp dữ liệu và hiệu chỉnh batch (scVI, scANVI), ATAC-seq (PeakVI), CITE-seq (totalVI), multiome (MultiVI), giải trộn dữ liệu không gian (DestVI), chuyển nhãn, vận tốc RNA (veloVI).</p>
+<p class="small">Nói thử:</p>
+<pre><code>Chạy QC cho file .h5ad này và lọc các tế bào chất lượng thấp.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Quy trình và dữ liệu phòng thí nghiệm</h3>
+<p><strong>Chạy quy trình nf-core</strong> (<code>nextflow-development</code>): chạy rnaseq, sarek, atacseq trên FASTQ có sẵn hoặc dữ liệu công khai từ GEO/SRA, cho biểu hiện gen, gọi biến thể và ATAC-seq.</p>
+<p><strong>Chuyển dữ liệu máy đo sang Allotrope</strong> (<code>instrument-data-to-allotrope</code>): đổi file xuất từ máy đo (PDF, CSV, Excel, TXT) sang Allotrope Simple Model (JSON hoặc CSV phẳng), có thể xuất mã Python cho kỹ sư dữ liệu.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Phân tích lại bộ dữ liệu GEO này bằng nf-core rnaseq để tìm gen biểu hiện khác biệt.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
+<ol>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>bio-research</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install bio-research@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>bio-research</code> là được.</li>
+</ol>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Nói <em>"Cho mình xem plugin bio-research đang nối những công cụ nào."</em> để biết mình đang có gì trong tay.</li>
+<li>Việc không cần dữ liệu: đưa một ý tưởng đề tài cho <code>scientific-problem-selection</code> soi rủi ro.</li>
+<li>Việc có dữ liệu: <strong>dùng một bộ dữ liệu công khai hoặc file mẫu nhỏ</strong> cho lần thử đầu, đừng dùng dữ liệu thật của phòng thí nghiệm hay mẫu bệnh nhân ngay. Các kỹ năng phân tích cần máy hoặc máy chủ chạy được mã.</li>
+<li>Đọc lại kết quả như đang xem bài của một nghiên cứu sinh mới: kiểm ngưỡng lọc, tham số, biểu đồ. Chỗ nào chưa ổn thì nói lại chỗ đó.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho nhà nghiên cứu ở Việt Nam</h3>
+<ul>
+<li>Đây là công cụ hỗ trợ nghiên cứu, <strong>không phải tư vấn y khoa</strong>. Kết quả không dùng để chẩn đoán hay quyết định điều trị.</li>
+<li>Kho gốc ghi các kỹ năng là ví dụ, ví dụ <code>instrument-data-to-allotrope</code> tự nhận là "Example Skill". <strong>Kiểm lại kết quả với dữ liệu thật</strong> trước khi dùng cho quy trình chính thức hay bài báo.</li>
+<li>Dữ liệu bệnh nhân, mẫu lâm sàng là dữ liệu nhạy cảm. <strong>Cần cơ sở y tế và hội đồng đạo đức cho phép</strong> trước khi đưa vào bất kỳ công cụ AI nào.</li>
+<li>Dữ liệu lớn, tính toán nặng nên chạy trên cụm máy của viện hoặc trường. Một số nguồn (Wiley, Elsevier, Springer Nature) cần quyền truy cập tạp chí của đơn vị, hỏi thư viện trước khi nối.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm nghiên cứu sinh học và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm nghiên cứu</h2>
+<ul>
+<li><a href="../kn-data/">Kỹ năng Claude cho phân tích dữ liệu</a>: thống kê, trực quan hóa, kiểm lại phân tích trước khi chia sẻ.</li>
+<li><a href="../kn-pdf-viewer/">Đọc và ghi chú PDF cùng Claude</a>: tô sáng, ghi chú trực tiếp trên bài báo.</li>
+<li><a href="../kn-enterprise-search/">Tìm tin nội bộ bằng một câu hỏi</a>: tìm lại trao đổi, tài liệu của nhóm nghiên cứu.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
+</ul>
+
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/bio-research:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:</p>
+<pre><code>/bio-research:start
+/bio-research:single-cell-rna-qc
+/bio-research:nextflow-development
+/bio-research:scientific-problem-selection</code></pre>
+<p>Plugin có 6 kỹ năng đếm từ thư mục <code>skills</code> của kho gốc. README ghi là 5 kỹ năng phân tích, vì <code>start</code> là kỹ năng làm quen.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable bio-research@knowledge-work-plugins
+claude plugin uninstall bio-research@knowledge-work-plugins</code></pre>
+<p>Nối công cụ: theo CONNECTORS.md, kỹ năng viết theo nhóm công cụ. Phần "đi kèm" là máy chủ MCP cấu hình sẵn, "lựa chọn khác" là công cụ cùng nhóm có thể nối thay:</p>
+<ul>
+<li>Tài liệu khoa học: đi kèm PubMed, bioRxiv, Consensus; lựa chọn khác Google Scholar, Semantic Scholar.</li>
 <li>Minh họa khoa học: BioRender.</li>
-<li>Thử nghiệm lâm sàng: ClinicalTrials.gov; lựa chọn khác là EU Clinical Trials Register.</li>
-<li>Cơ sở dữ liệu hóa chất: ChEMBL; lựa chọn khác là PubChem, DrugBank.</li>
-<li>Đích tác động thuốc: Open Targets; lựa chọn khác là UniProt, STRING.</li>
-<li>Kho dữ liệu: Synapse; lựa chọn khác là Zenodo, Dryad, Figshare.</li>
-<li>Truy cập tạp chí: Wiley Scholar Gateway; lựa chọn khác là Elsevier, Springer Nature.</li>
+<li>Thử nghiệm lâm sàng: ClinicalTrials.gov; lựa chọn khác EU Clinical Trials Register.</li>
+<li>Cơ sở dữ liệu hóa chất: ChEMBL; lựa chọn khác PubChem, DrugBank.</li>
+<li>Đích tác động thuốc: Open Targets; lựa chọn khác UniProt, STRING.</li>
+<li>Kho dữ liệu: Synapse; lựa chọn khác Zenodo, Dryad, Figshare.</li>
+<li>Truy cập tạp chí: Wiley Scholar Gateway; lựa chọn khác Elsevier, Springer Nature.</li>
 <li>AI nghiên cứu: Owkin.</li>
-<li>Nền tảng phòng thí nghiệm: Benchling. CONNECTORS.md ghi mục này mới là chỗ giữ chỗ, đường dẫn MCP chưa được cấu hình.</li>
+<li>Nền tảng phòng thí nghiệm: Benchling (mới là chỗ giữ chỗ, chưa cấu hình đường dẫn MCP).</li>
 </ul>
 <p>README còn nêu hai máy chủ tùy chọn cần tải riêng một file chạy: 10X Genomics <code>txg-mcp</code> và ToolUniverse của Harvard MIMS.</p>
-
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs:</p>
-<ol>
-<li>Nói việc bằng lời thường. Kỹ năng tự chạy khi đúng việc. Ví dụ: "Chạy QC cho file scRNA-seq này và lọc các tế bào chất lượng thấp."</li>
-<li>Gọi thẳng bằng lệnh gõ tắt <code>/bio-research:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:
-<pre>/bio-research:start
-/bio-research:single-cell-rna-qc
-/bio-research:nextflow-development</pre></li>
-</ol>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/bio-research:start</code>: làm quen với plugin, xem các máy chủ MCP về tài liệu, tìm thuốc và minh họa đã nối chưa, và điểm qua các kỹ năng phân tích trước khi bắt đầu dự án mới. <em>Câu gọi mẫu:</em> "Cho mình xem plugin bio-research đang nối những công cụ nào."</li>
-<li><code>/bio-research:single-cell-rna-qc</code>: kiểm soát chất lượng dữ liệu RNA-seq đơn bào (file .h5ad hoặc .h5) theo thực hành tốt của scverse, lọc theo MAD và vẽ biểu đồ đi kèm. <em>Câu gọi mẫu:</em> "Chạy QC cho file .h5ad này và lọc các tế bào chất lượng thấp."</li>
-<li><code>/bio-research:scvi-tools</code>: phân tích đơn bào bằng học sâu với scvi-tools: tích hợp dữ liệu và hiệu chỉnh batch (scVI, scANVI), ATAC-seq (PeakVI), CITE-seq (totalVI), multiome (MultiVI), giải trộn dữ liệu không gian (DestVI), chuyển nhãn, vận tốc RNA (veloVI). <em>Câu gọi mẫu:</em> "Tích hợp hai bộ dữ liệu đơn bào này và hiệu chỉnh batch bằng scVI."</li>
-<li><code>/bio-research:nextflow-development</code>: chạy các quy trình nf-core (rnaseq, sarek, atacseq) trên FASTQ có sẵn hoặc dữ liệu công khai từ GEO/SRA, dùng cho biểu hiện gen, gọi biến thể và ATAC-seq. <em>Câu gọi mẫu:</em> "Phân tích lại bộ dữ liệu GEO này bằng nf-core rnaseq để tìm gen biểu hiện khác biệt."</li>
-<li><code>/bio-research:instrument-data-to-allotrope</code>: chuyển file xuất từ máy đo (PDF, CSV, Excel, TXT) sang định dạng Allotrope Simple Model (JSON hoặc CSV phẳng), có thể xuất mã Python cho kỹ sư dữ liệu. <em>Câu gọi mẫu:</em> "Chuyển file kết quả của máy đếm tế bào này sang định dạng Allotrope để nạp vào LIMS."</li>
-<li><code>/bio-research:scientific-problem-selection</code>: khung chọn vấn đề nghiên cứu dựa trên bài của Fischbach và Walsh (Cell, 2024), dùng khi cần đưa ý tưởng, gỡ dự án bị kẹt hoặc đánh giá rủi ro. <em>Câu gọi mẫu:</em> "Mình có một ý tưởng đề tài, giúp mình đánh giá rủi ro trước khi bắt đầu."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Kỹ năng phân tích (<code>single-cell-rna-qc</code>, <code>scvi-tools</code>, <code>nextflow-development</code>) cần môi trường chạy được mã và dữ liệu ngay trong máy hoặc máy chủ của các bạn. Đây là nhận xét của chúng mình: dữ liệu lớn hay tính toán nặng nên chạy trên cụm máy của viện hoặc trường, không nên trông vào máy cá nhân.</li>
-<li>Dữ liệu bệnh nhân hoặc mẫu lâm sàng của cơ sở y tế trong nước nên được cơ sở cho phép trước khi đưa vào bất kỳ công cụ AI nào. Đây là lời nhắc của chúng mình, không phải nội dung trong kho gốc.</li>
-<li>Một số nguồn trong danh sách kết nối (ví dụ Wiley, Elsevier, Springer Nature) cần quyền truy cập tạp chí của đơn vị. Các bạn nên kiểm tra thư viện của viện hoặc trường mình có gói nào trước khi nối.</li>
-<li>Kho gốc ghi các kỹ năng là ví dụ, chẳng hạn <code>instrument-data-to-allotrope</code> tự nhận là "Example Skill". Hãy kiểm lại kết quả với dữ liệu thật của các bạn trước khi dùng cho quy trình chính thức.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho kỹ sư phần mềm: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin engineering của Anthropic: rà code, gỡ lỗi, ADR, ứng phó sự cố. Cách cài trên Cowork, Claude Code và cách gọi 10 kỹ năng.">
-<meta property="og:title" content="Kỹ năng Claude cho kỹ sư phần mềm: cách cài và cách gọi">
+<title>Kỹ năng Claude cho kỹ sư phần mềm: 10 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="10 kỹ năng Claude cho kỹ sư phần mềm: rà code, gỡ lỗi, ADR, thiết kế hệ thống, kiểm thử, danh mục phát hành, ứng phó sự cố, tài liệu. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho kỹ sư phần mềm: 10 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,114 +64,132 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho kỹ sư phần mềm: cách cài và cách gọi</h1>
-  <p>Cài plugin engineering của Anthropic và gọi 10 kỹ năng cho kỹ sư phần mềm bằng lệnh /engineering.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 15 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Kỹ sư ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>10 kỹ năng Claude viết riêng cho kỹ sư phần mềm: rà code, gỡ lỗi, viết ADR, lập danh mục trước khi phát hành, ứng phó sự cố, viết tài liệu. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">10 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Cài plugin <code>engineering</code> và nhờ Claude rà code, gỡ lỗi, lập danh mục kiểm trước khi phát hành.</p></div>
-<h2>Cần chuẩn bị</h2>
-<ul><li>Claude Cowork hoặc Claude Code.</li><li>Một việc thật để thử: đoạn diff, thông báo lỗi, hoặc bản phát hành sắp tới.</li><li>Xóa khóa truy cập, mật khẩu khỏi code và log trước khi dán.</li></ul>
-<h2>Các bước</h2>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Hàng đợi PR cần rà cứ dài ra, còn bạn thì muốn có thêm một lượt soát trước khi merge.</li>
+<li>README, runbook, ADR biết là nên viết nhưng lần nào cũng để "tuần sau".</li>
+<li>Mỗi lần phát hành hay có sự cố là một lần lục lại danh mục kiểm, soạn thông báo từ đầu.</li>
+<li>Đã dùng Claude để hỏi code nhưng chưa biết bộ kỹ năng có sẵn cho các việc quanh code.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Cài xong là dùng được ngay, không cần nối công cụ nào.</p>
+</div>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề kỹ sư phần mềm.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"rà giúp mình đoạn diff này trước khi merge"</em>. Claude tự chọn đúng kỹ năng và đi theo quy trình có sẵn: với gỡ lỗi là tái hiện, khoanh vùng, chẩn đoán, sửa. Không phải viết lại prompt dài mỗi lần.</p>
+
+<h2>10 kỹ năng, chia 4 lớp theo nhịp làm việc của đội</h2>
+<p>Đừng thử cả 10 một lúc. Chọn lớp đang làm bạn mệt nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Code hằng ngày</h3>
+<p><strong>Rà code</strong> (<code>code-review</code>): soát thay đổi về bảo mật, hiệu năng và độ đúng: truy vấn N+1, nguy cơ injection, thiếu trường hợp biên, thiếu xử lý lỗi. Nhận link PR, diff hoặc đường dẫn file.</p>
+<p><strong>Gỡ lỗi có cấu trúc</strong> (<code>debug</code>): tái hiện, khoanh vùng, chẩn đoán, sửa. Dùng khi có stack trace, khi staging chạy được mà production hỏng, hoặc hành vi lệch chưa rõ nguyên nhân.</p>
+<p><strong>Bản standup</strong> (<code>standup</code>): tóm commit, PR, việc đổi trạng thái thành hôm qua, hôm nay, vướng mắc; hoặc chỉnh vài ghi chú rời thành bản gửi được.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Rà giúp mình đoạn diff này trước khi merge, chú ý truy vấn N+1 và xử lý lỗi.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Thiết kế và kiến trúc</h3>
+<p><strong>Bản ghi quyết định kiến trúc</strong> (<code>architecture</code>): tạo hoặc đánh giá ADR khi chọn giữa các công nghệ, ghi lại đánh đổi và hệ quả, rà đề xuất thiết kế.</p>
+<p><strong>Thiết kế hệ thống</strong> (<code>system-design</code>): thiết kế dịch vụ và kiến trúc, gồm API, mô hình dữ liệu và ranh giới dịch vụ.</p>
+<p><strong>Nợ kỹ thuật</strong> (<code>tech-debt</code>): nhận diện, phân loại, xếp thứ tự ưu tiên nợ kỹ thuật và dựng kế hoạch xử lý.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Đội mình nên dùng hàng đợi tin nhắn hay gọi API trực tiếp giữa hai dịch vụ? Viết giúp mình ADR có so sánh đánh đổi.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Kiểm thử và phát hành</h3>
+<p><strong>Chiến lược kiểm thử</strong> (<code>testing-strategy</code>): kế hoạch test unit, integration, end-to-end, độ phủ và kiến trúc test, chỉ ra chỗ rủi ro cần phủ trước.</p>
+<p><strong>Danh mục trước khi triển khai</strong> (<code>deploy-checklist</code>): khi có migration hay feature flag, xác nhận CI và phê duyệt trước khi lên production, ghi trước điều kiện quay lui.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Lập danh mục kiểm cho lần phát hành dịch vụ thanh toán bản 2.3.0, lần này có migration.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Tài liệu và sự cố</h3>
+<p><strong>Viết tài liệu kỹ thuật</strong> (<code>documentation</code>): README, tài liệu API, tài liệu kiến trúc, runbook, hướng dẫn cho người mới.</p>
+<p><strong>Ứng phó sự cố</strong> (<code>incident-response</code>): phân loại mức độ, soạn thông báo cho các bên, cập nhật giữa chừng, rồi viết postmortem không đổ lỗi sau khi xử lý xong.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Dịch vụ thanh toán đang trả lỗi 503. Giúp mình phân loại mức độ và soạn thông báo cho các đội liên quan.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li>Trên Claude Cowork: vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>engineering</code> và bấm cài.</li>
-<li>Hoặc trên Claude Code: mở terminal, chạy hai lệnh sau.
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>engineering</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
 <pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install engineering@knowledge-work-plugins</code></pre></li>
-<li>Kiểm tra: trong Claude Code gõ <code>/plugin</code>, xem thẻ Installed có <code>engineering</code>.</li>
-<li>Gọi kỹ năng đầu tiên: gõ lệnh kèm việc cần làm (hoặc chỉ nói việc bằng lời thường).
-<pre><code>/engineering:code-review Rà giúp mình đoạn diff này trước khi merge, chú ý truy vấn N+1 và xử lý lỗi.</code></pre></li>
-<li>Thử thêm việc khác, mỗi lần một dòng.
-<pre><code>/engineering:debug Sau lần triển khai chiều qua, trang thanh toán trả lỗi 500. Đây là stack trace, giúp mình khoanh vùng nguyên nhân.
-/engineering:deploy-checklist Lập danh mục kiểm cho lần phát hành dịch vụ thanh toán bản 2.3.0, lần này có migration.</code></pre></li>
-<li>Đọc lại kết quả, sửa chỗ chưa đúng trước khi dùng.</li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>engineering</code> là được.</li>
 </ol>
-<h2>Kết quả cần thấy</h2>
-<p>Gõ <code>/engineering:</code> sẽ thấy các lệnh của plugin. Claude trả về bản rà code (bảo mật, hiệu năng, độ đúng), các bước gỡ lỗi, hoặc danh mục kiểm trước khi triển khai.</p>
-<h2>Lỗi hay gặp</h2>
-<ul><li>Không thấy lệnh <code>/engineering:</code>: mở phiên mới rồi gõ <code>/plugin</code> kiểm lại.</li><li>Chưa nối công cụ nào: cứ dán nội dung hoặc tải file lên, kỹ năng vẫn chạy.</li><li>Gõ tên lệnh trong README (<code>/review</code>, <code>/incident</code>) không chạy: chọn tên đúng trong danh sách gợi ý khi gõ <code>/engineering:</code>.</li></ul>
 <div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Kỹ sư phần mềm là người viết code, rà code của đồng đội, sửa lỗi, ra quyết định kiến trúc và trực sự cố khi hệ thống sập. Nhóm kỹ năng <code>engineering</code> của Anthropic gom các việc đó lại, để Claude làm phần soạn, rà và sắp xếp, còn người trong đội quyết định.</p>
-<p>Plugin <code>engineering</code> có <strong>10 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin ghi rõ mọi kỹ năng chạy được ngay cả khi các bạn chưa nối công cụ nào: cứ dán code, mô tả hệ thống hoặc tải file lên là dùng được.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin engineering trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Thử ngay việc đầu tiên</h2>
+<p>README ghi rõ mọi kỹ năng chạy được khi chưa nối công cụ nào: dán code, mô tả hệ thống hoặc tải file lên là đủ.</p>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>engineering</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
+<li>Chọn một thứ nhỏ: một đoạn diff, một stack trace, hoặc tên bản phát hành sắp tới.</li>
+<li><strong>Dùng repo cá nhân, code mẫu hoặc đã che</strong> cho lần thử đầu. Xóa khóa truy cập, mật khẩu, chuỗi kết nối khỏi code và log trước khi dán.</li>
+<li>Dán vào, nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
+<li>Đọc lại kết quả như đang rà PR của một đồng đội mới: đồng ý chỗ nào, phản biện chỗ nào, rồi nói lại cho Claude sửa.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm kỹ thuật phần mềm.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install engineering@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. README gốc ghi: kỹ năng tự chạy khi đúng việc, và lệnh gõ tắt dùng được ngay trong phiên làm việc.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>engineering</code>. Theo Docs, các bạn cũng có thể gõ <code>/</code> rồi tìm kỹ năng của plugin dưới dạng <code>/engineering:&lt;tên-kỹ-năng&gt;</code>.</li>
-<li><strong>NGƯỜI (không bắt buộc):</strong> khai thông tin cá nhân hóa. README gốc cho phép tạo file <code>engineering/.claude/settings.local.json</code> với các trường như tên, chức danh, đội, công ty, ngăn xếp công nghệ (<code>techStack</code>), nhánh mặc định (<code>defaultBranch</code>) và cách triển khai (<code>deployProcess</code>). Nếu các bạn chưa tạo, plugin sẽ hỏi lại khi cần.</li>
-</ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable engineering@knowledge-work-plugins
-claude plugin uninstall engineering@knowledge-work-plugins</pre>
-<p><strong>Nối công cụ (không bắt buộc):</strong> README ghi mọi kỹ năng chạy độc lập, nối công cụ chỉ giúp Claude tự kéo dữ liệu về. CONNECTORS.md của nhóm liệt kê các loại sau.</p>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho kỹ sư ở Việt Nam</h3>
 <ul>
-<li>Chat: Slack, hoặc Microsoft Teams.</li>
-<li>Quản lý mã nguồn: GitHub, hoặc GitLab, Bitbucket.</li>
-<li>Theo dõi công việc: Linear, Asana, Atlassian (Jira, Confluence), hoặc Shortcut, ClickUp.</li>
-<li>Kho kiến thức: Notion, hoặc Confluence, Guru, Coda.</li>
-<li>Giám sát hệ thống: Datadog, hoặc New Relic, Grafana, Splunk.</li>
-<li>Quản lý sự cố: PagerDuty, hoặc Opsgenie, Incident.io, FireHydrant.</li>
-<li>CI/CD: kho gốc chưa kèm sẵn máy chủ nào, các lựa chọn gồm CircleCI, GitHub Actions, Jenkins, BuildKite.</li>
+<li>Kỹ năng viết theo thông lệ của các đội phần mềm quốc tế và công cụ như GitHub, Jira, Datadog, PagerDuty. Đội dùng công cụ nội bộ hoặc chat khác (ví dụ Zalo) thì chưa có đầu nối sẵn, cứ dán nội dung vào là dùng được.</li>
+<li>Code, log và tài liệu nội bộ là dữ liệu nhạy cảm. <strong>Hỏi bộ phận bảo mật và kiểm quy định công ty</strong> trước khi dán vào bất kỳ công cụ AI nào; với hệ thống xử lý dữ liệu cá nhân, đối chiếu thêm quy định hiện hành của Việt Nam.</li>
+<li>Bản rà code, bản thiết kế hay postmortem do Claude soạn chỉ là bản nháp. Người trong đội vẫn phải đọc lại và <strong>chạy test trước khi merge hoặc triển khai</strong>.</li>
+<li>Trả lời theo ngôn ngữ bạn viết, nhưng thuật ngữ như ADR, runbook, postmortem nên giữ tiếng Anh trong tài liệu để cả đội dễ tra cứu.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm kỹ sư phần mềm và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm phần mềm</h2>
+<ul>
+<li><a href="../kn-product-management/">Kỹ năng Claude cho quản lý sản phẩm</a>: PRD, lộ trình, sprint, những thứ đội kỹ thuật nhận đầu vào hằng ngày.</li>
+<li><a href="../kn-design/">Kỹ năng Claude cho nhà thiết kế</a>: tài liệu bàn giao thiết kế, rà chuẩn tiếp cận.</li>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: quy trình, quản lý thay đổi, runbook.</li>
+<li><a href="../kn-data/">Kỹ năng Claude cho người làm dữ liệu</a>: viết truy vấn, phân tích, dựng dashboard.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs của Claude Code.</p>
-<ul>
-<li><strong>Nói việc bằng lời thường.</strong> Các bạn cứ kể việc cần làm, kỹ năng tự chạy khi đúng việc.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> <code>/engineering:&lt;tên-kỹ-năng&gt;</code>. Theo Docs, kỹ năng của plugin luôn có tên dạng <code>/tên-plugin:tên-kỹ-năng</code>.</li>
-</ul>
-<p>README của plugin có ví dụ gõ nội dung ngay sau lệnh. Ba ví dụ cho nhóm kỹ thuật:</p>
-<ul>
-<li><code>/engineering:code-review https://github.com/org/repo/pull/123</code>, tức là đưa link PR, đoạn diff hoặc đường dẫn file ngay sau lệnh để nhận bản rà về bảo mật, hiệu năng, độ đúng và phong cách.</li>
-<li><code>/engineering:debug Users are getting 500 errors on the checkout page</code>, tức là mô tả lỗi hoặc dán thông báo lỗi ngay sau lệnh để đi qua các bước tái hiện, khoanh vùng, chẩn đoán, sửa.</li>
-<li><code>/engineering:deploy-checklist auth-service v2.3.0</code>, tức là gõ tên dịch vụ và phiên bản để nhận danh mục kiểm trước khi triển khai.</li>
-</ul>
-<p>Lưu ý nhỏ: bảng lệnh trong README ghi <code>/review</code> và <code>/incident</code>, nhưng thư mục kỹ năng trong kho tên là <code>code-review</code> và <code>incident-response</code>. Bài này dùng tên thư mục. Nếu gõ <code>/engineering:</code> mà không thấy tên nào khớp, các bạn mở danh sách gợi ý hiện ra để chọn đúng tên.</p>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<p>Danh sách dưới đây gồm đủ 10 kỹ năng, đếm từ thư mục <code>skills</code> của plugin.</p>
-<ul>
-<li><code>/engineering:architecture</code>: Tạo hoặc đánh giá một bản ghi quyết định kiến trúc (ADR). Dùng khi chọn giữa các công nghệ (ví dụ Kafka và SQS), ghi lại quyết định thiết kế kèm đánh đổi và hệ quả, rà đề xuất thiết kế hoặc thiết kế một thành phần mới từ yêu cầu và ràng buộc. <em>Câu gọi mẫu:</em> "Đội mình nên dùng hàng đợi tin nhắn hay gọi API trực tiếp giữa hai dịch vụ? Viết giúp mình ADR có so sánh đánh đổi."</li>
-<li><code>/engineering:code-review</code>: Rà thay đổi code về bảo mật, hiệu năng và độ đúng. Dùng khi có link PR hoặc diff, khi cần kiểm truy vấn N+1, nguy cơ injection, thiếu trường hợp biên hoặc thiếu xử lý lỗi. <em>Câu gọi mẫu:</em> "Rà giúp mình đoạn diff này trước khi merge, chú ý truy vấn N+1 và xử lý lỗi."</li>
-<li><code>/engineering:debug</code>: Phiên gỡ lỗi có cấu trúc: tái hiện, khoanh vùng, chẩn đoán, sửa. Dùng khi có thông báo lỗi hoặc stack trace, khi chạy ở staging được mà lên production thì hỏng, hoặc khi hành vi lệch mà chưa rõ nguyên nhân. <em>Câu gọi mẫu:</em> "Sau lần triển khai chiều qua, trang thanh toán trả lỗi 500. Đây là stack trace, giúp mình khoanh vùng nguyên nhân."</li>
-<li><code>/engineering:deploy-checklist</code>: Danh mục kiểm trước khi triển khai. Dùng khi sắp phát hành, khi thay đổi có migration cơ sở dữ liệu hoặc feature flag, khi cần xác nhận CI và các phê duyệt trước khi lên production, hoặc muốn ghi trước điều kiện quay lui. <em>Câu gọi mẫu:</em> "Lập danh mục kiểm cho lần phát hành dịch vụ thanh toán bản 2.3.0, lần này có migration."</li>
-<li><code>/engineering:documentation</code>: Viết và duy trì tài liệu kỹ thuật: README, tài liệu API, tài liệu kiến trúc, sổ tay vận hành (runbook), hướng dẫn cho người mới. <em>Câu gọi mẫu:</em> "Viết README cho repo này, kèm phần hướng dẫn chạy thử và cấu trúc thư mục."</li>
-<li><code>/engineering:incident-response</code>: Chạy quy trình ứng phó sự cố: phân loại mức độ, thông báo cho các bên, rồi viết postmortem không đổ lỗi sau khi xử lý xong. Dùng khi hệ thống sập, khi có cảnh báo cần đánh giá mức độ hoặc khi cần cập nhật tình hình giữa chừng. <em>Câu gọi mẫu:</em> "Dịch vụ thanh toán đang trả lỗi 503. Giúp mình phân loại mức độ và soạn thông báo cho các đội liên quan."</li>
-<li><code>/engineering:standup</code>: Tạo bản cập nhật standup từ hoạt động gần đây. Dùng khi chuẩn bị họp đứng buổi sáng, tóm commit, PR và việc đã chuyển trạng thái hôm qua, xếp thành hôm qua, hôm nay, vướng mắc, hoặc chỉnh vài ghi chú rời thành bản gửi được. <em>Câu gọi mẫu:</em> "Hôm qua mình sửa lỗi đăng nhập và rà hai PR, hôm nay làm tiếp phần thông báo, đang chờ môi trường test. Xếp thành bản standup giúp mình."</li>
-<li><code>/engineering:system-design</code>: Thiết kế hệ thống, dịch vụ và kiến trúc, gồm thiết kế API, mô hình hóa dữ liệu và phân ranh giới dịch vụ. <em>Câu gọi mẫu:</em> "Thiết kế giúp mình hệ thống gửi thông báo đẩy cho vài trăm nghìn người dùng, gồm API và mô hình dữ liệu."</li>
-<li><code>/engineering:tech-debt</code>: Nhận diện, phân loại và xếp thứ tự ưu tiên nợ kỹ thuật, để dựng kế hoạch xử lý. Dùng khi hỏi nên tái cấu trúc phần nào, chất lượng code ra sao hoặc backlog bảo trì. <em>Câu gọi mẫu:</em> "Mô-đun thanh toán đang khó sửa. Liệt kê nợ kỹ thuật và xếp thứ tự nên xử lý trước."</li>
-<li><code>/engineering:testing-strategy</code>: Thiết kế chiến lược và kế hoạch kiểm thử: unit, integration, end-to-end, độ phủ và kiến trúc test. <em>Câu gọi mẫu:</em> "Dịch vụ mới này nên test thế nào? Đề xuất tỉ lệ unit, integration, e2e và những chỗ rủi ro cần phủ trước."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Nhận xét của chúng mình: nhiều đội ở Việt Nam dùng GitHub, GitLab hoặc Jira, những công cụ có trong danh sách nối của plugin. Đội dùng công cụ nội bộ hoặc chat khác (ví dụ Zalo) thì chưa có sẵn đầu nối, các bạn dán nội dung vào là dùng được vì kỹ năng chạy độc lập.</li>
-<li>Nhận xét của chúng mình: kỹ năng trả lời theo ngôn ngữ các bạn viết, nhưng tên thuật ngữ như ADR, runbook, postmortem vẫn nên giữ tiếng Anh trong tài liệu để cả đội dễ tra cứu.</li>
-<li>Code, log và tài liệu nội bộ của công ty là dữ liệu nhạy cảm. Các bạn nên hỏi bộ phận bảo mật của công ty trước khi dán chúng vào bất kỳ công cụ AI nào, và nên xóa khóa truy cập, mật khẩu trước khi dán. Đây là khuyến nghị của chúng mình, không phải nội dung trong kho gốc.</li>
-<li>Bản rà code, bản thiết kế hay postmortem do Claude soạn chỉ là bản nháp. Người trong đội vẫn phải đọc lại và chạy test trước khi merge hoặc triển khai.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, cá nhân hóa, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/engineering:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng. Ví dụ trong README:</p>
+<pre><code>/engineering:code-review https://github.com/org/repo/pull/123
+/engineering:debug Users are getting 500 errors on the checkout page
+/engineering:deploy-checklist auth-service v2.3.0</code></pre>
+<p>Lưu ý: bảng lệnh trong README ghi <code>/review</code> và <code>/incident</code>, nhưng thư mục kỹ năng trong kho tên là <code>code-review</code> và <code>incident-response</code>. Bài này dùng tên thư mục. Gõ <code>/engineering:</code> mà không thấy tên khớp thì chọn trong danh sách gợi ý hiện ra. Không thấy lệnh nào: mở phiên mới rồi gõ <code>/plugin</code> kiểm lại.</p>
+<p>Cá nhân hóa (không bắt buộc): README cho phép tạo file <code>engineering/.claude/settings.local.json</code> với các trường như tên, chức danh, đội, công ty, <code>techStack</code>, <code>defaultBranch</code>, <code>deployProcess</code>. Chưa tạo thì plugin hỏi lại khi cần.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable engineering@knowledge-work-plugins
+claude plugin uninstall engineering@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): CONNECTORS.md liệt kê chat (Slack hoặc Microsoft Teams), quản lý mã nguồn (GitHub, hoặc GitLab, Bitbucket), theo dõi công việc (Linear, Asana, Atlassian Jira/Confluence, hoặc Shortcut, ClickUp), kho kiến thức (Notion, hoặc Confluence, Guru, Coda), giám sát (Datadog, hoặc New Relic, Grafana, Splunk), quản lý sự cố (PagerDuty, hoặc Opsgenie, Incident.io, FireHydrant) và CI/CD (CircleCI, GitHub Actions, Jenkins, BuildKite, hiện chưa kèm sẵn máy chủ nào). Chưa nối gì vẫn dùng được bằng cách dán nội dung vào.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

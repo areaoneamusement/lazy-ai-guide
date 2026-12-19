@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho người hay tìm tin nội bộ: cách cài và gọi — Lazy AI Guide</title>
-<meta name="description" content="Nhóm enterprise-search của Anthropic: tìm một lần trên chat, email, tài liệu, wiki và tóm tắt theo ngày hoặc tuần. 5 kỹ năng, cách cài, cách gọi.">
-<meta property="og:title" content="Kỹ năng Claude cho người hay tìm tin nội bộ: cách cài và gọi">
+<title>Tìm tin nội bộ bằng một câu hỏi: 5 kỹ năng Claude, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="5 kỹ năng Claude giúp tìm cùng lúc trong chat, email, tài liệu, wiki đã nối và tóm tắt theo ngày hoặc tuần. Hướng dẫn cài từng bước và câu hỏi mẫu để thử ngay.">
+<meta property="og:title" content="Tìm tin nội bộ bằng một câu hỏi: 5 kỹ năng Claude, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,68 +64,120 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho người hay tìm tin nội bộ: cách cài và gọi</h1>
-  <p>Hỏi một câu, Claude tìm trong chat, email, tài liệu, wiki đã nối và tóm tắt theo ngày hoặc tuần.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 30 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Hay mất công tìm lại tin cũ? Hỏi Claude một câu</h1>
+  <p>5 kỹ năng giúp Claude tìm cùng lúc trong chat, email, tài liệu, wiki đã nối, rồi gộp thành một câu trả lời có ghi nguồn, kèm bản tóm tắt theo ngày hoặc tuần. Bài này dẫn bạn từ lúc cài đến lúc hỏi được câu đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">5 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Hỏi một câu và Claude tìm trong mọi nguồn đã nối. Câu trả lời được gộp lại, có ghi nguồn.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code. README ghi plugin thiết kế chủ yếu cho Cowork.</li><li>Ít nhất một nguồn đã nối, ví dụ Slack, Microsoft 365, Notion, Asana.</li><li>Hỏi bộ phận công nghệ thông tin trước khi cấp quyền cho từng nguồn.</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>enterprise-search</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install enterprise-search@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>enterprise-search</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Tìm giúp mình tài liệu về kế hoạch khuyến mãi quý này và ai đã chốt phương án.
-Tóm tắt tuần này cho mình, nhóm theo dự án, việc cần làm đứng đầu.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/enterprise-search:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/enterprise-search:digest --daily</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude trả một câu trả lời gộp từ nhiều nguồn, có ghi nguồn. Lệnh digest cho bản tóm tắt hoạt động theo ngày hoặc tuần.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Kết quả chỉ tốt bằng số nguồn đã nối. Chưa nối nguồn nào thì không có gì để tìm.</li><li>Zalo và Messenger chưa có kết nối mẫu trong CONNECTORS.md.</li><li>Ba kỹ năng search-strategy, knowledge-synthesis, source-management chạy ngầm, không có lệnh gõ tắt.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Nhớ là "đã chốt rồi" mà không nhớ chốt trong chat, email hay tài liệu nào.</li>
+<li>Đi nghỉ vài hôm về, mở ra hàng trăm tin chưa đọc mà không biết việc nào cần làm trước.</li>
+<li>Thông tin của công ty nằm rải rác ở nhiều công cụ và bạn mất cả buổi chỉ để đi tìm.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhóm này dành cho người hay mất thời gian đi tìm thông tin nằm rải rác trong chat, email, tài liệu và wiki. Plugin <code>enterprise-search</code> cho phép các bạn hỏi một câu và Claude tìm trong mọi công cụ đã nối, rồi gộp thành một câu trả lời có ghi nguồn.</p>
-<p>Plugin có 5 kỹ năng (đếm theo thư mục trong kho gốc). README ghi plugin chủ yếu thiết kế cho Cowork, nhưng cũng chạy trong Claude Code.</p>
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin enterprise-search trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài, bài này dành cho việc tìm thông tin nội bộ, ai làm nghề gì cũng dùng được.</p>
+<p>Cài xong, bạn chỉ cần hỏi bằng lời thường, ví dụ <em>"mình đã quyết gì về nhà cung cấp mới?"</em>. Claude tìm trong mọi nguồn đã nối và trả lời có ghi rõ lấy từ đâu. Kết quả tốt đến đâu phụ thuộc vào việc bạn nối bao nhiêu nguồn.</p>
+
+<h2>5 kỹ năng, chia 3 lớp theo cách bạn dùng</h2>
+<p>Bạn chỉ cần nhớ hai việc ở lớp 1 và lớp 2. Lớp 3 Claude tự lo.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Hỏi một câu, tìm khắp nơi</h3>
+<p><strong>Tìm kiếm xuyên nguồn</strong> (<code>search</code>): tìm trong mọi nguồn đã nối (chat, email, kho tài liệu, công cụ dự án) bằng một câu hỏi. Dùng khi cần tìm một quyết định, một tài liệu hay một cuộc trao đổi mà không nhớ nằm ở đâu.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Tìm giúp mình tài liệu về kế hoạch khuyến mãi quý này và ai đã chốt phương án.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Bản tóm tắt ngày, tuần</h3>
+<p><strong>Bản tóm tắt hoạt động</strong> (<code>digest</code>): tóm tắt theo ngày hoặc tuần từ mọi nguồn đã nối. Dùng khi đi nghỉ về, đầu ngày cần xem việc và lượt nhắc tên mình, hoặc cuối tuần cần xem các quyết định, nhóm theo dự án.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Tóm tắt tuần này cho mình, nhóm theo dự án, việc cần làm đứng đầu.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Phần chạy ngầm giúp tìm chính xác</h3>
+<p>Ba kỹ năng này không có lệnh gõ tắt, Claude tự dùng mỗi khi bạn tìm kiếm.</p>
+<p><strong>Chiến lược tìm kiếm</strong> (<code>search-strategy</code>): tách câu hỏi thành các truy vấn nhỏ cho từng nguồn, đổi sang cú pháp của từng nguồn, xếp hạng kết quả, có phương án dự phòng khi câu hỏi mơ hồ.</p>
+<p><strong>Gộp kiến thức</strong> (<code>knowledge-synthesis</code>): gộp kết quả nhiều nguồn thành một câu trả lời liền mạch, bỏ trùng, ghi rõ nguồn, chấm độ tin cậy theo độ mới và độ đáng tin.</p>
+<p><strong>Quản lý nguồn</strong> (<code>source-management</code>): nắm nguồn nào đang nối, hướng dẫn nối thêm, sắp thứ tự ưu tiên nguồn và để ý giới hạn số lần truy vấn.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Hiện mình đang nối những nguồn nào, nên nối thêm gì để tìm đầy đủ hơn?</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách. README ghi plugin thiết kế chủ yếu cho Cowork, nhưng cũng chạy trong Claude Code.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI</strong> Cách 1, dùng Claude Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a> và cài plugin <code>enterprise-search</code> từ đó (theo README gốc của kho).</li>
-<li><strong>NGƯỜI</strong> Cách 2, dùng Claude Code: mở terminal và chạy hai lệnh dưới đây. Lệnh đầu thêm kho của Anthropic, lệnh sau cài plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install enterprise-search@knowledge-work-plugins</pre></li>
-<li><strong>NGƯỜI</strong> Kiểm đã cài: trong phiên Claude Code gõ <code>/plugin</code> và xem thẻ Installed. Muốn tắt hoặc gỡ thì chạy <code>claude plugin disable enterprise-search@knowledge-work-plugins</code> hoặc <code>claude plugin uninstall enterprise-search@knowledge-work-plugins</code>.</li>
-<li><strong>TỰ ĐỘNG</strong> Sau khi cài, plugin tự bật. Kỹ năng chạy khi đúng việc và lệnh gõ tắt dùng được ngay trong phiên (theo README gốc).</li>
-<li><strong>NGƯỜI</strong> Nối công cụ: CONNECTORS.md liệt kê các nguồn: chat (Slack), email (Microsoft 365), kho tài liệu đám mây (Microsoft 365), kho kiến thức (Notion, Guru), công cụ dự án (Atlassian, Asana), CRM, bộ văn phòng (Microsoft 365). Các lựa chọn khác gồm Microsoft Teams, Discord, Dropbox, Confluence, Slite, Linear, monday.com, Salesforce, HubSpot, Google Workspace. CRM không được cấu hình sẵn. README khuyên bắt đầu với chat, email và kho tài liệu, rồi nối thêm wiki, công cụ dự án và CRM khi cần. Càng nối nhiều nguồn thì kết quả càng đầy đủ.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>enterprise-search</code> và bấm cài.</li>
+<li>Nối ít nhất một nguồn. README khuyên bắt đầu với chat, email và kho tài liệu, rồi mới nối thêm wiki, công cụ dự án.</li>
 </ol>
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc của kho và tài liệu Claude Code.</p>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li>Nói việc bằng lời thường, ví dụ "tìm giúp mình tài liệu về…", "mình đã quyết gì về…". Kỹ năng <code>search</code> tự chạy khi đúng việc.</li>
-<li>Gọi thẳng bằng lệnh gõ tắt <code>/enterprise-search:&lt;tên-kỹ-năng&gt;</code>. Ví dụ theo README của plugin:
-<pre>/enterprise-search:search what's the status of Project Aurora?
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install enterprise-search@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>enterprise-search</code> là được.</li>
+</ol>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Nối <strong>một nguồn ít nhạy cảm</strong> trước, ví dụ một kênh chat thử hoặc một thư mục tài liệu mẫu, chưa cần nối email công ty ngay.</li>
+<li>Hỏi một câu bạn đã biết đáp án, ví dụ <em>"tài liệu hướng dẫn nghỉ phép nằm ở đâu?"</em>, để xem Claude tìm có đúng không.</li>
+<li>Xem phần ghi nguồn: mở lại đúng tin, đúng tài liệu Claude dẫn để kiểm.</li>
+<li>Thấy ổn thì thử <code>digest</code> cho một ngày, rồi mới nối thêm nguồn.</li>
+</ol>
+<p>Mỗi tuần nối thêm một nguồn là đủ, càng nhiều nguồn câu trả lời càng đầy đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý khi dùng ở Việt Nam</h3>
+<ul>
+<li>Danh sách kết nối mẫu chưa có Zalo hay Messenger. Nếu đội bạn trao đổi chủ yếu qua đó, Claude <strong>sẽ không thấy</strong> những tin nhắn ấy.</li>
+<li>Tên kênh, tên thư mục, tiêu đề tài liệu viết có dấu hay không dấu có thể ảnh hưởng độ khớp. Nên thử hỏi cả hai cách viết. README không nói gì về tiếng Việt.</li>
+<li>Plugin đọc chat, email và tài liệu của công ty. <strong>Hỏi IT hoặc bộ phận an toàn thông tin</strong> trước khi cấp quyền cho từng nguồn.</li>
+<li>Câu trả lời gộp từ nhiều nguồn vẫn có thể sót hoặc lấy nhầm bản cũ. <strong>Mở lại nguồn gốc để kiểm</strong> trước khi dựa vào đó ra quyết định.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn đang muốn tìm tin nội bộ và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp</h2>
+<ul>
+<li><a href="../kn-productivity/">Kỹ năng Claude cho năng suất cá nhân</a>: quản lý việc và ghi nhớ ngữ cảnh làm việc.</li>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: viết quy trình, theo dõi nhà cung cấp và tuân thủ.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
+</ul>
+
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng bằng lệnh dạng <code>/enterprise-search:&lt;tên-kỹ-năng&gt;</code>. Ví dụ theo README của plugin:</p>
+<pre><code>/enterprise-search:search what's the status of Project Aurora?
 /enterprise-search:search from:sarah about:budget after:2025-01-01
 /enterprise-search:digest --daily
-/enterprise-search:digest --weekly</pre></li>
-</ol>
-<p>Phần câu hỏi viết ngay sau <code>/enterprise-search:search</code> là nội dung cần tìm. README ghi lệnh tìm hỗ trợ các bộ lọc <code>from:</code>, <code>in:</code>, <code>after:</code>, <code>before:</code>, <code>type:</code>. Lệnh <code>digest</code> nhận <code>--daily</code>, <code>--weekly</code> hoặc <code>--since &lt;ngày&gt;</code> (như <code>--since Monday</code>). Ba kỹ năng còn lại không có lệnh gõ tắt, chúng chạy ngầm khi tìm kiếm.</p>
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/enterprise-search:search</code>: tìm trong mọi nguồn đã nối (chat, email, kho tài liệu, công cụ dự án) bằng một câu hỏi. Dùng khi cần tìm một quyết định, một tài liệu hay một cuộc trao đổi mà không nhớ nằm ở đâu. <em>Câu gọi mẫu:</em> "Tìm giúp mình tài liệu về kế hoạch khuyến mãi quý này và ai đã chốt phương án."</li>
-<li><code>/enterprise-search:digest</code>: tạo bản tóm tắt hoạt động theo ngày hoặc tuần từ mọi nguồn đã nối. Dùng khi đi nghỉ về, đầu ngày cần xem việc và lượt nhắc tên, hoặc cuối tuần cần xem các quyết định, nhóm theo dự án. <em>Câu gọi mẫu:</em> "Tóm tắt tuần này cho mình, nhóm theo dự án, việc cần làm đứng đầu."</li>
-<li><code>search-strategy</code>: tách câu hỏi thành các truy vấn nhỏ cho từng nguồn, đổi sang cú pháp của từng nguồn, xếp hạng kết quả và có phương án dự phòng khi câu hỏi mơ hồ. Kỹ năng này chạy ngầm, các bạn không gọi bằng lệnh gõ tắt. <em>Câu gọi mẫu:</em> "Tìm giúp mình thread chốt nhà cung cấp, mình chỉ nhớ là hồi đầu tháng."</li>
-<li><code>knowledge-synthesis</code>: gộp kết quả từ nhiều nguồn thành một câu trả lời liền mạch, bỏ trùng, ghi rõ nguồn, chấm độ tin cậy theo độ mới và độ đáng tin, và tóm tắt khi có quá nhiều kết quả. Kỹ năng này chạy ngầm, các bạn không gọi bằng lệnh gõ tắt. <em>Câu gọi mẫu:</em> "Gộp những gì tìm được thành một câu trả lời, ghi rõ lấy từ đâu."</li>
-<li><code>source-management</code>: nắm nguồn nào đang nối, hướng dẫn nối thêm, sắp thứ tự ưu tiên nguồn và để ý giới hạn số lần truy vấn. Kỹ năng này chạy ngầm, các bạn không gọi bằng lệnh gõ tắt. <em>Câu gọi mẫu:</em> "Hiện mình đang nối những nguồn nào, nên nối thêm gì để tìm đầy đủ hơn?"</li>
-</ul>
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Kết quả chỉ tốt bằng số nguồn đã nối. Nếu công ty các bạn trao đổi chủ yếu qua Zalo hay Messenger thì chưa có kết nối mẫu trong CONNECTORS.md. Đây là nhận xét của chúng mình.</li>
-<li>Bộ lọc ví dụ trong README viết bằng tiếng Anh. Các bạn vẫn có thể hỏi bằng tiếng Việt, nhưng tên kênh, tên thư mục và tiêu đề tài liệu viết có dấu hay không dấu sẽ ảnh hưởng độ khớp. Chúng mình khuyên thử cả hai cách viết; README không nói gì về tiếng Việt.</li>
-<li>Plugin đọc dữ liệu từ chat, email và tài liệu của công ty. Các bạn nên hỏi bộ phận công nghệ thông tin hoặc an toàn thông tin trước khi cấp quyền cho từng nguồn.</li>
-</ul>
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+/enterprise-search:digest --weekly</code></pre>
+<p>Lệnh tìm hỗ trợ các bộ lọc <code>from:</code>, <code>in:</code>, <code>after:</code>, <code>before:</code>, <code>type:</code>. Lệnh <code>digest</code> nhận <code>--daily</code>, <code>--weekly</code> hoặc <code>--since &lt;ngày&gt;</code> (như <code>--since Monday</code>). Ba kỹ năng <code>search-strategy</code>, <code>knowledge-synthesis</code>, <code>source-management</code> chạy ngầm, không có lệnh gõ tắt.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable enterprise-search@knowledge-work-plugins
+claude plugin uninstall enterprise-search@knowledge-work-plugins</code></pre>
+<p>Nối công cụ: CONNECTORS.md liệt kê chat (Slack), email (Microsoft 365), kho tài liệu đám mây (Microsoft 365), kho kiến thức (Notion, Guru), công cụ dự án (Atlassian, Asana), CRM, bộ văn phòng (Microsoft 365). Lựa chọn khác gồm Microsoft Teams, Discord, Dropbox, Confluence, Slite, Linear, monday.com, Salesforce, HubSpot, Google Workspace. CRM không được cấu hình sẵn.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

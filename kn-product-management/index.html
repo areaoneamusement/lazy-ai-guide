@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho quản lý sản phẩm: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Cài plugin product-management (8 kỹ năng) cho Claude Cowork và Claude Code: viết PRD, lộ trình, sprint, đối thủ; cách gọi bằng lời hoặc lệnh gõ tắt.">
-<meta property="og:title" content="Kỹ năng Claude cho quản lý sản phẩm: cách cài và cách gọi">
+<title>Kỹ năng Claude cho quản lý sản phẩm: 8 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="8 kỹ năng Claude cho PM: viết PRD, tổng hợp phỏng vấn, phân tích đối thủ, xếp lộ trình, lập sprint, báo cáo các bên, xem chỉ số. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho quản lý sản phẩm: 8 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,79 +64,127 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho quản lý sản phẩm: cách cài và cách gọi</h1>
-  <p>8 kỹ năng cho PM: viết PRD, lộ trình, báo cáo các bên, sprint, đối thủ và chỉ số.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Quản lý sản phẩm ơi, giao bớt việc giấy tờ cho Claude</h1>
+  <p>8 kỹ năng Claude viết riêng cho PM: viết PRD, tổng hợp phỏng vấn, xếp lộ trình, lập sprint, báo cáo các bên, đọc chỉ số. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">8 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude viết một bản PRD, báo cáo tuần hoặc gom chủ đề từ ghi chú phỏng vấn.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Một ý tưởng tính năng, ghi chú phỏng vấn hoặc số liệu để dán vào.</li><li>Jira, Linear, Notion, Figma, Amplitude nếu muốn nối (không bắt buộc).</li><li>Kiểm quy định công ty về đưa dữ liệu nội bộ vào AI.</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>product-management</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install product-management@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>product-management</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Viết PRD cho tính năng đăng nhập một lần cho khách doanh nghiệp.
-Tổng hợp tám bản ghi phỏng vấn này thành các chủ đề chính, xếp theo mức độ phổ biến.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/product-management:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/product-management:stakeholder-update Báo cáo tuần cho ban lãnh đạo</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude trả tài liệu có cấu trúc: mục tiêu, ngoài phạm vi, chỉ số thành công. Báo cáo tuần viết theo đúng người nhận.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Chưa nối công cụ thì dán số liệu và ghi chú vào cuộc trò chuyện là dùng được.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Có một ý tưởng tính năng trong đầu mà mãi chưa ngồi viết thành PRD cho đội kỹ thuật đọc được.</li>
+<li>Vừa xong tám buổi phỏng vấn khách, ghi chú dày cộp, chưa biết gom thành chủ đề thế nào.</li>
+<li>Thứ Sáu nào cũng mất cả buổi chiều viết báo cáo tuần, mỗi người nhận lại muốn một kiểu.</li>
+<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc của PM.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Quản lý sản phẩm (PM) là người nối nhu cầu của người dùng với việc nhóm kỹ thuật làm: viết đặc tả, giữ lộ trình, báo cáo cho các bên và đọc số liệu. Plugin <code>product-management</code> của Anthropic có 8 kỹ năng cho các việc đó, từ viết PRD, xếp lộ trình, tổng hợp nghiên cứu đến phân tích đối thủ và lập kế hoạch sprint.</p>
-<p>Các kỹ năng nằm trong kho Knowledge Work Plugins của Anthropic, giấy phép cho phép các bạn tải về dùng lại. Bài này chỉ cách cài và cách gọi từng kỹ năng.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin product-management trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề quản lý sản phẩm.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"viết PRD cho tính năng đăng nhập một lần"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó: có mục tiêu, phần ngoài phạm vi, chỉ số thành công. Không phải nhớ câu lệnh dài, không phải mỗi lần một kiểu.</p>
+
+<h2>8 kỹ năng, chia 4 lớp theo vòng đời một tính năng</h2>
+<p>Đừng học cả 8 một lúc. Chọn lớp đang làm bạn mệt nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Nghĩ ý tưởng và viết đặc tả</h3>
+<p><strong>Cùng nghĩ, cùng phản biện</strong> (<code>product-brainstorming</code>): Claude đóng vai người cùng suy nghĩ: khám phá bài toán, nghĩ ý tưởng, thử thách giả định trước khi bạn chọn hướng.</p>
+<p><strong>Viết PRD, đặc tả tính năng</strong> (<code>write-spec</code>): biến một ý mơ hồ thành tài liệu có cấu trúc: mục tiêu, ngoài phạm vi, chỉ số thành công, tiêu chí nghiệm thu, chia giai đoạn.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết PRD cho tính năng đăng nhập một lần cho khách doanh nghiệp.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Hiểu người dùng và đối thủ</h3>
+<p><strong>Tổng hợp nghiên cứu người dùng</strong> (<code>synthesize-research</code>): gom phỏng vấn, khảo sát, phiếu hỗ trợ thành chủ đề, xếp theo tần suất và tác động, rồi đổi thành đề xuất cho lộ trình.</p>
+<p><strong>Phân tích đối thủ</strong> (<code>competitive-brief</code>): bản tóm tắt về một hoặc nhiều đối thủ hay một mảng tính năng, chỉ ra chỗ nên làm khác biệt và chỗ chỉ cần ngang bằng.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Tổng hợp tám bản ghi phỏng vấn này thành các chủ đề chính, xếp theo mức độ phổ biến.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Lên kế hoạch</h3>
+<p><strong>Cập nhật lộ trình</strong> (<code>roadmap-update</code>): thêm sáng kiến mới và xem phải dời gì, đổi ưu tiên, dời mốc vì phụ thuộc bị trễ, hoặc dựng góc nhìn Now/Next/Later từ đầu.</p>
+<p><strong>Lập kế hoạch sprint</strong> (<code>sprint-planning</code>): chọn phạm vi, ước năng lực nhóm (tính cả nghỉ phép và họp), tách việc bắt buộc với việc dự phòng, xử lý việc tồn sprint trước.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Lập kế hoạch sprint hai tuần tới, nhóm có hai người nghỉ phép.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Báo cáo và đo lường</h3>
+<p><strong>Báo cáo cho các bên</strong> (<code>stakeholder-update</code>): báo cáo tuần, tháng, thông báo ra mắt, báo rủi ro; chuyển cùng một tiến độ thành bản cho lãnh đạo, kỹ thuật hay khách hàng.</p>
+<p><strong>Xem lại chỉ số</strong> (<code>metrics-review</code>): so với mục tiêu, tìm nguyên nhân khi chỉ số tăng giảm đột ngột, đổi số liệu thô thành bảng điểm kèm hành động đề xuất.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết báo cáo tuần cho ban lãnh đạo: tiến độ, quyết định cần có, rủi ro.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào. README gốc ghi plugin này thiết kế chủ yếu cho Cowork và cũng chạy được trong Claude Code.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI</strong> (Cách 1, Claude Cowork): mở <a href="https://claude.com/plugins">claude.com/plugins</a>, tìm plugin <code>product-management</code> và cài từ đó. README gốc ghi plugin này thiết kế chủ yếu cho Cowork, ứng dụng máy tính của Anthropic, và cũng chạy được trong Claude Code.</li>
-<li><strong>NGƯỜI</strong> (Cách 2, Claude Code): mở cửa sổ dòng lệnh, chạy hai lệnh sau. Lệnh đầu thêm kho của Anthropic, lệnh sau cài đúng plugin này.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install product-management@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG</strong>: sau khi cài, README gốc ghi plugin tự bật; kỹ năng chạy khi đúng việc và các lệnh gõ tắt có sẵn trong phiên làm việc.</li>
-<li><strong>NGƯỜI</strong> (kiểm đã cài): trong phiên Claude Code, gõ <code>/plugin</code> rồi xem thẻ Installed. Plugin cài xong sẽ nằm trong danh sách đó.</li>
-<li><strong>NGƯỜI</strong> (tắt hoặc gỡ khi không cần): chạy <code>claude plugin disable product-management@knowledge-work-plugins</code> để tắt, hoặc <code>claude plugin uninstall product-management@knowledge-work-plugins</code> để gỡ.</li>
-<li><strong>NGƯỜI</strong> (nối công cụ, không bắt buộc): công cụ trong CONNECTORS.md gồm Slack hoặc Microsoft Teams (chat), Linear, Asana, monday.com, ClickUp, Atlassian (Jira/Confluence), Shortcut hoặc Basecamp (theo dõi dự án), Notion, Confluence, Guru hoặc Coda (kho kiến thức), Figma (thiết kế), Amplitude, Pendo, Mixpanel hoặc Heap (số liệu sản phẩm), Intercom, Productboard hoặc Canny (phản hồi người dùng), Fireflies, Gong hoặc Otter.ai (ghi họp), Gmail, Google Calendar, Similarweb. README ghi không nối thì các bạn tự dán bối cảnh vào.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>product-management</code> và bấm cài. Cài xong là dùng được ngay.</li>
 </ol>
-
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, và các bạn dùng cách nào cũng được.</p>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li><strong>Nói việc bằng lời thường.</strong> README gốc ghi kỹ năng tự chạy khi đúng việc. Các bạn chỉ cần mô tả việc đang cần làm, không phải nhớ tên.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> theo dạng <code>/product-management:&lt;tên-kỹ-năng&gt;</code>. Theo Docs của Claude Code, nội dung gõ sau tên kỹ năng được truyền vào kỹ năng đó. Ví dụ:</li>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install product-management@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>product-management</code> là được.</li>
 </ol>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Chọn một thứ đang có sẵn: một ý tưởng tính năng viết vài dòng, ghi chú vài buổi phỏng vấn, hoặc bảng chỉ số tháng trước. Chưa nối Jira hay Notion thì dán thẳng vào cuộc trò chuyện là được.</li>
+<li><strong>Dùng dữ liệu mẫu hoặc đã che</strong> cho lần thử đầu: bỏ tên khách hàng, số liệu doanh thu thật, tên dự án chưa công bố.</li>
+<li>Nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
+<li>Đọc lại kết quả như đang kiểm bài của một bạn PM mới vào. Thiếu chỗ nào, sai chỗ nào thì nói lại chỗ đó.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho PM ở Việt Nam</h3>
 <ul>
-<li><code>/product-management:write-spec Đăng nhập một lần cho khách doanh nghiệp</code>: viết đặc tả tính năng từ một dòng mô tả.</li>
-<li><code>/product-management:stakeholder-update Báo cáo tuần cho ban lãnh đạo</code>: viết bản cập nhật theo đúng người nhận.</li>
-<li><code>/product-management:synthesize-research Tám cuộc phỏng vấn khách hàng tuần này</code>: gom chủ đề từ ghi chú phỏng vấn.</li>
+<li>Kỹ năng đưa ra khung làm việc chung theo thông lệ quốc tế (PRD, Now/Next/Later, RICE). Bạn nên <strong>chỉnh theo mẫu tài liệu và quy trình duyệt riêng của công ty</strong>: dán mẫu PRD của công ty vào lời nhờ là cách nhanh nhất.</li>
+<li>Công cụ nối sẵn như Linear, Amplitude, Pendo, Intercom, Fireflies phổ biến ở nước ngoài. Nhiều đội ở Việt Nam dùng Jira, Google Sheets, Zalo hoặc Teams; chưa nối được thì dán số liệu và ghi chú vào là dùng được.</li>
+<li>Ghi chú phỏng vấn tiếng Việt dán vào được, nhưng Lazy AI chưa kiểm chất lượng tổng hợp tiếng Việt. Hãy đọc lại các chủ đề và trích dẫn Claude đưa ra.</li>
+<li>Số liệu, kế hoạch và tên khách hàng là dữ liệu nhạy cảm. <strong>Kiểm quy định của công ty</strong> trước khi nối công cụ hoặc dán tài liệu nội bộ vào bất kỳ công cụ AI nào.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm quản lý sản phẩm và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm sản phẩm</h2>
+<ul>
+<li><a href="../kn-design/">Kỹ năng Claude cho nhà thiết kế</a>: góp ý thiết kế, nghiên cứu người dùng, bàn giao cho lập trình.</li>
+<li><a href="../kn-engineering/">Kỹ năng Claude cho kỹ sư phần mềm</a>: hiểu đội kỹ thuật đang dùng gì để rà code, gỡ lỗi, phát hành.</li>
+<li><a href="../kn-data/">Kỹ năng Claude cho người làm dữ liệu</a>: đào sâu số liệu sản phẩm, viết truy vấn, dựng dashboard.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/product-management:write-spec</code>: viết đặc tả tính năng hoặc PRD từ một ý tưởng hay bài toán. Dùng khi biến ý mơ hồ thành tài liệu có cấu trúc, đặt mục tiêu và ngoài phạm vi, định nghĩa chỉ số thành công và tiêu chí nghiệm thu, hoặc chia việc lớn thành các giai đoạn. <em>Câu gọi mẫu:</em> "Viết PRD cho tính năng đăng nhập một lần cho khách doanh nghiệp."</li>
-<li><code>/product-management:roadmap-update</code>: cập nhật, tạo mới hoặc xếp lại thứ tự lộ trình sản phẩm. Dùng khi thêm một sáng kiến mới và cần quyết định dời cái gì, đổi ưu tiên khi có thông tin mới, dời mốc vì phụ thuộc bị trễ, hoặc dựng góc nhìn Now/Next/Later từ đầu. <em>Câu gọi mẫu:</em> "Thêm tính năng báo cáo vào lộ trình quý này, giúp mình xem phải dời mục nào."</li>
-<li><code>/product-management:stakeholder-update</code>: viết bản cập nhật cho các bên liên quan, theo đúng người nhận và nhịp báo cáo. Dùng cho báo cáo tuần hoặc tháng gửi lãnh đạo, thông báo ra mắt, báo rủi ro hoặc điểm nghẽn, và chuyển cùng một tiến độ thành bản cho lãnh đạo, kỹ thuật hay khách hàng. <em>Câu gọi mẫu:</em> "Viết báo cáo tuần cho ban lãnh đạo: tiến độ, quyết định cần có, rủi ro."</li>
-<li><code>/product-management:synthesize-research</code>: tổng hợp nghiên cứu người dùng từ phỏng vấn, khảo sát và phản hồi thành các phát hiện có cấu trúc. Dùng khi có một đống ghi chú phỏng vấn hoặc phiếu hỗ trợ cần gom chủ đề, xếp theo tần suất và tác động, rồi đổi thành đề xuất cho lộ trình. <em>Câu gọi mẫu:</em> "Tổng hợp tám bản ghi phỏng vấn này thành các chủ đề chính, xếp theo mức độ phổ biến."</li>
-<li><code>/product-management:competitive-brief</code>: soạn bản tóm tắt phân tích đối thủ cho một hoặc nhiều đối thủ, hoặc một mảng tính năng. Dùng khi cần định hướng chiến lược, ưu tiên tính năng, làm thẻ bán hàng, chuẩn bị tài liệu cho hội đồng hoặc nhà đầu tư, và quyết định chỗ nào làm khác biệt, chỗ nào chỉ cần ngang bằng. <em>Câu gọi mẫu:</em> "So sánh quy trình đăng ký của mình với hai đối thủ và nêu điểm nên làm khác."</li>
-<li><code>/product-management:metrics-review</code>: xem lại chỉ số sản phẩm, phân tích xu hướng và rút ra việc cần làm. Dùng cho buổi xem chỉ số tuần, tháng hoặc quý, tìm nguyên nhân khi chỉ số tăng giảm đột ngột, so với mục tiêu, và đổi số liệu thô thành bảng điểm kèm hành động đề xuất. <em>Câu gọi mẫu:</em> "Xem lại chỉ số tháng này so với mục tiêu và giải thích vì sao lượt kích hoạt giảm."</li>
-<li><code>/product-management:sprint-planning</code>: lập kế hoạch sprint: chọn phạm vi việc, ước tính năng lực nhóm, đặt mục tiêu và soạn bản kế hoạch. Dùng khi mở sprint mới, đối chiếu backlog với số người có mặt (tính cả nghỉ phép và họp), tách việc bắt buộc với việc dự phòng, và xử lý việc tồn từ sprint trước. <em>Câu gọi mẫu:</em> "Lập kế hoạch sprint hai tuần tới, nhóm có hai người nghỉ phép."</li>
-<li><code>/product-management:product-brainstorming</code>: đóng vai người cùng suy nghĩ về sản phẩm: khám phá bài toán, nghĩ ý tưởng, thử thách các giả định. Dùng khi tìm một cơ hội mới, tìm giải pháp cho vấn đề, thử sức bền của một ý tưởng, hoặc cần nghĩ thành tiếng với một người phản biện sắc trước khi chọn hướng. <em>Câu gọi mẫu:</em> "Mình đang nghĩ thêm tìm kiếm bằng AI vào sản phẩm, hãy phản biện giúp mình."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Các công cụ trong CONNECTORS.md (Linear, Amplitude, Pendo, Intercom, Fireflies) là loại phổ biến ở nước ngoài. Đây là nhận xét của chúng mình: nhiều đội ở Việt Nam dùng Jira, Google Sheets, Zalo hoặc Teams. Chưa nối được thì dán số liệu và ghi chú vào cuộc trò chuyện là dùng được.</li>
-<li>Với <code>synthesize-research</code>, các bạn có thể dán ghi chú phỏng vấn bằng tiếng Việt. Chúng mình chưa kiểm chất lượng khi tổng hợp tiếng Việt, nên các bạn nên đọc lại các chủ đề và trích dẫn Claude đưa ra.</li>
-<li>Kỹ năng đưa ra khung chung (PRD, Now/Next/Later, RICE). Các bạn nên chỉnh theo mẫu tài liệu và quy trình duyệt riêng của công ty trước khi dùng chính thức.</li>
-<li>Số liệu, kế hoạch và tên khách hàng trong tài liệu nội bộ có thể nhạy cảm. Đây là nhận xét của chúng mình: các bạn nên kiểm quy định của công ty về việc đưa dữ liệu vào công cụ AI trước khi nối hoặc dán vào.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/product-management:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng. Ví dụ:</p>
+<pre><code>/product-management:write-spec Đăng nhập một lần cho khách doanh nghiệp
+/product-management:stakeholder-update Báo cáo tuần cho ban lãnh đạo
+/product-management:synthesize-research Tám cuộc phỏng vấn khách hàng tuần này</code></pre>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable product-management@knowledge-work-plugins
+claude plugin uninstall product-management@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): danh sách trong CONNECTORS.md gồm chat (Slack hoặc Microsoft Teams), theo dõi dự án (Linear, Asana, monday.com, ClickUp, Atlassian Jira/Confluence, Shortcut hoặc Basecamp), kho kiến thức (Notion, Confluence, Guru hoặc Coda), thiết kế (Figma), số liệu sản phẩm (Amplitude, Pendo, Mixpanel hoặc Heap), phản hồi người dùng (Intercom, Productboard hoặc Canny), ghi họp (Fireflies, Gong hoặc Otter.ai), cùng Gmail, Google Calendar, Similarweb. Chưa nối gì vẫn dùng được bằng cách dán bối cảnh vào.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

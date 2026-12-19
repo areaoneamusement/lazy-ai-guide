@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho nhà thiết kế: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Nhóm design của Anthropic có 7 kỹ năng cho designer, UX writer, researcher: cách cài trên Cowork và Claude Code, cách gọi bằng /design và danh sách đầy đủ.">
-<meta property="og:title" content="Kỹ năng Claude cho nhà thiết kế: cách cài và cách gọi">
+<title>Kỹ năng Claude cho nhà thiết kế: 7 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="7 kỹ năng Claude cho designer, UX writer, researcher: góp ý thiết kế, rà chuẩn tiếp cận, viết chữ giao diện, design system, nghiên cứu người dùng, bàn giao. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho nhà thiết kế: 7 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,92 +64,127 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho nhà thiết kế: cách cài và cách gọi</h1>
-  <p>7 kỹ năng cho designer, UX writer, researcher: góp ý thiết kế, rà tiếp cận, viết chữ giao diện, tổng hợp nghiên cứu.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Designer ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>7 kỹ năng Claude viết riêng cho designer, UX writer, UX researcher: góp ý thiết kế, rà chuẩn tiếp cận, viết chữ giao diện, tổng hợp nghiên cứu, soạn tài liệu bàn giao. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">7 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude góp ý một mockup, rà chuẩn tiếp cận hoặc viết chữ cho nút bấm. Không cần nối công cụ nào.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Ảnh chụp màn hình thiết kế, mô tả, hoặc bản ghi phỏng vấn.</li><li>Figma, Notion, Slack, Linear nếu muốn nối (không bắt buộc).</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>design</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install design@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>design</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Nhận xét giúp mình mockup trang thanh toán này, mình gửi ảnh chụp màn hình.
-Nút xác nhận chuyển khoản này nên ghi gì? Cho mình vài phương án.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/design:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/design:accessibility-review</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude trả góp ý có cấu trúc về khả năng dùng, thứ bậc thị giác và độ nhất quán. Với câu hỏi chữ, Claude đưa vài phương án.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Chưa có tài khoản Figma hay Notion thì cứ chạy không nối, dán ảnh là đủ.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Làm thiết kế một mình, không có ai góp ý trước khi đưa sếp hay khách xem.</li>
+<li>Mỗi lần bàn giao cho lập trình là một lần ngồi ghi spacing, trạng thái, trường hợp biên đến mỏi tay.</li>
+<li>Loay hoay mãi với chữ trên một cái nút, một thông báo lỗi, một màn hình trống.</li>
+<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc thiết kế.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình, cũng không cần nối Figma mới dùng được.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhóm thiết kế dành cho designer, UX writer, UX researcher và những ai phải giao thiết kế cho lập trình viên. Các kỹ năng trong nhóm giúp góp ý thiết kế, rà soát khả năng tiếp cận, viết nội dung giao diện, quản lý design system, tổng hợp nghiên cứu người dùng và soạn tài liệu bàn giao. Plugin <code>design</code> có 7 kỹ năng (chúng mình đếm thật trong kho gốc của Anthropic).</p>
-<p>Theo README của plugin, mọi kỹ năng chạy được mà không cần nối công cụ nào. Các bạn mô tả thiết kế, dán ảnh chụp màn hình hoặc dán bản ghi phỏng vấn là đủ.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin design trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<p>Có hai cách, tùy các bạn dùng ứng dụng nào.</p>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề thiết kế.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"xem giúp mình màn hình đăng ký này có ổn không"</em> kèm ảnh chụp màn hình. Claude tự chọn đúng kỹ năng và góp ý theo từng mục: khả năng dùng, thứ bậc thị giác, độ nhất quán. Không phải nhớ câu lệnh dài, không phải mỗi lần một kiểu.</p>
+
+<h2>7 kỹ năng, chia 4 lớp theo nhịp làm thiết kế</h2>
+<p>Đừng học cả 7 một lúc. Chọn lớp đang làm bạn mệt nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Góp ý và rà soát</h3>
+<p><strong>Góp ý thiết kế</strong> (<code>design-critique</code>): góp ý có cấu trúc về khả năng dùng, thứ bậc thị giác, độ nhất quán, ở bất kỳ giai đoạn nào từ phác thảo đến hoàn thiện. Nhận link Figma, ảnh chụp màn hình hoặc mô tả.</p>
+<p><strong>Rà chuẩn tiếp cận</strong> (<code>accessibility-review</code>): kiểm theo WCAG 2.1 AA: tương phản màu, điều hướng bàn phím, kích thước vùng chạm, trình đọc màn hình.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Nhận xét giúp mình mockup trang thanh toán này, mình gửi ảnh chụp màn hình.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Chữ trên giao diện và design system</h3>
+<p><strong>Viết chữ giao diện</strong> (<code>ux-copy</code>): viết hoặc rà microcopy, thông báo lỗi, màn hình trống, nút kêu gọi hành động, hộp thoại xác nhận, nội dung onboarding.</p>
+<p><strong>Quản lý design system</strong> (<code>design-system</code>): kiểm tra, viết tài liệu hoặc mở rộng hệ thống: tìm chỗ đặt tên chưa thống nhất, giá trị gõ cứng, viết tài liệu biến thể và trạng thái, thiết kế mẫu mới khớp hệ thống.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Nút xác nhận chuyển khoản này nên ghi gì? Cho mình vài phương án, xưng "bạn", tối đa 3 chữ.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Nghiên cứu người dùng</h3>
+<p><strong>Lên kế hoạch nghiên cứu</strong> (<code>user-research</code>): kế hoạch nghiên cứu, hướng dẫn phỏng vấn, kiểm thử khả năng dùng, thiết kế khảo sát, câu hỏi nghiên cứu.</p>
+<p><strong>Tổng hợp nghiên cứu</strong> (<code>research-synthesis</code>): từ bản ghi phỏng vấn, khảo sát, ghi chú kiểm thử, phiếu hỗ trợ, phản hồi NPS thành chủ đề, nhóm người dùng, insight và việc nên làm theo thứ tự ưu tiên.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Đây là mười bản ghi phỏng vấn, tổng hợp giúp mình các chủ đề chính và việc nên làm trước.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Bàn giao cho lập trình</h3>
+<p><strong>Tài liệu bàn giao</strong> (<code>design-handoff</code>): bố cục, design token, thuộc tính thành phần, trạng thái tương tác, điểm ngắt responsive, trường hợp biên và chi tiết hiệu ứng chuyển động.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Soạn giúp mình tài liệu bàn giao cho màn hình giỏ hàng này, gồm các trạng thái và điểm ngắt responsive.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>design</code> và cài.</li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt. Kỹ năng chạy khi các bạn nói đúng việc.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>design</code> và bấm cài. Cài xong là dùng được ngay.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> mở cửa sổ dòng lệnh (terminal), chạy hai lệnh sau. Lệnh đầu thêm kho của Anthropic, lệnh sau cài plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install design@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt trong các phiên làm việc sau đó.</li>
-<li><strong>NGƯỜI:</strong> kiểm tra đã cài chưa bằng cách gõ <code>/plugin</code> trong Claude Code, rồi xem thẻ Installed.</li>
-<li><strong>NGƯỜI (khi cần):</strong> tắt hoặc gỡ bằng <code>claude plugin disable design@knowledge-work-plugins</code> hoặc <code>claude plugin uninstall design@knowledge-work-plugins</code>.</li>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install design@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>design</code> là được.</li>
 </ol>
-<h3>Nối công cụ (không bắt buộc)</h3>
-<p>Nối thêm công cụ thì kỹ năng lấy được dữ liệu trực tiếp. Theo file CONNECTORS.md của plugin, các nhóm công cụ gồm:</p>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<p>Theo README của plugin, mọi kỹ năng chạy được mà không cần nối công cụ nào. Ảnh chụp màn hình hoặc vài dòng mô tả là đủ.</p>
+<ol>
+<li>Chụp một màn hình bạn đang làm dở, hoặc lấy một màn hình mẫu tự dựng nhanh.</li>
+<li><strong>Dùng thiết kế mẫu hoặc đã che</strong> cho lần thử đầu: tránh màn hình có dữ liệu khách thật hay dự án khách chưa cho công bố.</li>
+<li>Tải ảnh lên, nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
+<li>Đọc lại góp ý như đang nghe một đồng nghiệp: ý nào đúng thì giữ, ý nào chưa hợp bối cảnh thì nói lại cho Claude hiểu.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho designer ở Việt Nam</h3>
 <ul>
-<li>Chat: Slack (hoặc Microsoft Teams).</li>
-<li>Công cụ thiết kế: Figma (hoặc Sketch, Adobe XD, Framer).</li>
-<li>Kho kiến thức: Notion (hoặc Confluence, Guru, Coda).</li>
-<li>Quản lý công việc: Linear, Asana, Atlassian (Jira/Confluence), hoặc Shortcut, ClickUp.</li>
-<li>Phản hồi người dùng: Intercom (hoặc Productboard, Canny, UserVoice, Dovetail).</li>
-<li>Phân tích sản phẩm: Amplitude, Mixpanel, Heap, FullStory.</li>
+<li>Kỹ năng viết theo thông lệ quốc tế. Với <code>ux-copy</code>, hãy nói rõ <strong>giọng thương hiệu, cách xưng hô</strong> (bạn, quý khách, anh/chị) và độ dài tối đa của nút, vì cách xưng hô tiếng Việt khác nhiều so với tiếng Anh.</li>
+<li><code>accessibility-review</code> kiểm theo WCAG 2.1 AA. Nếu sản phẩm có yêu cầu tiếp cận riêng theo quy định hiện hành hoặc theo khách hàng, hãy đối chiếu thêm.</li>
+<li>Bạn nhắn tiếng Việt được, nhưng tên kỹ năng và lệnh vẫn gõ bằng tiếng Anh. Lazy AI chưa kiểm chất lượng tiếng Việt cho từng kỹ năng, nên đọc lại trước khi dùng.</li>
+<li>Thiết kế chưa ra mắt và dữ liệu nghiên cứu người dùng là tài sản nhạy cảm. <strong>Kiểm quy định của công ty và hợp đồng với khách</strong> trước khi tải lên bất kỳ công cụ AI nào.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm thiết kế và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm thiết kế</h2>
+<ul>
+<li><a href="../kn-product-management/">Kỹ năng Claude cho quản lý sản phẩm</a>: hiểu PM viết PRD và xếp lộ trình thế nào để làm việc ăn ý hơn.</li>
+<li><a href="../kn-engineering/">Kỹ năng Claude cho kỹ sư phần mềm</a>: phía nhận bàn giao đang dùng gì.</li>
+<li><a href="../kn-marketing/">Kỹ năng Claude cho tiếp thị</a>: nội dung, chiến dịch, giọng thương hiệu.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách.</p>
-<ol>
-<li><strong>Nói việc bằng lời thường.</strong> Các bạn nhắn việc cần làm, kỹ năng tự chạy khi đúng việc. Ví dụ: "Xem giúp mình màn hình đăng ký này có ổn không".</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> <code>/design:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:
-<pre>/design:design-critique
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/design:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:</p>
+<pre><code>/design:design-critique
 /design:accessibility-review
-/design:ux-copy</pre></li>
-</ol>
-<p>Các kỹ năng có gợi ý nội dung đi kèm. Ví dụ <code>design-critique</code> nhận link Figma, ảnh chụp màn hình hoặc mô tả; <code>design-system</code> nhận một trong ba chế độ <code>audit</code>, <code>document</code>, <code>extend</code> kèm tên thành phần. README của plugin cũng có ví dụ gõ thêm nội dung ngay sau lệnh, chẳng hạn <code>/design-system audit</code> hoặc <code>/ux-copy error messages for payment flow</code>.</p>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/design:design-critique</code>: cho góp ý có cấu trúc về khả năng dùng, thứ bậc thị giác và độ nhất quán, ở bất kỳ giai đoạn nào từ phác thảo đến hoàn thiện. <em>Câu gọi mẫu:</em> "Nhận xét giúp mình mockup trang thanh toán này, mình gửi ảnh chụp màn hình."</li>
-<li><code>/design:accessibility-review</code>: rà soát thiết kế hoặc trang web theo chuẩn WCAG 2.1 AA: tương phản màu, điều hướng bàn phím, kích thước vùng chạm, trình đọc màn hình. <em>Câu gọi mẫu:</em> "Kiểm tra giúp mình màn hình này có đạt chuẩn tiếp cận không trước khi bàn giao."</li>
-<li><code>/design:design-handoff</code>: tạo tài liệu bàn giao cho lập trình viên: bố cục, design token, thuộc tính thành phần, trạng thái tương tác, điểm ngắt responsive, trường hợp biên và chi tiết hiệu ứng chuyển động. <em>Câu gọi mẫu:</em> "Soạn giúp mình tài liệu bàn giao cho thiết kế này, link Figma ở dưới."</li>
-<li><code>/design:design-system</code>: kiểm tra, viết tài liệu hoặc mở rộng design system: tìm chỗ đặt tên không nhất quán, giá trị gõ cứng, viết tài liệu biến thể và trạng thái của thành phần, thiết kế mẫu mới khớp hệ thống hiện có. <em>Câu gọi mẫu:</em> "Rà giúp mình thư viện component này xem chỗ nào đặt tên chưa thống nhất."</li>
-<li><code>/design:ux-copy</code>: viết hoặc rà nội dung giao diện: microcopy, thông báo lỗi, màn hình trống, nút kêu gọi hành động, hộp thoại xác nhận, nội dung onboarding. <em>Câu gọi mẫu:</em> "Nút xác nhận chuyển khoản này nên ghi gì? Cho mình vài phương án."</li>
-<li><code>/design:user-research</code>: lập kế hoạch, thực hiện và tổng hợp nghiên cứu người dùng: kế hoạch nghiên cứu, hướng dẫn phỏng vấn, kiểm thử khả năng dùng, thiết kế khảo sát, câu hỏi nghiên cứu. <em>Câu gọi mẫu:</em> "Soạn giúp mình bộ câu hỏi phỏng vấn người dùng về tính năng lưu danh sách yêu thích."</li>
-<li><code>/design:research-synthesis</code>: tổng hợp dữ liệu nghiên cứu (bản ghi phỏng vấn, kết quả khảo sát, ghi chú kiểm thử, phiếu hỗ trợ, phản hồi NPS) thành chủ đề, nhóm người dùng, insight và việc nên làm tiếp theo theo thứ tự ưu tiên. <em>Câu gọi mẫu:</em> "Đây là mười bản ghi phỏng vấn, tổng hợp giúp mình các chủ đề chính và việc nên làm trước."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Phần lớn kỹ năng chạy tốt khi các bạn nhắn bằng tiếng Việt, nhưng tên kỹ năng và lệnh vẫn gõ bằng tiếng Anh. Đây là nhận xét của chúng mình, chưa kiểm cho từng kỹ năng.</li>
-<li>Với <code>ux-copy</code>, các bạn nên nêu rõ giọng thương hiệu, cách xưng hô (bạn, quý khách, anh/chị) và độ dài tối đa của nút. Đây là gợi ý của chúng mình, vì chuẩn xưng hô tiếng Việt khác nhiều so với tiếng Anh.</li>
-<li>Chuẩn kiểm tra của <code>accessibility-review</code> là WCAG 2.1 AA. Nếu sản phẩm của các bạn có yêu cầu tiếp cận riêng theo quy định hoặc theo khách hàng, hãy đối chiếu thêm.</li>
-<li>Công cụ nối sẵn trong CONNECTORS.md (Figma, Notion, Slack, Linear, Jira…) khá sát với công cụ nhiều đội đang dùng. Chưa có tài khoản thì cứ chạy chế độ không nối công cụ.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+/design:ux-copy</code></pre>
+<p>Các kỹ năng có gợi ý nội dung đi kèm: <code>design-critique</code> nhận link Figma, ảnh chụp màn hình hoặc mô tả; <code>design-system</code> nhận một trong ba chế độ <code>audit</code>, <code>document</code>, <code>extend</code> kèm tên thành phần. README của plugin có ví dụ gõ thêm nội dung sau lệnh, như <code>/design-system audit</code> hoặc <code>/ux-copy error messages for payment flow</code>.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable design@knowledge-work-plugins
+claude plugin uninstall design@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): theo CONNECTORS.md, các nhóm gồm chat (Slack hoặc Microsoft Teams), công cụ thiết kế (Figma, hoặc Sketch, Adobe XD, Framer), kho kiến thức (Notion, hoặc Confluence, Guru, Coda), quản lý công việc (Linear, Asana, Atlassian Jira/Confluence, hoặc Shortcut, ClickUp), phản hồi người dùng (Intercom, hoặc Productboard, Canny, UserVoice, Dovetail) và phân tích sản phẩm (Amplitude, Mixpanel, Heap, FullStory). Chưa nối gì vẫn dùng được bằng ảnh chụp và mô tả.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho dân văn phòng: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Nhóm productivity của Anthropic: quản lý việc, bộ nhớ nơi làm việc, dashboard. 4 kỹ năng, cách cài cho Cowork và Claude Code, cách gọi.">
-<meta property="og:title" content="Kỹ năng Claude cho dân văn phòng: cách cài và cách gọi">
+<title>Kỹ năng Claude cho dân văn phòng: 4 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="4 kỹ năng Claude cho dân văn phòng: danh sách việc chung, bộ nhớ tiếng nội bộ, rà việc bị sót, bảng điều khiển. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho dân văn phòng: 4 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,93 +62,116 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho dân văn phòng: cách cài và cách gọi</h1>
-  <p>Plugin productivity của Anthropic: quản lý việc, bộ nhớ nơi làm việc và bảng điều khiển, gồm 4 kỹ năng.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Dân văn phòng ơi, giao bớt việc nhớ việc cho Claude</h1>
+  <p>4 kỹ năng Claude giúp bạn giữ một danh sách việc chung, dạy Claude tiếng nội bộ của công ty và rà xem việc nào đang bị sót. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">4 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Bạn cài plugin productivity, có danh sách việc TASKS.md, và dạy Claude từ viết tắt trong công ty.</p></div>
-<h2>Cần chuẩn bị</h2>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
 <ul>
-<li>Claude Cowork, hoặc Claude Code trên máy tính.</li>
-<li>Danh sách việc thật bạn đang làm.</li>
-<li>Tuỳ chọn: công cụ để nối như Slack, Microsoft 365, Notion, Asana. Không nối vẫn dùng được.</li>
+<li>Việc nằm rải rác trong email, lịch, tin nhắn và giấy note, cuối tuần mới giật mình vì quên một việc.</li>
+<li>Lần nào nhờ AI cũng phải giải thích lại "PSR là gì", "anh Tuấn là ai", "dự án Sao Mai là dự án nào".</li>
+<li>Đã nghe về Claude nhưng chưa biết dùng nó cho việc văn phòng hằng ngày ra sao.</li>
 </ul>
-<h2>Các bước</h2>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
+</div>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này dành cho dân văn phòng nói chung.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"thêm việc: soạn báo cáo tuần trước thứ Sáu"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Không phải nhớ câu lệnh dài, không phải mỗi lần một kiểu.</p>
+
+<h2>4 kỹ năng, chia 3 lớp theo nhịp công việc</h2>
+<p>Bộ này nhỏ và gọn. Bắt đầu từ lớp 1, dùng quen rồi hẵng sang lớp tiếp theo.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Dựng hệ thống lần đầu</h3>
+<p><strong>Khởi tạo hệ thống</strong> (<code>start</code>): tạo danh sách việc, bộ nhớ và mở bảng điều khiển (một file <code>dashboard.html</code> để xem việc). Claude cũng học luôn cách bạn viết tắt, đặt biệt danh, gọi mã dự án trong danh sách việc.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Bắt đầu thiết lập hệ thống việc và bộ nhớ cho mình.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Việc hằng ngày</h3>
+<p><strong>Quản lý việc</strong> (<code>task-management</code>): giữ mọi việc trong một file <code>TASKS.md</code> mà cả bạn và Claude cùng sửa được. Bạn hỏi việc, thêm việc, đánh dấu xong, Claude đọc và ghi vào file này. Kỹ năng chạy ngầm, bạn chỉ cần nói.</p>
+<p><strong>Cập nhật và rà việc sót</strong> (<code>update</code>): kéo việc mới từ công cụ quản lý dự án, rà việc quá hạn, bù chỗ còn thiếu về người và dự án. Muốn quét sâu cả chat, email và lịch thì dùng bản quét đầy đủ (xem phần kỹ thuật cuối bài).</p>
+<p class="small">Nói thử:</p>
+<pre><code>Thêm việc: soạn báo cáo tuần cho chị Lan trước thứ Sáu, rồi đánh dấu xong việc gửi hợp đồng.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Bộ nhớ tiếng nội bộ</h3>
+<p><strong>Quản lý bộ nhớ</strong> (<code>memory-management</code>): bộ nhớ hai tầng. File <code>CLAUDE.md</code> là bộ nhớ làm việc, thư mục <code>memory/</code> là kho chi tiết. Nhờ đó Claude hiểu từ viết tắt, biệt danh và tiếng nội bộ như một đồng nghiệp đã làm lâu. Kỹ năng chạy ngầm, bạn chỉ cần dạy.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Nhớ giúp: "PSR" là báo cáo tiến độ đơn hàng, anh Tuấn bên kho là người xác nhận.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào. Plugin này thiết kế chủ yếu cho Cowork, nhưng chạy được cả trong Claude Code.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li>Cài trên Cowork từ trang claude.com/plugins. Hoặc trên Claude Code, chạy:
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>productivity</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
 <pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install productivity@knowledge-work-plugins</code></pre></li>
-<li>Kiểm đã cài: trong phiên Claude Code gõ /plugin, xem thẻ Installed.</li>
-<li>Khởi tạo hệ thống việc và bộ nhớ:
-<pre><code>/productivity:start</code></pre></li>
-<li>Thêm việc bằng lời thường:
-<pre><code>Thêm việc: soạn báo cáo tuần cho chị Lan trước thứ Sáu.</code></pre></li>
-<li>Dạy Claude một từ nội bộ:
-<pre><code>Nhớ giúp: "PSR" là báo cáo tiến độ đơn hàng.</code></pre></li>
-<li>Quét sâu chat, email, lịch để tìm việc bị sót:
-<pre><code>/productivity:update --comprehensive</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>productivity</code> là được.</li>
 </ol>
-<h2>Kết quả cần thấy</h2>
-<p>File TASKS.md có việc vừa thêm, và có file dashboard.html để xem việc. Claude hiểu từ viết tắt bạn đã dạy.</p>
-<h2>Lỗi hay gặp</h2>
-<ul>
-<li>Trong Cowork, Claude không tự mở trình duyệt. Bạn tự mở file dashboard.html.</li>
-<li>Chưa có kết nối mẫu cho Zalo hay Google Workspace.</li>
-<li>Đưa dữ liệu mật vào bộ nhớ khi chưa hỏi bộ phận an toàn thông tin.</li>
-</ul>
 <div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhóm này dành cho bất kỳ ai làm văn phòng và muốn có một trợ lý nhớ việc, nhớ người, nhớ cách các bạn nói chuyện trong công ty. Plugin <code>productivity</code> giúp theo dõi việc trong một danh sách chung, dạy Claude tiếng nội bộ của các bạn, và cho các bạn một bảng điều khiển để xem việc.</p>
-<p>Plugin có 4 kỹ năng (đếm theo thư mục trong kho gốc). README ghi plugin chủ yếu thiết kế cho Cowork, nhưng cũng chạy trong Claude Code.</p>
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin productivity trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
+
+<h2>Thử ngay việc đầu tiên</h2>
 <ol>
-<li><strong>NGƯỜI</strong> Cách 1, dùng Claude Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a> và cài plugin <code>productivity</code> từ đó (theo README gốc của kho).</li>
-<li><strong>NGƯỜI</strong> Cách 2, dùng Claude Code: mở terminal và chạy hai lệnh dưới đây. Lệnh đầu thêm kho của Anthropic, lệnh sau cài plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install productivity@knowledge-work-plugins</pre></li>
-<li><strong>NGƯỜI</strong> Kiểm đã cài: trong phiên Claude Code gõ <code>/plugin</code> và xem thẻ Installed. Muốn tắt hoặc gỡ thì chạy <code>claude plugin disable productivity@knowledge-work-plugins</code> hoặc <code>claude plugin uninstall productivity@knowledge-work-plugins</code>.</li>
-<li><strong>TỰ ĐỘNG</strong> Sau khi cài, plugin tự bật. Kỹ năng chạy khi đúng việc và lệnh gõ tắt dùng được ngay trong phiên (theo README gốc).</li>
-<li><strong>NGƯỜI</strong> Nối công cụ: README liệt kê các kết nối đi kèm: chat (Slack), email và lịch (Microsoft 365), kho kiến thức (Notion), công cụ quản lý dự án (Asana, Linear, Atlassian, monday.com, ClickUp), bộ văn phòng (Microsoft 365). CONNECTORS.md ghi thêm các lựa chọn khác như Microsoft Teams, Discord, Confluence, Guru, Coda, Shortcut, Basecamp, Wrike. README nói không nối công cụ vẫn dùng được, khi đó các bạn quản lý việc và bộ nhớ bằng tay. Nối càng nhiều thì Claude càng có dữ liệu để quét.</li>
+<li>Gõ <code>/productivity:start</code> (hoặc nói "bắt đầu thiết lập hệ thống việc cho mình") để Claude dựng danh sách việc và bộ nhớ.</li>
+<li><strong>Dùng danh sách việc mẫu</strong> cho lần thử đầu: năm, sáu việc với tên người và tên dự án tự đặt. Chưa cần đưa việc thật của công ty vào.</li>
+<li>Thêm một việc và dạy một từ viết tắt (câu mẫu ở trên). Mở file <code>TASKS.md</code> xem việc đã vào chưa.</li>
+<li>Mở file <code>dashboard.html</code> để xem việc. Trong Cowork, Claude không tự mở trình duyệt, bạn tự mở file này nhé.</li>
 </ol>
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc của kho và tài liệu Claude Code.</p>
-<ol>
-<li>Nói việc bằng lời thường. Ví dụ: "Mình cần duyệt đề xuất ngân sách cho chị Hà trước thứ Sáu". Kỹ năng quản lý việc tự chạy khi đúng việc và ghi vào <code>TASKS.md</code>.</li>
-<li>Gọi thẳng bằng lệnh gõ tắt <code>/productivity:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:
-<pre>/productivity:start
+<p>Thấy quen tay rồi thì chuyển dần việc thật vào. Mỗi ngày dạy Claude thêm một từ nội bộ là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý khi dùng ở Việt Nam</h3>
+<ul>
+<li>Kho kỹ năng viết bằng tiếng Anh và các kết nối có sẵn thiên về công cụ phương Tây (Slack, Microsoft 365, Notion). <strong>Chưa có kết nối mẫu cho Zalo hay Google Workspace</strong>. Không nối gì vẫn dùng được, bạn quản lý việc và bộ nhớ bằng lời nói.</li>
+<li>Bộ nhớ lưu lại tên người, dự án, từ nội bộ. <strong>Đừng đưa dữ liệu mật của công ty vào bộ nhớ</strong> khi chưa hỏi bộ phận IT hoặc an toàn thông tin.</li>
+<li>Xem lại quy định nội bộ của công ty về việc dùng công cụ AI trước khi nối email, lịch, chat thật.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm văn phòng và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho dân văn phòng</h2>
+<ul>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../kn-enterprise-search/">Kỹ năng Claude cho người hay tìm tin nội bộ</a>: tìm một lần trên chat, email, tài liệu và tóm tắt theo ngày hoặc tuần.</li>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: viết quy trình, báo cáo tháng cho lãnh đạo.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
+</ul>
+
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/productivity:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:</p>
+<pre><code>/productivity:start
 /productivity:update
-/productivity:update --comprehensive</pre></li>
-</ol>
-<p>Hai kỹ năng <code>task-management</code> và <code>memory-management</code> không có lệnh gõ tắt, chúng tự chạy ngầm. Phần sau <code>/productivity:update</code> là tham số <code>--comprehensive</code> theo đúng SKILL.md.</p>
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/productivity:start</code>: khởi tạo hệ thống năng suất và mở bảng điều khiển (dashboard). Dùng khi cài lần đầu, hoặc khi muốn Claude học cách các bạn viết tắt, đặt biệt danh, gọi mã dự án trong danh sách việc. <em>Câu gọi mẫu:</em> "Bắt đầu thiết lập hệ thống việc và bộ nhớ cho mình."</li>
-<li><code>/productivity:update</code>: đồng bộ việc và làm mới bộ nhớ từ hoạt động hiện tại: kéo việc mới từ công cụ quản lý dự án, rà việc quá hạn, bù chỗ còn thiếu về người và dự án. Thêm <code>--comprehensive</code> để quét sâu cả chat, email, lịch. <em>Câu gọi mẫu:</em> "Quét email, lịch và chat, báo mình việc nào bị sót."</li>
-<li><code>task-management</code>: quản lý việc bằng một file <code>TASKS.md</code> mà Claude và các bạn cùng sửa được. Claude đọc file này khi các bạn hỏi về việc, thêm việc hoặc đánh dấu xong. Kỹ năng này chạy ngầm, các bạn không gọi bằng lệnh gõ tắt. <em>Câu gọi mẫu:</em> "Thêm việc: soạn báo cáo tuần cho chị Lan trước thứ Sáu, rồi đánh dấu xong việc gửi hợp đồng."</li>
-<li><code>memory-management</code>: bộ nhớ hai tầng: <code>CLAUDE.md</code> là bộ nhớ làm việc, thư mục <code>memory/</code> là kho chi tiết. Nhờ đó Claude hiểu từ viết tắt, biệt danh và tiếng nội bộ như một đồng nghiệp. Kỹ năng này chạy ngầm, các bạn không gọi bằng lệnh gõ tắt. <em>Câu gọi mẫu:</em> "Nhớ giúp: "PSR" là báo cáo tiến độ đơn hàng, anh Tuấn bên kho là người xác nhận."</li>
-</ul>
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Các kết nối có sẵn thiên về công cụ phương Tây (Slack, Microsoft 365, Notion). Nếu công ty các bạn dùng Zalo hay Google Workspace thì chưa có kết nối mẫu; đây là nhận xét của chúng mình, README không nói về Việt Nam.</li>
-<li>Kỹ năng <code>memory-management</code> hữu ích với tiếng Việt viết tắt, tên gọi thân mật và mã dự án. Các bạn nên dạy Claude bằng chính danh sách việc thật của mình, như SKILL.md <code>start</code> hướng dẫn.</li>
-<li>Bảng điều khiển là một file <code>dashboard.html</code> chạy trên máy. Trong Cowork, SKILL.md dặn không mở trình duyệt bằng lệnh mà báo các bạn tự mở file. Chúng mình khuyên các bạn đừng đưa dữ liệu mật của công ty vào bộ nhớ nếu chưa hỏi bộ phận an toàn thông tin.</li>
-</ul>
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-
-
-<p class="small">Cập nhật 03/11/2026.</p>
+/productivity:update --comprehensive</code></pre>
+<p>Tham số <code>--comprehensive</code> cho <code>update</code> quét sâu cả chat, email, lịch để tìm việc bị sót. Hai kỹ năng <code>task-management</code> và <code>memory-management</code> không có lệnh gõ tắt, chúng tự chạy ngầm khi bạn nói đúng việc.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable productivity@knowledge-work-plugins
+claude plugin uninstall productivity@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): kết nối đi kèm gồm chat (Slack), email và lịch (Microsoft 365), kho kiến thức (Notion), quản lý dự án (Asana, Linear, Atlassian, monday.com, ClickUp), bộ văn phòng (Microsoft 365). Kho gốc ghi thêm các lựa chọn khác như Microsoft Teams, Discord, Confluence, Guru, Coda, Shortcut, Basecamp, Wrike. Nối càng nhiều thì Claude càng có dữ liệu để quét; chưa nối gì vẫn dùng được.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

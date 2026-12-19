@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho quản lý plugin: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin cowork-plugin-management của Anthropic: tạo plugin mới, chỉnh plugin cho đúng công cụ của đội. Cách cài trên Cowork, Claude Code, cách gọi 2 kỹ năng.">
-<meta property="og:title" content="Kỹ năng Claude cho quản lý plugin: cách cài và cách gọi">
+<title>Tự tạo plugin Claude cho đội mình: 2 kỹ năng, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="2 kỹ năng Claude giúp tạo plugin mới hoặc chỉnh plugin có sẵn cho đúng công cụ và quy trình của đội, bằng hội thoại. Hướng dẫn cài từng bước và câu nói mẫu để bắt đầu.">
+<meta property="og:title" content="Tự tạo plugin Claude cho đội mình: 2 kỹ năng, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,101 +64,107 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho quản lý plugin: cách cài và cách gọi</h1>
-  <p>Plugin của Anthropic giúp tạo plugin mới và chỉnh plugin cho đúng công cụ của đội, gồm 2 kỹ năng.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Muốn Claude làm đúng kiểu của đội mình? Tự tạo plugin riêng</h1>
+  <p>2 kỹ năng để Claude dẫn bạn, bằng hội thoại, tạo một plugin mới cho quy trình của đội hoặc chỉnh plugin có sẵn cho khớp công cụ bạn đang dùng. Bài này dẫn bạn từ lúc cài đến lúc có file plugin đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">2 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Bạn cài plugin cowork-plugin-management, rồi bắt đầu tạo hoặc chỉnh một plugin bằng hội thoại với Claude.</p></div>
-<h2>Cần chuẩn bị</h2>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
 <ul>
-<li>Ứng dụng Cowork trên máy tính. Cả hai kỹ năng đều yêu cầu.</li>
-<li>Một quy trình muốn đóng thành plugin, hoặc một plugin muốn chỉnh.</li>
-<li>Vài quy ước bằng tiếng Việt: cách xưng hô, mẫu văn bản, tên trường dữ liệu.</li>
+<li>Đã dùng thử plugin của Anthropic nhưng thấy nó nhắc Slack, Jira trong khi đội bạn dùng Zalo, Lark hay Google Sheets.</li>
+<li>Có một quy trình lặp lại hằng tuần (báo cáo, duyệt việc, soạn mẫu) và muốn đóng gói lại để cả đội dùng chung một cách.</li>
+<li>Là người "rành công nghệ nhất phòng", hay được nhờ dựng công cụ AI cho mọi người.</li>
 </ul>
-<h2>Các bước</h2>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình, Claude hỏi gì bạn trả lời nấy.</p>
+</div>
+
+<h2>Kỹ năng và plugin là gì?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Plugin là một gói gồm nhiều kỹ năng, lệnh và kết nối, cài một lần là dùng được. Anthropic (công ty làm ra Claude) mở một kho plugin chia theo nghề, Lazy AI tổng hợp lại thành 18 bài, bài này dành cho người muốn tự làm plugin.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"giúp mình tạo một plugin để soạn báo cáo tuần cho nhóm vận hành"</em>. Claude hỏi lần lượt từng điều cần biết rồi đóng gói kết quả thành một file <code>.plugin</code> để cài.</p>
+
+<h2>2 kỹ năng, chia 2 lớp theo điểm xuất phát</h2>
+<p>Đã có plugin gần đúng thì bắt đầu ở lớp 1. Chưa có gì thì sang lớp 2.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Chỉnh plugin có sẵn cho đúng đội mình</h3>
+<p><strong>Chỉnh plugin</strong> (<code>cowork-plugin-customizer</code>): chỉnh một plugin cho khớp công cụ và quy trình của tổ chức, hoặc thiết lập lần đầu một plugin mẫu. Kỹ năng tìm thông tin trong chat, tài liệu, email đã nối, lập danh sách việc cần đổi, hỏi những chỗ chưa rõ, gợi ý nối thêm công cụ rồi đóng gói thành file <code>.plugin</code>. Chưa nối nguồn nào thì nó hỏi thẳng bạn.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Chỉnh plugin bán hàng này cho đội mình dùng HubSpot và kênh #sales-team.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Tạo plugin mới từ đầu</h3>
+<p><strong>Tạo plugin mới</strong> (<code>create-cowork-plugin</code>): dẫn bạn qua năm bước: tìm hiểu nhu cầu, lên danh sách thành phần, thiết kế chi tiết, làm ra các file, rồi rà lại và đóng gói thành file <code>.plugin</code>.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Giúp mình tạo một plugin để soạn báo cáo tuần cho nhóm vận hành.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Cả hai kỹ năng đều ghi rõ <strong>cần ứng dụng Cowork trên máy tính</strong> (desktop app) để chạy.</p>
+<h3>Cách 1 · Claude Cowork (khuyên dùng)</h3>
 <ol>
-<li>Cài trên Cowork từ trang claude.com/plugins. Hoặc trên Claude Code, chạy:
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>cowork-plugin-management</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
 <pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install cowork-plugin-management@knowledge-work-plugins</code></pre></li>
-<li>Kiểm đã cài: gõ /plugin, mở thẻ Installed, tìm cowork-plugin-management.</li>
-<li>Tạo plugin mới:
-<pre><code>/cowork-plugin-management:create-cowork-plugin
-Giúp mình tạo một plugin để soạn báo cáo tuần cho nhóm vận hành.</code></pre></li>
-<li>Hoặc chỉnh plugin có sẵn:
-<pre><code>/cowork-plugin-management:cowork-plugin-customizer
-Chỉnh plugin bán hàng này cho đội mình dùng HubSpot và kênh #sales-team.</code></pre></li>
-<li>Trả lời các câu Claude hỏi cho tới khi Claude đóng gói xong.</li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>cowork-plugin-management</code> là được.</li>
 </ol>
-<h2>Kết quả cần thấy</h2>
-<p>Claude đóng gói kết quả thành một file .plugin để cài.</p>
-<h2>Lỗi hay gặp</h2>
-<ul>
-<li>Chạy trên container từ xa: kỹ năng chỉnh plugin báo lỗi và dừng vì không thấy thư mục plugin.</li>
-<li>Không nói rõ đội dùng Zalo, Lark hay Google Sheets, plugin vẫn giữ công cụ mẫu như Slack, Jira.</li>
-</ul>
 <div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Người quản lý plugin là người dựng và chỉnh bộ công cụ AI cho cả nhóm: tạo plugin mới cho một quy trình chưa có ai làm sẵn, hoặc sửa plugin có sẵn cho khớp với công cụ và cách làm của tổ chức mình. Nhóm kỹ năng <code>cowork-plugin-management</code> của Anthropic để Claude dẫn các bạn đi qua hai việc đó bằng hội thoại.</p>
-<p>Plugin <code>cowork-plugin-management</code> có <strong>2 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. Mô tả trong README gốc: tạo plugin mới hoặc chỉnh plugin có sẵn theo công cụ và quy trình riêng của tổ chức. Cả hai kỹ năng đều ghi rõ yêu cầu chạy trong ứng dụng Cowork trên máy tính (desktop app).</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin cowork-plugin-management trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Thử ngay việc đầu tiên</h2>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>cowork-plugin-management</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
+<li>Chọn <strong>một quy trình nhỏ, không nhạy cảm</strong> cho lần thử đầu, ví dụ soạn biên bản họp tuần.</li>
+<li>Viết sẵn vài quy ước bằng tiếng Việt: cách xưng hô, mẫu văn bản, tên các cột dữ liệu, công cụ đội đang dùng.</li>
+<li>Nói câu mẫu ở lớp 2 (thay bằng quy trình của bạn), dán quy ước vào, trả lời các câu Claude hỏi cho tới khi Claude đóng gói xong.</li>
+<li>Cài file <code>.plugin</code> vừa có, tự dùng thử vài lần, sửa chỗ chưa đúng, rồi mới chia cho cả đội.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm quản lý plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install cowork-plugin-management@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. README gốc ghi: kỹ năng tự chạy khi đúng việc, và lệnh gõ tắt dùng được ngay trong phiên làm việc.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>cowork-plugin-management</code>. Theo Docs, các bạn cũng có thể gõ <code>/</code> rồi tìm kỹ năng của plugin dưới dạng <code>/cowork-plugin-management:&lt;tên-kỹ-năng&gt;</code>.</li>
-</ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable cowork-plugin-management@knowledge-work-plugins
-claude plugin uninstall cowork-plugin-management@knowledge-work-plugins</pre>
-<p><strong>Nối công cụ:</strong> thư mục của plugin này không có file CONNECTORS.md và không có cấu hình nối công cụ riêng, nên các bạn không cần nối gì để bắt đầu. Khi chỉnh một plugin khác, kỹ năng <code>cowork-plugin-customizer</code> có thể tìm trong các nguồn đã nối của các bạn (chat, tài liệu, email) để lấy tên công cụ và quy ước của tổ chức. Nếu chưa nối nguồn nào, kỹ năng sẽ hỏi trực tiếp các bạn.</p>
-<p><strong>Lưu ý về môi trường:</strong> cả hai kỹ năng ghi yêu cầu ứng dụng Cowork trên máy tính. Kỹ năng chỉnh plugin còn tự báo lỗi và dừng nếu phiên làm việc chạy trên container từ xa, vì không thấy thư mục plugin.</p>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs của Claude Code.</p>
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý trước khi làm</h3>
 <ul>
-<li><strong>Nói việc bằng lời thường.</strong> Các bạn cứ kể việc cần làm, kỹ năng tự chạy khi đúng việc.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> <code>/cowork-plugin-management:&lt;tên-kỹ-năng&gt;</code>. Theo Docs, kỹ năng của plugin luôn có tên dạng <code>/tên-plugin:tên-kỹ-năng</code>. Ví dụ:
+<li>Cần <strong>ứng dụng Cowork trên máy tính</strong>. Kỹ năng chỉnh plugin còn tự báo lỗi và dừng nếu phiên làm việc chạy trên container từ xa, vì không thấy thư mục plugin.</li>
+<li>Plugin mẫu của Anthropic thường nhắc Slack, Jira, Salesforce. Không <strong>nói rõ đội bạn dùng Zalo, Lark, Base hay Google Sheets</strong> thì plugin vẫn giữ công cụ mẫu.</li>
+<li>Đừng đưa mật khẩu, dữ liệu khách hàng hay thông tin nội bộ nhạy cảm vào nội dung plugin, vì file plugin sẽ được chia cho người khác.</li>
+<li>Plugin do Claude soạn vẫn cần <strong>người đọc lại và chạy thử</strong> trước khi cả đội dùng.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn đang muốn làm plugin cho việc gì và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp</h2>
 <ul>
-<li><code>/cowork-plugin-management:create-cowork-plugin</code> để bắt đầu dựng một plugin mới.</li>
-<li><code>/cowork-plugin-management:cowork-plugin-customizer</code> để chỉnh một plugin đã có.</li>
-</ul></li>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: viết quy trình, theo dõi nhà cung cấp và tuân thủ.</li>
+<li><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ</a>: một plugin lớn để xem plugin hoàn chỉnh trông thế nào.</li>
+<li><a href="../kn-partner-built/">Plugin do đối tác làm</a>: Apollo, Brand Voice, Common Room, Slack, Zoom.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/cowork-plugin-management:cowork-plugin-customizer</code>: chỉnh một plugin cho khớp với công cụ và quy trình của tổ chức, hoặc thiết lập lần đầu một plugin mẫu. Kỹ năng tìm thông tin trong chat, tài liệu, email đã nối, lập danh sách việc cần đổi, hỏi những chỗ chưa rõ, gợi ý nối thêm công cụ rồi đóng gói thành file <code>.plugin</code> để cài. <em>Câu gọi mẫu:</em> "Chỉnh plugin bán hàng này cho đội mình dùng HubSpot và kênh #sales-team."</li>
-<li><code>/cowork-plugin-management:create-cowork-plugin</code>: dẫn các bạn tạo một plugin mới từ đầu qua năm bước: tìm hiểu nhu cầu, lên danh sách thành phần, thiết kế chi tiết, làm ra các file, rồi rà lại và đóng gói thành file <code>.plugin</code>. <em>Câu gọi mẫu:</em> "Giúp mình tạo một plugin để soạn báo cáo tuần cho nhóm vận hành."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Hai kỹ năng này chạy bằng hội thoại và không phụ thuộc luật hay mẫu chứng từ của nước nào, nên dùng được nguyên trạng ở Việt Nam. Điều kiện duy nhất là có ứng dụng Cowork trên máy tính.</li>
-<li>Nhận xét của chúng mình: chỗ đáng làm nhất là đổi công cụ. Các plugin mẫu của Anthropic thường nhắc Slack, Jira, Salesforce. Nếu đội các bạn dùng Zalo, Lark, Base hay Google Sheets, hãy nói rõ với <code>cowork-plugin-customizer</code> để nó sửa đúng chỗ.</li>
-<li>Nhận xét của chúng mình: khi tạo plugin cho nghề của mình, các bạn nên viết sẵn vài quy ước bằng tiếng Việt (cách xưng hô, mẫu văn bản, tên trường dữ liệu) và đưa cho <code>create-cowork-plugin</code> ngay từ đầu, để plugin ra đời đã đúng giọng của đội.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-
-
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/cowork-plugin-management:&lt;tên-kỹ-năng&gt;</code>, rồi kể việc cần làm. Ví dụ:</p>
+<pre><code>/cowork-plugin-management:create-cowork-plugin
+Giúp mình tạo một plugin để soạn báo cáo tuần cho nhóm vận hành.</code></pre>
+<pre><code>/cowork-plugin-management:cowork-plugin-customizer
+Chỉnh plugin bán hàng này cho đội mình dùng HubSpot và kênh #sales-team.</code></pre>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable cowork-plugin-management@knowledge-work-plugins
+claude plugin uninstall cowork-plugin-management@knowledge-work-plugins</code></pre>
+<p>Nối công cụ: plugin này không có file CONNECTORS.md và không có cấu hình nối công cụ riêng, nên không cần nối gì để bắt đầu. Khi chỉnh một plugin khác, <code>cowork-plugin-customizer</code> có thể tìm trong các nguồn bạn đã nối (chat, tài liệu, email) để lấy tên công cụ và quy ước của tổ chức.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

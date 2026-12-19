@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho xem và ký PDF: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin pdf-viewer của Anthropic: mở PDF, tô sáng, điền biểu mẫu, đặt chữ ký hình. Cách cài trên Cowork, Claude Code và cách gọi 1 kỹ năng, 4 lệnh.">
-<meta property="og:title" content="Kỹ năng Claude cho xem và ký PDF: cách cài và cách gọi">
+<title>Đọc, ghi chú và ký PDF cùng Claude: 1 kỹ năng, 4 lệnh, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="Plugin pdf-viewer: mở PDF trong khung xem, tô sáng, ghi chú, điền biểu mẫu, đặt ảnh chữ ký cùng Claude. Hướng dẫn cài từng bước và câu nói mẫu để làm file đầu tiên.">
+<meta property="og:title" content="Đọc, ghi chú và ký PDF cùng Claude: 1 kỹ năng, 4 lệnh, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -64,86 +64,118 @@ th,td{padding:8px;font-size:14px}
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ năng Claude cho xem và ký PDF: cách cài và cách gọi</h1>
-  <p>Mở PDF trong khung xem, cùng Claude tô sáng, điền biểu mẫu và đặt ảnh chữ ký.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Hay phải đọc, ghi chú và ký PDF? Giao bớt cho Claude</h1>
+  <p>1 kỹ năng và 4 lệnh mở PDF trong một khung xem trực tiếp, để bạn và Claude cùng nhìn một trang: tô sáng, ghi chú, điền biểu mẫu, đặt ảnh chữ ký, rồi tải bản đã chỉnh về. Bài này dẫn bạn từ lúc cài đến lúc làm xong file đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">1 kỹ năng + 4 lệnh</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Mở một PDF trong khung xem, cùng Claude tô sáng, điền biểu mẫu hoặc đặt ảnh chữ ký. Xong thì tải bản đã chỉnh về.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Node.js 18 trở lên. Máy chủ PDF chạy trên máy các bạn, không cần khóa API.</li><li>Một file PDF trong thư mục làm việc, hoặc link PDF trực tiếp.</li><li>Ảnh chữ ký PNG hoặc JPG nếu muốn ký.</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>pdf-viewer</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install pdf-viewer@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>pdf-viewer</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Mở hợp đồng này cho mình xem và tô các điều khoản về chấm dứt.
-Giúp mình điền tờ khai này, ô nào chưa rõ thì hỏi mình.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/pdf-viewer:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/pdf-viewer:sign don-xin-viec.pdf chu-ky.png</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Khung xem PDF mở ra, các đánh dấu hiện ngay trên trang. Các bạn tải bản đã chỉnh từ thanh công cụ của khung xem.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Ảnh chữ ký chỉ là hình, không phải chữ ký số có giá trị pháp lý.</li><li>Bản scan không có ô nhập nên <code>fill-form</code> không điền được. Khi đó dùng <code>annotate</code> và <code>sign</code>.</li><li>Chỉ cần tóm tắt hay trích chữ thì đừng mở khung xem. Claude đọc thẳng file PDF nhanh hơn.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Ngày nào cũng mở hợp đồng, báo cáo PDF ra đọc rồi đánh dấu chỗ cần sửa bằng tay.</li>
+<li>Hay phải điền tờ khai, biểu mẫu PDF và ngồi dò từng ô xem ô nào ghi gì.</li>
+<li>Cần đóng dấu "đã duyệt", đặt chữ ký lên file mà không muốn in ra rồi scan lại.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình, ai làm văn phòng cũng dùng được.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhiều công việc văn phòng xoay quanh một file PDF: đọc hợp đồng, đánh dấu chỗ cần sửa, điền biểu mẫu, đóng dấu duyệt, ký. Nhóm kỹ năng <code>pdf-viewer</code> của Anthropic mở PDF trong một khung xem trực tiếp, để Claude và các bạn cùng nhìn một trang, cùng chỉnh, rồi tải bản đã đánh dấu về.</p>
-<p>Plugin <code>pdf-viewer</code> có <strong>1 kỹ năng</strong> (<code>view-pdf</code>) và <strong>4 lệnh</strong> (<code>open</code>, <code>annotate</code>, <code>fill-form</code>, <code>sign</code>). Chúng mình đếm từ thư mục <code>skills</code> và <code>commands</code> của kho gốc.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin pdf-viewer trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>pdf-viewer</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
-</ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm xem PDF.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install pdf-viewer@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. Theo README gốc, kỹ năng tự chạy khi đúng việc và lệnh gõ tắt dùng được ngay trong phiên làm việc. Máy chủ PDF cũng tự khởi động khi plugin được nạp, chạy trên máy của các bạn qua <code>npx</code>.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>pdf-viewer</code>.</li>
-<li><strong>NGƯỜI:</strong> chuẩn bị máy. Plugin cần Node.js phiên bản 18 trở lên. Muốn mở PDF từ mạng (arXiv và các nguồn khác) thì máy cần có Internet.</li>
-</ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable pdf-viewer@knowledge-work-plugins
-claude plugin uninstall pdf-viewer@knowledge-work-plugins</pre>
-<p>Nối công cụ: nhóm này không cần nối dịch vụ ngoài. CONNECTORS.md ghi plugin dùng một máy chủ cục bộ <code>@modelcontextprotocol/server-pdf</code>, không cần khóa API hay đăng nhập.</p>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài, bài này dành cho việc làm với PDF.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"mở hợp đồng này và tô các điều khoản về chấm dứt"</em>. Claude mở khung xem PDF và làm ngay trên trang để bạn nhìn thấy. Nếu bạn chỉ cần tóm tắt hay trích chữ thì không cần khung xem, Claude đọc thẳng file PDF nhanh hơn.</p>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs của Claude Code.</p>
+<h2>1 kỹ năng và 4 lệnh, chia 3 lớp theo việc</h2>
+<p>Bắt đầu từ lớp 1, quen rồi mới sang đánh dấu và điền, ký.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Mở và xem</h3>
+<p><strong>Khung xem PDF tương tác</strong> (<code>view-pdf</code>, kỹ năng): nền tảng cho mọi việc trực quan: mở, xem, tô sáng, đóng dấu, điền biểu mẫu, đặt chữ ký, xem lại các đánh dấu. Claude tự dùng khi đúng việc.</p>
+<p><strong>Mở PDF</strong> (<code>open</code>, lệnh): mở một PDF trong khung xem, từ file trên máy hoặc link PDF trực tiếp. Chưa đưa đường dẫn thì Claude liệt kê các PDF có sẵn.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Mở giúp mình file bao-cao-quy-3.pdf.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Đọc và đánh dấu</h3>
+<p><strong>Đánh dấu cùng Claude</strong> (<code>annotate</code>, lệnh): cùng đọc tài liệu, Claude đề xuất đánh dấu từng đoạn, bạn duyệt từng đợt rồi mới đi tiếp. Có tô sáng, gạch chân, gạch ngang, ghi chú, hộp chữ, hình khối và con dấu như APPROVED, DRAFT, CONFIDENTIAL.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Đọc hợp đồng này và đề xuất chỗ cần tô sáng, ghi chú. Mình duyệt từng đợt.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Điền và ký</h3>
+<p><strong>Điền biểu mẫu</strong> (<code>fill-form</code>, lệnh): điền biểu mẫu PDF có ô nhập, thấy kết quả ngay trên trang. Tên ô khó hiểu thì Claude chụp trang để đọc nhãn in cạnh ô rồi mới điền.</p>
+<p><strong>Đặt chữ ký</strong> (<code>sign</code>, lệnh): đặt ảnh chữ ký hoặc chữ viết tắt lên trang. Bạn cần có sẵn ảnh chữ ký dạng PNG hoặc JPG.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Giúp mình điền tờ khai này, ô nào chưa rõ thì hỏi mình.</code></pre>
+</div>
+<p>Làm xong, bạn tải bản PDF đã chỉnh từ thanh công cụ của khung xem.</p>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Máy cần có <strong>Node.js phiên bản 18 trở lên</strong>. Máy chủ PDF chạy ngay trên máy bạn, không cần đăng nhập dịch vụ nào. Chọn một trong hai cách:</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>Nói việc bằng lời thường.</strong> Kỹ năng tự chạy khi đúng việc. Ví dụ: "Mở hợp đồng này cho mình xem và tô các điều khoản về chấm dứt".</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> dạng <code>/pdf-viewer:&lt;tên&gt;</code>. Các lệnh của plugin này nhận một đối số là đường dẫn file hoặc link PDF (theo gợi ý đối số trong file lệnh). Ví dụ:
-<pre>/pdf-viewer:open hop-dong-thue.pdf
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>pdf-viewer</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install pdf-viewer@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>pdf-viewer</code> là được.</li>
+</ol>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Chép một <strong>PDF mẫu không có thông tin thật</strong> vào thư mục làm việc, ví dụ một biểu mẫu trống hay một tài liệu công khai.</li>
+<li>Nói <em>"Mở file này cho mình xem"</em>, chờ khung xem hiện ra.</li>
+<li>Thử <code>annotate</code>: nhờ Claude đề xuất chỗ cần tô sáng, duyệt từng đợt.</li>
+<li>Tải bản đã chỉnh về, mở bằng trình đọc PDF quen thuộc để kiểm lại.</li>
+</ol>
+<p>Quen tay rồi mới thử điền biểu mẫu và đặt chữ ký trên file thật.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý khi dùng ở Việt Nam</h3>
+<ul>
+<li><code>sign</code> chỉ đặt <strong>ảnh chữ ký</strong> lên trang, không phải chữ ký số có chứng thực. Văn bản cần giá trị pháp lý bằng chữ ký điện tử thì dùng dịch vụ ký chuyên dụng.</li>
+<li>Nhiều biểu mẫu hành chính trong nước là bản scan, không có ô nhập, nên <code>fill-form</code> không điền được. Khi đó dùng <code>annotate</code> và <code>sign</code> để đặt chữ, ảnh lên trang.</li>
+<li>Chỉ mở được file nằm trong thư mục làm việc, hoặc link trỏ thẳng tới file PDF. Link tới trang giới thiệu thì không mở được.</li>
+<li>Nội dung trang được đưa cho Claude đọc khi đánh dấu. Tài liệu nội bộ hay có thông tin cá nhân thì <strong>cân nhắc theo quy định của tổ chức</strong> trước khi mở, và luôn <strong>đọc lại bản cuối</strong> trước khi gửi đi.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn muốn làm việc với PDF và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp</h2>
+<ul>
+<li><a href="../kn-legal/">Kỹ năng Claude cho pháp chế</a>: rà hợp đồng, phân loại NDA, kiểm tuân thủ.</li>
+<li><a href="../kn-productivity/">Kỹ năng Claude cho năng suất cá nhân</a>: quản lý việc và ghi nhớ ngữ cảnh làm việc.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
+</ul>
+
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng bằng lệnh dạng <code>/pdf-viewer:&lt;tên&gt;</code>. Các lệnh nhận đối số là đường dẫn file hoặc link PDF. Ví dụ:</p>
+<pre><code>/pdf-viewer:open hop-dong-thue.pdf
 /pdf-viewer:annotate hop-dong-thue.pdf
-/pdf-viewer:sign don-xin-viec.pdf chu-ky.png</pre></li>
-</ol>
-<p>Lưu ý từ README: plugin dành cho việc cần nhìn và chỉnh trực quan. Nếu các bạn chỉ cần tóm tắt hoặc trích chữ từ PDF, đừng mở khung xem. Claude đọc thẳng file PDF được và làm việc đó nhanh hơn.</p>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/pdf-viewer:view-pdf</code>: khung xem PDF tương tác. Dùng khi các bạn muốn mở, xem PDF và cùng Claude làm việc trực quan: tô sáng, đóng dấu, điền biểu mẫu, đặt chữ ký hoặc chữ viết tắt, xem lại các đánh dấu. Không dùng để tóm tắt hay trích chữ. <em>Câu gọi mẫu:</em> "Mở file hợp đồng này, tô các điều khoản quan trọng để mình xem lại."</li>
-</ul>
-<h3>Lệnh</h3>
-<ul>
-<li><code>/pdf-viewer:open</code>: mở một PDF trong khung xem, từ file trên máy hoặc link PDF trực tiếp. Chưa đưa đường dẫn thì Claude liệt kê các PDF có sẵn. <em>Câu gọi mẫu:</em> "Mở giúp mình file bao-cao-quy-3.pdf."</li>
-<li><code>/pdf-viewer:annotate</code>: cùng đọc tài liệu, Claude đề xuất đánh dấu từng đoạn, các bạn duyệt từng đợt trong khung xem rồi mới đi tiếp. Có tô sáng, gạch chân, gạch ngang, ghi chú, hộp chữ, hình khối và con dấu như APPROVED, DRAFT, CONFIDENTIAL. <em>Câu gọi mẫu:</em> "Đọc hợp đồng này và đề xuất chỗ cần tô sáng, ghi chú. Mình duyệt từng đợt."</li>
-<li><code>/pdf-viewer:fill-form</code>: điền biểu mẫu PDF có ô nhập, thấy kết quả ngay trên trang. Với biểu mẫu có tên ô khó hiểu, Claude chụp trang để biết nhãn in cạnh mỗi ô rồi mới điền. <em>Câu gọi mẫu:</em> "Giúp mình điền tờ khai này, ô nào chưa rõ thì hỏi mình."</li>
-<li><code>/pdf-viewer:sign</code>: đặt ảnh chữ ký hoặc chữ viết tắt lên trang PDF. Các bạn cần có sẵn ảnh chữ ký dạng PNG hoặc JPG. <em>Câu gọi mẫu:</em> "Đặt chữ ký trong file chu-ky.png vào góc dưới bên phải trang 3."</li>
-</ul>
-<p>Điền xong và đánh dấu xong, các bạn tải bản PDF đã chỉnh từ thanh công cụ của khung xem.</p>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Theo README, <code>/pdf-viewer:sign</code> chỉ đặt ảnh chữ ký lên trang. Đó không phải chữ ký số có chứng thực hay mã hóa. Văn bản cần giá trị pháp lý bằng chữ ký điện tử thì dùng dịch vụ ký chuyên dụng.</li>
-<li>Nhận xét của chúng mình: biểu mẫu hành chính trong nước hay là bản scan, không có ô nhập. Khi đó <code>/pdf-viewer:fill-form</code> không có ô để điền. Việc đặt chữ và ảnh lên trang dùng <code>/pdf-viewer:annotate</code> và <code>/pdf-viewer:sign</code>.</li>
-<li>Chỉ mở file có đường dẫn nằm trong thư mục làm việc của các bạn, hoặc link PDF trực tiếp. Link tới trang giới thiệu (không phải file PDF) thì README nói là không mở được.</li>
-<li>Tài liệu nội bộ hoặc có thông tin cá nhân: nội dung trang được đưa cho Claude đọc khi đánh dấu. Các bạn cân nhắc theo quy định của tổ chức mình trước khi mở.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+/pdf-viewer:sign don-xin-viec.pdf chu-ky.png</code></pre>
+<p>Plugin có 1 kỹ năng (<code>view-pdf</code>) và 4 lệnh (<code>open</code>, <code>annotate</code>, <code>fill-form</code>, <code>sign</code>), đếm từ thư mục <code>skills</code> và <code>commands</code> của kho gốc.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable pdf-viewer@knowledge-work-plugins
+claude plugin uninstall pdf-viewer@knowledge-work-plugins</code></pre>
+<p>Nối công cụ: không cần nối dịch vụ ngoài. CONNECTORS.md ghi plugin dùng máy chủ cục bộ <code>@modelcontextprotocol/server-pdf</code>, tự khởi động qua <code>npx</code> khi plugin được nạp, không cần khóa API hay đăng nhập. Muốn mở PDF từ mạng (arXiv và các nguồn khác) thì máy cần có Internet.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

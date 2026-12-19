@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho người làm dữ liệu: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Nhóm data của Anthropic có 10 kỹ năng cho người phân tích dữ liệu: cách cài trên Cowork và Claude Code, cách gọi bằng /data và danh sách đầy đủ.">
-<meta property="og:title" content="Kỹ năng Claude cho người làm dữ liệu: cách cài và cách gọi">
+<title>Kỹ năng Claude cho người làm dữ liệu: 10 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="10 kỹ năng Claude cho người phân tích dữ liệu: xem bảng mới, viết SQL, phân tích, vẽ biểu đồ, dựng dashboard, rà lại trước khi gửi. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho người làm dữ liệu: 10 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,107 +62,129 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho người làm dữ liệu: cách cài và cách gọi</h1>
-  <p>Cài plugin data của Anthropic và gọi 10 kỹ năng phân tích dữ liệu bằng lệnh /data.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 15 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Người làm dữ liệu ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>10 kỹ năng Claude viết riêng cho người phân tích dữ liệu: xem bảng mới, viết SQL, phân tích, vẽ biểu đồ, dựng dashboard và rà lại trước khi gửi sếp. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">10 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Cài plugin <code>data</code> và nhờ Claude xem một bảng số liệu, phân tích, rồi rà lại trước khi gửi sếp.</p></div>
-<h2>Cần chuẩn bị</h2>
-<ul><li>Claude Cowork hoặc Claude Code.</li><li>Một bảng số liệu thật để thử: file CSV, Excel hoặc kết quả truy vấn.</li><li>Ẩn bớt cột chứa dữ liệu cá nhân trước khi tải lên.</li></ul>
-<h2>Các bước</h2>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Nhận một file số liệu mới là mất cả buổi chỉ để hiểu nó có gì, thiếu gì, trùng gì.</li>
+<li>Sếp hỏi "doanh thu giảm ở đâu?" và bạn phải viết đi viết lại câu SQL, vẽ lại biểu đồ.</li>
+<li>Gửi báo cáo xong mới phát hiện con số sai, và muốn có một bước kiểm trước khi gửi.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Không viết SQL cũng dùng được, chỉ cần tải file Excel hoặc CSV lên.</p>
+</div>
+
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề phân tích dữ liệu.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"doanh thu 12 tháng gần nhất chia theo dòng sản phẩm, xu hướng thế nào?"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Plugin chạy với kho dữ liệu nào, kiểu SQL nào cũng được.</p>
+
+<h2>10 kỹ năng, chia 4 lớp theo nhịp công việc</h2>
+<p>Đừng học cả 10 một lúc. Chọn lớp đang làm bạn mệt nhất, thử một kỹ năng trước. Các kỹ năng ghi "nền" là kiến thức Claude tự dùng khi cần, bạn không phải gọi.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Hiểu dữ liệu và trả lời câu hỏi</h3>
+<p><strong>Xem tổng quan bảng</strong> (<code>explore-data</code>): kích thước, chất lượng, tỉ lệ ô trống, phân bố từng cột, dòng trùng, giá trị lạ, rồi gợi ý nên phân tích chiều nào.</p>
+<p><strong>Phân tích</strong> (<code>analyze</code>): từ tra nhanh một chỉ số đến một bài phân tích đầy đủ: tìm nguyên nhân tăng giảm, so sánh các nhóm theo thời gian, chuẩn bị báo cáo.</p>
+<p><strong>Thống kê</strong> (<code>statistical-analysis</code>, nền): thống kê mô tả, xu hướng, giá trị bất thường, tương quan, kiểm định giả thuyết và diễn giải kết quả.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Xem giúp mình bảng khách hàng này có vấn đề gì về chất lượng dữ liệu không.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Viết SQL</h3>
+<p><strong>Viết truy vấn</strong> (<code>write-query</code>): từ yêu cầu bằng lời ra câu SQL tối ưu cho đúng loại cơ sở dữ liệu của bạn, kể cả câu nhiều bước có nối bảng và tổng hợp.</p>
+<p><strong>SQL chuẩn và nhanh</strong> (<code>sql-queries</code>, nền): tối ưu câu chạy chậm, chuyển giữa các kiểu SQL (Snowflake, BigQuery, Databricks, PostgreSQL…), dùng CTE, hàm cửa sổ, hàm tổng hợp.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết giúp mình câu SQL cho BigQuery tính tỉ lệ khách còn hoạt động sau 1, 3, 6 tháng kể từ tháng đăng ký.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Biểu đồ và dashboard</h3>
+<p><strong>Vẽ biểu đồ</strong> (<code>create-viz</code>): biểu đồ đủ chất lượng đưa vào báo cáo, vẽ bằng Python, chọn loại hợp với dữ liệu, có thể làm bản tương tác.</p>
+<p><strong>Dựng dashboard</strong> (<code>build-dashboard</code>): một trang HTML tương tác có biểu đồ, bộ lọc và bảng, mở được bằng trình duyệt, dùng cho tổng quan điều hành hoặc gửi người khác.</p>
+<p><strong>Nguyên tắc trực quan hóa</strong> (<code>data-visualization</code>, nền): chọn loại biểu đồ, trình bày dễ đọc, phối màu, dùng matplotlib, seaborn, plotly.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Dựng cho mình dashboard doanh thu theo tháng, sản phẩm bán chạy và theo khu vực, dữ liệu mình dán bên dưới.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 4 · Rà lại và làm riêng cho công ty</h3>
+<p><strong>Rà bài phân tích</strong> (<code>validate-data</code>): kiểm phương pháp, độ chính xác, thiên lệch, phép tính tổng hợp, xem kết luận có thật sự được dữ liệu hỗ trợ không. Nên chạy trước khi gửi sếp.</p>
+<p><strong>Tạo kỹ năng riêng cho công ty</strong> (<code>data-context-extractor</code>): hỏi bạn về kho dữ liệu, thuật ngữ, định nghĩa chỉ số và cách truy vấn quen dùng, rồi sinh ra một kỹ năng phân tích riêng cho công ty, hoặc bổ sung vào kỹ năng đã có.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Rà giúp mình bài phân tích tỉ lệ rời bỏ này trước khi mình trình bày.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li>Trên Claude Cowork: vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>data</code> và bấm cài.</li>
-<li>Hoặc trên Claude Code: mở terminal, chạy hai lệnh sau.
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>data</code> và bấm cài. Cài xong là dùng được ngay.</li>
+</ol>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
+<ol>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
 <pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
 claude plugin install data@knowledge-work-plugins</code></pre></li>
-<li>Kiểm tra: trong Claude Code gõ <code>/plugin</code>, xem thẻ Installed có <code>data</code>.</li>
-<li>Gọi kỹ năng đầu tiên: gõ lệnh kèm việc cần làm (hoặc chỉ nói việc bằng lời thường).
-<pre><code>/data:explore-data Xem giúp mình bảng khách hàng này có vấn đề gì về chất lượng dữ liệu không.</code></pre></li>
-<li>Thử thêm việc khác, mỗi lần một dòng.
-<pre><code>/data:analyze Doanh thu tháng này giảm, giúp mình tìm xem giảm ở nhóm khách nào.
-/data:validate-data Rà giúp mình bài phân tích tỉ lệ rời bỏ này trước khi mình trình bày.</code></pre></li>
-<li>Đọc lại kết quả, sửa chỗ chưa đúng trước khi dùng.</li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>data</code> là được.</li>
 </ol>
-<h2>Kết quả cần thấy</h2>
-<p>Gõ <code>/data:</code> sẽ thấy các lệnh của plugin. Claude trả về tổng quan bảng (ô trống, dòng trùng, giá trị lạ) hoặc bài phân tích kèm gợi ý nên xem tiếp gì.</p>
-<h2>Lỗi hay gặp</h2>
-<ul><li>Không thấy lệnh <code>/data:</code>: mở phiên mới rồi gõ <code>/plugin</code> kiểm lại.</li><li>Chưa nối công cụ nào: cứ dán nội dung hoặc tải file lên, kỹ năng vẫn chạy.</li><li>Câu SQL hoặc con số sai: đọc kỹ và đối chiếu với nguồn trước khi gửi.</li></ul>
 <div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhóm dữ liệu dành cho người làm phân tích dữ liệu: viết câu truy vấn SQL, khám phá một bảng số liệu mới, vẽ biểu đồ, dựng bảng điều khiển (dashboard) và kiểm tra lại bài phân tích trước khi gửi cho sếp. Plugin <code>data</code> có 10 kỹ năng (chúng mình đếm thật trong kho gốc của Anthropic).</p>
-<p>Theo README gốc, plugin chạy với kho dữ liệu nào cũng được, kiểu SQL nào cũng được. Chưa nối kho dữ liệu thì các bạn dán kết quả truy vấn hoặc tải file CSV, Excel lên, kỹ năng vẫn phân tích và vẽ biểu đồ từ đó.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin data trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<p>Có hai cách, tùy các bạn dùng ứng dụng nào.</p>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Thử ngay việc đầu tiên</h2>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a>, tìm plugin <code>data</code> và cài.</li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt. Kỹ năng chạy khi các bạn nói đúng việc.</li>
+<li>Chuẩn bị một bảng số liệu dạng Excel hoặc CSV. Chưa nối kho dữ liệu thì đây là cách thực tế nhất.</li>
+<li><strong>Dùng số liệu mẫu hoặc đã che</strong> cho lần thử đầu: xóa hoặc thay cột tên, số điện thoại, email khách hàng.</li>
+<li>Tải file lên, nhờ xem tổng quan bảng (câu mẫu ở lớp 1), rồi hỏi tiếp một câu thật bạn đang cần trả lời.</li>
+<li>Đọc kỹ câu SQL và con số như đang kiểm bài của một nhân viên mới, đối chiếu với nguồn. Sai chỗ nào thì nói lại chỗ đó.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
-<ol>
-<li><strong>NGƯỜI:</strong> mở cửa sổ dòng lệnh (terminal), chạy hai lệnh sau. Lệnh đầu thêm kho của Anthropic, lệnh sau cài plugin.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install data@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> cài xong, plugin tự kích hoạt trong các phiên làm việc sau đó.</li>
-<li><strong>NGƯỜI:</strong> kiểm tra đã cài chưa. Mở Claude Code, gõ <code>/plugin</code> rồi xem thẻ Installed (đã cài).</li>
-<li><strong>NGƯỜI:</strong> khi cần tắt hoặc gỡ, chạy <code>claude plugin disable data@knowledge-work-plugins</code> hoặc <code>claude plugin uninstall data@knowledge-work-plugins</code>.</li>
-</ol>
-<h3>Nối công cụ (không bắt buộc)</h3>
-<p>Theo README, nối kho dữ liệu cho trải nghiệm tốt nhất: Claude truy vấn thẳng vào kho, đọc cấu trúc bảng, chạy trọn một bài phân tích mà các bạn không phải sao chép qua lại. Không nối thì vẫn dùng được bằng cách dán kết quả hoặc tải file. Theo CONNECTORS.md, các loại công cụ nối được gồm:</p>
+<p>Thấy kết quả dùng được thì thử tiếp biểu đồ hoặc dashboard. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho người làm dữ liệu ở Việt Nam</h3>
 <ul>
-<li>Kho dữ liệu (data warehouse): Snowflake, Databricks, BigQuery, Definite. Tùy chọn khác: Redshift, PostgreSQL, MySQL. Trong tài liệu gốc, Snowflake và Databricks được đánh dấu là chỗ giữ chỗ, địa chỉ MCP chưa cấu hình sẵn.</li>
-<li>Sổ tay phân tích (notebook): Hex. Tùy chọn khác: Jupyter, Deepnote, Observable.</li>
-<li>Phân tích sản phẩm: Amplitude. Tùy chọn khác: Mixpanel, Heap.</li>
-<li>Quản lý công việc: Atlassian (Jira, Confluence). Tùy chọn khác: Linear, Asana.</li>
+<li>Tài liệu gốc viết bằng tiếng Anh và danh sách công cụ nối nghiêng về phần mềm Mỹ. Nhiều đội ở Việt Nam giữ số liệu trong Excel, Google Sheets hoặc cơ sở dữ liệu nội bộ: cứ <strong>xuất ra CSV hoặc Excel rồi tải lên</strong>, hỏi bằng tiếng Việt là được.</li>
+<li>Số liệu khách hàng thường là dữ liệu cá nhân. <strong>Xem quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân và quy chế công ty</strong>, hỏi IT trước khi tải file hay nối kho dữ liệu thật cho dịch vụ bên ngoài; ẩn bớt cột nhạy cảm khi cần.</li>
+<li><code>validate-data</code> là một bước kiểm thêm, <strong>không thay việc bạn tự đối chiếu số liệu với nguồn</strong> trước khi gửi.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm dữ liệu và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm dữ liệu</h2>
+<ul>
+<li><a href="../kn-finance/">Kỹ năng Claude cho kế toán</a>: báo cáo tài chính, giải trình biến động bằng biểu đồ thác nước.</li>
+<li><a href="../kn-product-management/">Kỹ năng Claude cho quản lý sản phẩm</a>: đọc chỉ số sản phẩm, lộ trình, đối thủ.</li>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: báo cáo tháng cho lãnh đạo, kế hoạch nguồn lực.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách.</p>
-<ul>
-<li>Nói việc bằng lời thường. Kỹ năng tự chạy khi đúng việc. Ví dụ: "Doanh thu theo tháng của 12 tháng gần nhất, chia theo dòng sản phẩm, xu hướng thế nào?" sẽ gọi <code>analyze</code>.</li>
-<li>Gọi thẳng bằng lệnh gõ tắt <code>/data:&lt;ten-ky-nang&gt;</code>. Ví dụ: <code>/data:explore-data</code> khi nhận một bảng mới, <code>/data:write-query</code> khi cần câu SQL, <code>/data:validate-data</code> trước khi gửi báo cáo.</li>
-</ul>
-<p>Theo README, các lệnh nhận thêm nội dung ngay sau tên lệnh. Hai ví dụ trong README gốc: <code>/explore-data users table</code> để xem tổng quan một bảng, và <code>/write-query</code> kèm mô tả câu cần viết cùng loại cơ sở dữ liệu đang dùng (README ví dụ là Snowflake). Các bạn có thể viết phần này bằng tiếng Việt.</p>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<p>10 kỹ năng. Ba kỹ năng <code>sql-queries</code>, <code>data-visualization</code> và <code>statistical-analysis</code> có khai báo <code>user-invocable: false</code> trong SKILL.md, nghĩa là đây là kỹ năng nền để Claude tự dùng khi cần, các bạn không cần gọi trực tiếp. Sáu kỹ năng <code>analyze</code>, <code>explore-data</code>, <code>write-query</code>, <code>create-viz</code>, <code>build-dashboard</code> và <code>validate-data</code> có khai báo gợi ý nội dung đi kèm sau tên lệnh (trường argument-hint).</p>
-<ul>
-<li><code>/data:analyze</code>: Trả lời câu hỏi về dữ liệu, từ tra nhanh một chỉ số đến làm một bài phân tích đầy đủ: tìm nguyên nhân xu hướng tăng giảm, so sánh các nhóm theo thời gian, chuẩn bị báo cáo cho các bên liên quan. <em>Câu gọi mẫu:</em> "Doanh thu tháng này giảm, giúp mình tìm xem giảm ở nhóm khách nào."</li>
-<li><code>/data:explore-data</code>: Xem tổng quan một bảng hoặc file mới: kích thước, chất lượng, tỉ lệ ô trống, phân bố từng cột, dòng trùng hoặc giá trị lạ, rồi gợi ý nên phân tích chiều nào. <em>Câu gọi mẫu:</em> "Xem giúp mình bảng khách hàng này có vấn đề gì về chất lượng dữ liệu không."</li>
-<li><code>/data:write-query</code>: Viết SQL tối ưu cho đúng loại cơ sở dữ liệu của các bạn, từ yêu cầu bằng lời đến câu truy vấn nhiều bước có nối bảng và tổng hợp. <em>Câu gọi mẫu:</em> "Viết giúp mình câu SQL cho BigQuery tính tỉ lệ khách còn hoạt động sau 1, 3, 6 tháng kể từ tháng đăng ký."</li>
-<li><code>/data:create-viz</code>: Tạo biểu đồ đủ chất lượng đăng báo cáo bằng Python, chọn loại biểu đồ hợp với dữ liệu, có thể làm bản tương tác (rê chuột, phóng to). <em>Câu gọi mẫu:</em> "Vẽ giúp mình biểu đồ đường doanh thu 12 tháng từ file này."</li>
-<li><code>/data:build-dashboard</code>: Dựng một trang dashboard HTML tương tác có biểu đồ, bộ lọc và bảng, dùng cho tổng quan điều hành, theo dõi nhóm hoặc báo cáo gửi người khác; mở được bằng trình duyệt. <em>Câu gọi mẫu:</em> "Dựng cho mình dashboard doanh thu theo tháng, sản phẩm bán chạy và theo khu vực, dữ liệu mình dán bên dưới."</li>
-<li><code>/data:validate-data</code>: Kiểm tra lại bài phân tích trước khi gửi: phương pháp, độ chính xác, thiên lệch, phép tính tổng hợp, xem kết luận có thật sự được dữ liệu hỗ trợ không. <em>Câu gọi mẫu:</em> "Rà giúp mình bài phân tích tỉ lệ rời bỏ này trước khi mình trình bày."</li>
-<li><code>/data:data-context-extractor</code>: Kỹ năng tạo kỹ năng: hỏi người làm phân tích về kho dữ liệu, thuật ngữ, định nghĩa chỉ số và cách truy vấn quen dùng của công ty, rồi sinh ra một kỹ năng phân tích riêng cho công ty (chế độ dựng mới), hoặc bổ sung thêm vào kỹ năng đã có (chế độ cập nhật). <em>Câu gọi mẫu:</em> "Giúp mình tạo kỹ năng phân tích riêng cho kho dữ liệu của công ty."</li>
-<li><code>/data:sql-queries</code>: Kỹ năng nền về SQL đúng và chạy nhanh trên các loại kho dữ liệu phổ biến (Snowflake, BigQuery, Databricks, PostgreSQL…): viết, tối ưu câu chậm, chuyển giữa các kiểu SQL, dùng CTE, hàm cửa sổ, hàm tổng hợp. <em>Câu gọi mẫu:</em> "Câu SQL này chạy chậm, tối ưu giúp mình và chuyển sang PostgreSQL."</li>
-<li><code>/data:data-visualization</code>: Kỹ năng nền về trực quan hóa bằng Python (matplotlib, seaborn, plotly): chọn loại biểu đồ, trình bày chuyên nghiệp, áp dụng nguyên tắc dễ đọc và phối màu. <em>Câu gọi mẫu:</em> "Nên dùng biểu đồ nào để so sánh doanh thu của 5 chi nhánh theo quý?"</li>
-<li><code>/data:statistical-analysis</code>: Kỹ năng nền về thống kê: thống kê mô tả, xu hướng, phát hiện giá trị bất thường, tương quan, kiểm định giả thuyết và diễn giải kết quả. <em>Câu gọi mẫu:</em> "Hai nhóm khách này có khác nhau về doanh số thật không, hay chỉ là dao động ngẫu nhiên?"</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Danh sách công cụ trong CONNECTORS.md nghiêng về phần mềm của Mỹ. Nhận xét của chúng mình: nhiều đội ở Việt Nam đang giữ số liệu trong Excel, Google Sheets hoặc cơ sở dữ liệu nội bộ. Các bạn xuất ra file CSV hoặc Excel rồi tải lên là dùng được, đúng như README mô tả cho trường hợp chưa nối kho dữ liệu.</li>
-<li>Câu hỏi mẫu trong tài liệu gốc viết bằng tiếng Anh. Nhận xét của chúng mình: các bạn nên thử hỏi bằng tiếng Việt, và đọc kỹ câu SQL cùng con số kết quả trước khi dùng.</li>
-<li>Số liệu về khách hàng thường là dữ liệu cá nhân. Nhận xét của chúng mình: các bạn nên xem quy định của công ty về dữ liệu trước khi tải file hoặc nối kho dữ liệu thật cho một dịch vụ bên ngoài, nếu cần thì ẩn bớt cột nhạy cảm.</li>
-<li>Trước khi gửi kết quả cho sếp, các bạn nên chạy <code>/data:validate-data</code> như một bước kiểm tra thêm. Đây là gợi ý của chúng mình, kỹ năng này không thay việc tự đối chiếu số liệu với nguồn.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/data:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng (viết tiếng Việt được). Ví dụ:</p>
+<pre><code>/data:explore-data Xem giúp mình bảng khách hàng này có vấn đề gì về chất lượng dữ liệu không.
+/data:analyze Doanh thu tháng này giảm, giúp mình tìm xem giảm ở nhóm khách nào.
+/data:validate-data Rà giúp mình bài phân tích tỉ lệ rời bỏ này trước khi mình trình bày.</code></pre>
+<p>Sáu kỹ năng <code>analyze</code>, <code>explore-data</code>, <code>write-query</code>, <code>create-viz</code>, <code>build-dashboard</code> và <code>validate-data</code> nhận nội dung đi kèm sau tên lệnh. Ba kỹ năng <code>sql-queries</code>, <code>data-visualization</code> và <code>statistical-analysis</code> là kiến thức nền Claude tự dùng khi đúng việc, bạn thường không gõ lệnh cho chúng.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable data@knowledge-work-plugins
+claude plugin uninstall data@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): nối kho dữ liệu thì Claude truy vấn thẳng, đọc cấu trúc bảng, chạy trọn bài phân tích mà bạn không phải chép qua lại. Danh sách trong kho gốc gồm kho dữ liệu (Snowflake, Databricks, BigQuery, Definite; hoặc Redshift, PostgreSQL, MySQL; Snowflake và Databricks hiện chỉ là chỗ giữ chỗ, chưa cấu hình sẵn), sổ tay phân tích (Hex; hoặc Jupyter, Deepnote, Observable), phân tích sản phẩm (Amplitude; hoặc Mixpanel, Heap), quản lý công việc (Jira, Confluence; hoặc Linear, Asana). Chưa nối gì vẫn dùng được bằng cách dán kết quả hoặc tải file lên.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

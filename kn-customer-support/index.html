@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho hỗ trợ khách hàng: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Cài plugin customer-support (5 kỹ năng) cho Claude Cowork và Claude Code, kèm cách gọi từng kỹ năng bằng lời thường hoặc lệnh gõ tắt.">
-<meta property="og:title" content="Kỹ năng Claude cho hỗ trợ khách hàng: cách cài và cách gọi">
+<title>Kỹ năng Claude cho chăm sóc khách hàng: 5 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="5 kỹ năng Claude cho người chăm sóc khách hàng: phân loại phiếu, tra cứu, soạn thư trả lời, đóng gói ca leo thang, viết bài hướng dẫn. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho chăm sóc khách hàng: 5 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,78 +62,119 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho hỗ trợ khách hàng: cách cài và cách gọi</h1>
-  <p>5 kỹ năng: phân loại phiếu, tra cứu, soạn thư trả lời, leo thang và viết bài kho kiến thức.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Người chăm sóc khách hàng ơi, giao bớt việc lặp lại cho Claude</h1>
+  <p>5 kỹ năng Claude viết riêng cho hỗ trợ khách hàng: phân loại phiếu, tra cứu, soạn thư trả lời, đẩy ca khó lên đúng người, viết bài hướng dẫn. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">5 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Dán một phiếu hỗ trợ để Claude xếp mức ưu tiên, rồi soạn thư trả lời khách.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Nội dung một phiếu hoặc đoạn hội thoại với khách, đã che tên và số điện thoại.</li><li>Zendesk, Intercom, HubSpot, Slack nếu muốn nối (không bắt buộc).</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>customer-support</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install customer-support@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>customer-support</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Phân loại giúp mình phiếu này, khách nói app báo lỗi khi thanh toán từ sáng nay.
-Soạn thư xin lỗi khách vì tích hợp của họ ngưng hai ngày, giọng chân thành, có kế hoạch xử lý.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/customer-support:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/customer-support:kb-article Cách cấu hình thông báo webhook</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Phiếu được xếp mức P1 đến P4 và gợi ý nhóm xử lý. Thư trả lời có nhận trách nhiệm và kế hoạch xử lý.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Hội thoại trên Zalo, Messenger chưa nối được thì dán nội dung vào cuộc trò chuyện.</li><li>Quên che dữ liệu cá nhân của khách trước khi dán.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Mỗi sáng mở ra là cả chục phiếu, tin nhắn, không biết cái nào gấp nên xử lý trước.</li>
+<li>Gặp khách đang bực mà ngồi mãi chưa viết xong một thư xin lỗi cho đúng mực.</li>
+<li>Cùng một câu hỏi tuần nào cũng trả lời lại, mà chưa có thời gian viết thành bài hướng dẫn.</li>
+<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc chăm sóc khách hàng.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Nhân viên hỗ trợ khách hàng là người nhận phiếu, tra cứu, trả lời khách và đẩy các ca khó lên đúng người. Plugin <code>customer-support</code> của Anthropic gom 5 kỹ năng cho chuỗi việc đó: phân loại phiếu, tra cứu, soạn thư, đóng gói ca leo thang và viết bài cho kho kiến thức.</p>
-<p>Các kỹ năng nằm trong kho Knowledge Work Plugins của Anthropic, giấy phép cho phép các bạn tải về dùng lại. Bài này chỉ cách cài và cách gọi từng kỹ năng.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin customer-support trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề chăm sóc khách hàng.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"phân loại giúp mình phiếu này, khách nói app báo lỗi khi thanh toán từ sáng nay"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Thư gửi khách là bản nháp để bạn duyệt.</p>
+
+<h2>5 kỹ năng, chia 3 lớp theo đường đi của một phiếu</h2>
+<p>Một phiếu hỗ trợ thường đi qua ba chặng: nhận và hiểu, trả lời hoặc đẩy lên, rồi ghi lại để lần sau khách tự xử lý. Chọn chặng đang làm bạn mệt nhất, thử một kỹ năng trước.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Nhận phiếu và tìm câu trả lời</h3>
+<p><strong>Phân loại phiếu</strong> (<code>ticket-triage</code>): xếp mức ưu tiên (P1 đến P4), chọn nhóm xử lý, kiểm tra phiếu có trùng hoặc là lỗi đã biết hay không trước khi chuyển.</p>
+<p><strong>Tra cứu cho khách</strong> (<code>customer-research</code>): tìm câu trả lời từ nhiều nguồn, có ghi nguồn; xem lỗi này đã có ai báo chưa, hoặc trước đây đã nói gì với khách đó.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Phân loại giúp mình phiếu này, khách nói app báo lỗi khi thanh toán từ sáng nay.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Trả lời khách và đẩy ca khó</h3>
+<p><strong>Soạn thư trả lời</strong> (<code>draft-response</code>): thư hợp với tình huống và mối quan hệ: trả lời câu hỏi sản phẩm, báo sự cố, báo tin không vui như chậm tiến độ, từ chối yêu cầu tính năng, hay xử lý thắc mắc thanh toán.</p>
+<p><strong>Đóng gói ca leo thang</strong> (<code>customer-escalation</code>): gom đủ bối cảnh để gửi kỹ thuật, sản phẩm hoặc lãnh đạo; dùng khi lỗi cần kỹ thuật vào cuộc, nhiều khách báo cùng một vấn đề, khách dọa bỏ dịch vụ, hoặc phiếu quá hạn cam kết.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Soạn thư xin lỗi khách vì tích hợp của họ ngưng hai ngày, giọng chân thành, có kế hoạch xử lý.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Để khách tự xử lý lần sau</h3>
+<p><strong>Viết bài hướng dẫn</strong> (<code>kb-article</code>): biến một vấn đề vừa giải quyết hoặc câu hỏi hay gặp thành bài cho kho kiến thức; dùng khi một câu hỏi cứ lặp lại, cần đăng cách khắc phục tạm, hoặc báo một lỗi đã biết.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Viết bài hướng dẫn cấu hình thông báo webhook, tuần này mình vừa xử lý cho khách thứ ba.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI</strong> (Cách 1, Claude Cowork): mở <a href="https://claude.com/plugins">claude.com/plugins</a>, tìm plugin <code>customer-support</code> và cài từ đó. README gốc ghi plugin này thiết kế chủ yếu cho Cowork, ứng dụng máy tính của Anthropic, và cũng chạy được trong Claude Code.</li>
-<li><strong>NGƯỜI</strong> (Cách 2, Claude Code): mở cửa sổ dòng lệnh, chạy hai lệnh sau. Lệnh đầu thêm kho của Anthropic, lệnh sau cài đúng plugin này.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install customer-support@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG</strong>: sau khi cài, README gốc ghi plugin tự bật; kỹ năng chạy khi đúng việc và các lệnh gõ tắt có sẵn trong phiên làm việc.</li>
-<li><strong>NGƯỜI</strong> (kiểm đã cài): trong phiên Claude Code, gõ <code>/plugin</code> rồi xem thẻ Installed. Plugin cài xong sẽ nằm trong danh sách đó.</li>
-<li><strong>NGƯỜI</strong> (tắt hoặc gỡ khi không cần): chạy <code>claude plugin disable customer-support@knowledge-work-plugins</code> để tắt, hoặc <code>claude plugin uninstall customer-support@knowledge-work-plugins</code> để gỡ.</li>
-<li><strong>NGƯỜI</strong> (nối công cụ, không bắt buộc): công cụ trong CONNECTORS.md gồm Slack hoặc Microsoft Teams (chat), Microsoft 365 (email, lưu trữ), Intercom, Zendesk, Freshdesk hoặc HubSpot Service Hub (nền tảng hỗ trợ), HubSpot, Salesforce hoặc Pipedrive (CRM), Guru, Notion, Confluence hoặc Help Scout (kho kiến thức), Atlassian (Jira/Confluence), Linear hoặc Asana (theo dõi dự án). README ghi không nối thì plugin sẽ hỏi các bạn dán bối cảnh vào, và đưa khung mẫu để điền.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>customer-support</code> và bấm cài. Cài xong là dùng được ngay. Plugin này được thiết kế chủ yếu cho Cowork.</li>
 </ol>
-
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, và các bạn dùng cách nào cũng được.</p>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li><strong>Nói việc bằng lời thường.</strong> README gốc ghi kỹ năng tự chạy khi đúng việc. Các bạn chỉ cần mô tả việc đang cần làm, không phải nhớ tên.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> theo dạng <code>/customer-support:&lt;tên-kỹ-năng&gt;</code>. Theo Docs của Claude Code, nội dung gõ sau tên kỹ năng được truyền vào kỹ năng đó. Ví dụ:</li>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install customer-support@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>customer-support</code> là được.</li>
 </ol>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Chép một đoạn hội thoại với khách từ Zalo, Messenger, email hoặc phần mềm hỗ trợ. Chưa nối hệ thống nào cũng được, cứ dán vào.</li>
+<li><strong>Che tên, số điện thoại, thông tin tài khoản của khách</strong> trước khi dán. Lần thử đầu dùng một ca đã xử lý xong hoặc một ca tự đặt ra là an toàn nhất.</li>
+<li>Nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên). Nếu thiếu bối cảnh, Claude sẽ hỏi lại hoặc đưa khung mẫu để bạn điền.</li>
+<li>Đọc lại như đang duyệt thư của một bạn mới vào ca. Cách xưng hô chưa hợp với khách Việt thì nói lại chỗ đó.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho người chăm sóc khách hàng ở Việt Nam</h3>
 <ul>
-<li><code>/customer-support:ticket-triage Khách báo trang dashboard trắng từ sáng, gói doanh nghiệp</code>: phân loại, xếp mức ưu tiên và gợi ý nhóm xử lý cho phiếu.</li>
-<li><code>/customer-support:draft-response Khách bực vì tích hợp ngưng hai ngày</code>: soạn thư trả lời có nhận trách nhiệm và kế hoạch xử lý.</li>
-<li><code>/customer-support:kb-article Cách cấu hình thông báo webhook</code>: viết bài hướng dẫn từ một vấn đề vừa giải quyết.</li>
+<li>Kỹ năng viết theo thông lệ của các đội hỗ trợ ở Mỹ, dùng công cụ như Intercom, Zendesk, HubSpot. Nhiều đội ở Việt Nam trả lời khách qua Zalo, Facebook Messenger hoặc điện thoại: chưa nối được thì dán nội dung hội thoại vào là dùng được.</li>
+<li>Mức ưu tiên P1 đến P4 và nhóm xử lý trong <code>ticket-triage</code> là khung chung. <strong>Đối chiếu với cam kết thời gian xử lý và quy trình của công ty bạn</strong> trước khi dùng để xếp phiếu.</li>
+<li>Thư gửi khách, nhất là thư xin lỗi hoặc từ chối, nên có người đọc lại giọng điệu và cách xưng hô trước khi gửi.</li>
+<li>Nội dung phiếu thường có dữ liệu cá nhân của khách. <strong>Hỏi IT và pháp chế công ty</strong> trước khi dán dữ liệu thật hoặc nối hệ thống, và nhớ tuân thủ quy định hiện hành về bảo vệ dữ liệu cá nhân.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm chăm sóc khách hàng và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm chăm sóc khách hàng</h2>
+<ul>
+<li><a href="../kn-sales/">Kỹ năng Claude cho bán hàng</a>: sức khỏe khách hàng, hợp đồng sắp gia hạn, tiếng nói khách hàng.</li>
+<li><a href="../kn-product-management/">Kỹ năng Claude cho quản lý sản phẩm</a>: bên nhận các ca lỗi và yêu cầu tính năng bạn đẩy lên.</li>
+<li><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ</a>: nếu bạn vừa bán vừa tự trả lời khách cho shop.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a>: báo cáo tuần, gộp số liệu nhiều file.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Các kỹ năng trong nhóm</h2>
-<ul>
-<li><code>/customer-support:ticket-triage</code>: phân loại và xếp mức ưu tiên cho một phiếu hỗ trợ hoặc vấn đề của khách (P1 đến P4), chọn nhóm xử lý, và kiểm tra có trùng hoặc là lỗi đã biết hay không trước khi chuyển. <em>Câu gọi mẫu:</em> "Phân loại giúp mình phiếu này, khách nói app báo lỗi khi thanh toán từ sáng nay."</li>
-<li><code>/customer-support:customer-research</code>: tra cứu nhiều nguồn cho một câu hỏi của khách, có ghi nguồn. Dùng khi cần tìm một câu trả lời, xem lỗi này đã có ai báo chưa, hoặc xem trước đây đã nói gì với tài khoản đó. <em>Câu gọi mẫu:</em> "Tra giúp mình xem sản phẩm có hỗ trợ đăng nhập bằng Google không, ghi rõ nguồn."</li>
-<li><code>/customer-support:draft-response</code>: soạn thư trả lời khách chuyên nghiệp, hợp với tình huống và mối quan hệ: trả lời câu hỏi sản phẩm, báo sự cố, báo tin xấu như chậm tiến độ, từ chối yêu cầu tính năng, hay xử lý thắc mắc thanh toán. <em>Câu gọi mẫu:</em> "Soạn thư xin lỗi khách vì tích hợp của họ ngưng hai ngày, giọng chân thành, có kế hoạch xử lý."</li>
-<li><code>/customer-support:customer-escalation</code>: đóng gói một ca leo thang gửi kỹ thuật, sản phẩm hoặc lãnh đạo, đủ bối cảnh. Dùng khi lỗi cần kỹ thuật vào cuộc, nhiều khách báo cùng một vấn đề, khách dọa bỏ dịch vụ, hoặc phiếu quá hạn cam kết xử lý. <em>Câu gọi mẫu:</em> "Đóng gói ca leo thang: ba khách doanh nghiệp báo API trả lỗi 500 chập chờn trong tuần này."</li>
-<li><code>/customer-support:kb-article</code>: soạn bài cho kho kiến thức từ một vấn đề đã giải quyết hoặc câu hỏi hay gặp, để khách tự xử lý. Dùng khi cùng một câu hỏi lặp lại, cần đăng cách khắc phục tạm, hoặc cần báo một lỗi đã biết. <em>Câu gọi mẫu:</em> "Viết bài hướng dẫn cấu hình thông báo webhook, tuần này mình vừa xử lý cho khách thứ ba."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Các công cụ trong CONNECTORS.md (Intercom, Zendesk, HubSpot, Slack, Microsoft 365) là loại phổ biến ở nước ngoài. Nhiều đội ở Việt Nam trả lời khách qua Zalo, Facebook Messenger hoặc điện thoại. Đây là nhận xét của chúng mình: nếu hệ thống của các bạn chưa nối được, hãy dán nội dung hội thoại vào cuộc trò chuyện để dùng kỹ năng.</li>
-<li>Mức ưu tiên P1 đến P4 và nhóm xử lý trong <code>ticket-triage</code> là khung chung. Các bạn nên đối chiếu với cam kết thời gian xử lý của công ty mình trước khi dùng để xếp phiếu.</li>
-<li>Kỹ năng soạn bản nháp để các bạn duyệt. Thư gửi khách, nhất là thư xin lỗi hoặc từ chối, nên có người đọc lại giọng điệu theo thói quen xưng hô với khách Việt.</li>
-<li>Nội dung phiếu thường có tên, số điện thoại, thông tin tài khoản của khách. Đây là nhận xét của chúng mình: các bạn nên che bớt dữ liệu cá nhân khi dán vào cuộc trò chuyện nếu chưa nối công cụ chính thức.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/customer-support:&lt;tên-kỹ-năng&gt;</code>, nội dung viết sau lệnh là đầu vào cho kỹ năng. Ví dụ:</p>
+<pre><code>/customer-support:ticket-triage Khách báo trang dashboard trắng từ sáng, gói doanh nghiệp
+/customer-support:draft-response Khách bực vì tích hợp ngưng hai ngày
+/customer-support:kb-article Cách cấu hình thông báo webhook</code></pre>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable customer-support@knowledge-work-plugins
+claude plugin uninstall customer-support@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): danh sách trong kho gốc gồm chat (Slack, Microsoft Teams), email và lưu trữ (Microsoft 365), nền tảng hỗ trợ (Intercom, Zendesk, Freshdesk, HubSpot Service Hub), CRM (HubSpot, Salesforce, Pipedrive), kho kiến thức (Guru, Notion, Confluence, Help Scout), Atlassian (Jira/Confluence) và theo dõi dự án (Linear, Asana). Không nối thì plugin hỏi bạn dán bối cảnh vào và đưa khung mẫu để điền.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>

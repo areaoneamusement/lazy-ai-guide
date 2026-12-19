@@ -5,9 +5,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho pháp chế: cách cài và cách gọi — Lazy AI Guide</title>
-<meta name="description" content="Plugin legal của Anthropic: rà hợp đồng, phân loại NDA, kiểm tuân thủ. Cách cài trên Cowork, Claude Code và cách gọi 9 kỹ năng.">
-<meta property="og:title" content="Kỹ năng Claude cho pháp chế: cách cài và cách gọi">
+<title>Kỹ năng Claude cho pháp chế: 9 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<meta name="description" content="9 kỹ năng Claude cho pháp chế: rà hợp đồng, phân loại NDA, kiểm tuân thủ, đánh giá rủi ro, chuẩn bị họp. Hướng dẫn cài từng bước, cách chỉnh theo luật Việt Nam và câu nói mẫu để giao việc đầu tiên.">
+<meta property="og:title" content="Kỹ năng Claude cho pháp chế: 9 việc giao được, cài trong 15 phút">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
@@ -62,102 +62,127 @@ th,td{padding:8px;font-size:14px}
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
 <body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
-
 <header class="hero">
-  <h1>Kỹ năng Claude cho pháp chế: cách cài và cách gọi</h1>
-  <p>9 kỹ năng: rà hợp đồng, phân loại NDA, kiểm tuân thủ, đánh giá rủi ro, chuẩn bị họp.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Pháp chế ơi, giao bớt việc đọc và soạn lặp lại cho Claude</h1>
+  <p>9 kỹ năng Claude viết riêng cho pháp chế doanh nghiệp: rà hợp đồng, phân loại NDA, kiểm tuân thủ, đánh giá rủi ro, chuẩn bị họp. Claude làm phần đọc và soạn, luật sư của bạn quyết định. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
+  <div class="pills"><span class="pill">9 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Nhờ Claude rà một hợp đồng hoặc phân loại nhanh một NDA thành xanh, vàng, đỏ.</p></div>
-<h2>Cần chuẩn bị</h2><ul><li>Claude Cowork hoặc Claude Code.</li><li>Một hợp đồng hoặc NDA để dán hay tải lên.</li><li>File <code>legal.local.md</code> sửa theo luật Việt Nam, vì bộ quan điểm mặc định theo luật Mỹ.</li><li>Box, DocuSign, Salesforce nếu muốn nối (không bắt buộc).</li></ul>
-<h2>Các bước</h2><ol><li>Cài plugin. Cowork: vào <a href="https://claude.com/plugins">claude.com/plugins</a>, cài <code>legal</code>. Claude Code: chạy hai lệnh sau.<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install legal@knowledge-work-plugins</code></pre></li><li>Kiểm đã cài: gõ <code>/plugin</code>, mở thẻ Installed, tìm <code>legal</code>.</li><li>Nói việc bằng lời thường, kỹ năng tự chạy khi đúng việc. Dán thử:<pre><code>Rà hợp đồng này giúp mình, bên mình là bên mua, cần chốt trong tuần này, chú ý điều khoản dữ liệu và trách nhiệm.
-Phân loại NDA mà bên kinh doanh vừa gửi, cho mình biết xanh, vàng hay đỏ.</code></pre></li><li>Hoặc gọi thẳng bằng lệnh gõ tắt <code>/legal:&lt;tên-kỹ-năng&gt;</code>:<pre><code>/legal:vendor-check Acme Corp</code></pre></li></ol>
-<h2>Kết quả cần thấy</h2><p>Claude chỉ ra chỗ lệch so với bộ quan điểm đàm phán và soạn đề xuất sửa. NDA được xếp xanh, vàng hoặc đỏ.</p>
-<h2>Lỗi hay gặp</h2><ul><li>Quên ghi hợp đồng chịu luật Việt Nam trong lời nhờ.</li><li>Dùng kết quả mà không để luật sư đối chiếu văn bản pháp luật hiện hành.</li></ul>
-<div class="box ok">
-<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
-<a class="cta alt" href="https://www.threads.com/@aiforfun2810/">Follow trên Threads</a>
-<p class="small">Muốn tự thử trước? Xem <a href="../doi-ai-50k/">hướng dẫn dựng đội AI với 50.000đ</a>.</p>
+<div class="box note">
+<h3 style="margin-top:0">Bài này dành cho bạn nếu…</h3>
+<ul>
+<li>Mỗi tuần bên kinh doanh gửi sang một chồng NDA và hợp đồng, cái nào cũng "cần gấp".</li>
+<li>Câu hỏi tuân thủ cứ lặp lại, trả lời lần thứ mười vẫn phải soạn lại từ đầu.</li>
+<li>Đã nghe về Claude nhưng chưa biết dùng sao cho an toàn với việc pháp lý.</li>
+</ul>
+<p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình.</p>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Pháp chế doanh nghiệp là người đọc hợp đồng, sàng NDA, trả lời câu hỏi tuân thủ và chuẩn bị cho các cuộc họp có yếu tố pháp lý. Nhóm kỹ năng <code>legal</code> của Anthropic gom các việc đó lại, để Claude làm phần đọc và soạn, còn người có chuyên môn quyết định.</p>
-<p>Plugin <code>legal</code> có <strong>9 kỹ năng</strong>, chúng mình đếm từ thư mục <code>skills</code> của kho gốc. README của plugin nhấn mạnh: plugin hỗ trợ quy trình pháp lý nhưng không đưa ra tư vấn pháp lý, và luật sư có chứng chỉ phải xem lại kết quả trước khi dựa vào.</p>
 
-<figure><img src="anh/readme.jpg" alt="Trang README của plugin legal trên GitHub" loading="lazy"><figcaption>Trang gốc của nhóm này trong kho của Anthropic trên GitHub, có phần giới thiệu và lệnh cài.</figcaption></figure>
-<h2>Cài đặt</h2>
-<h3>Cách 1: Claude Cowork</h3>
+<h2>Kỹ năng là gì, khác gì tự gõ câu lệnh?</h2>
+<p>Kỹ năng là <strong>cách làm đã được viết sẵn từng bước</strong> cho một việc cụ thể. Anthropic (công ty làm ra Claude) mở một kho kỹ năng chia theo nghề, Lazy AI tổng hợp lại thành 18 bài theo 18 nghề, bài này là nghề pháp chế.</p>
+<p>Cài xong, bạn chỉ cần nói việc bằng lời thường, ví dụ <em>"phân loại NDA bên kinh doanh vừa gửi"</em>. Claude tự chọn đúng kỹ năng và làm theo các bước đó. Chính plugin ghi rõ: nó hỗ trợ quy trình pháp lý, <strong>không đưa ra tư vấn pháp lý</strong>.</p>
+
+<h2>9 kỹ năng, chia 3 lớp theo nhịp công việc</h2>
+<p>Đừng học cả 9 một lúc. Phần lớn người làm pháp chế bắt đầu từ lớp 1, vì đó là chỗ việc dồn nhiều nhất.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 1 · Hợp đồng, NDA và nhà cung cấp</h3>
+<p><strong>Rà hợp đồng</strong> (<code>review-contract</code>): so hợp đồng với bộ quan điểm đàm phán (playbook) của tổ chức, chỉ ra chỗ lệch, soạn đề xuất sửa và phân tích ảnh hưởng kinh doanh.</p>
+<p><strong>Phân loại NDA</strong> (<code>triage-nda</code>): xếp NDA mới thành XANH (duyệt theo chuẩn), VÀNG (cần luật sư xem) hoặc ĐỎ (cần rà soát đầy đủ). Soát cả điều khoản cấm lôi kéo nhân sự, cấm cạnh tranh và phần ngoại lệ còn thiếu.</p>
+<p><strong>Chuẩn bị gửi ký</strong> (<code>signature-request</code>): chạy danh mục kiểm trước khi ký, đặt thứ tự người ký, chuyển văn bản đi ký điện tử.</p>
+<p><strong>Kiểm thỏa thuận với nhà cung cấp</strong> (<code>vendor-check</code>): xem trên các hệ thống đã nối cái gì đã ký, còn thiếu gì, sắp hết hạn khi nào.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Phân loại NDA mà bên kinh doanh vừa gửi, cho mình biết xanh, vàng hay đỏ.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 2 · Tuân thủ và rủi ro</h3>
+<p><strong>Kiểm tuân thủ</strong> (<code>compliance-check</code>): với một hành động, tính năng hay sáng kiến kinh doanh, xem quy định nào áp dụng, cần ai duyệt, rủi ro ở đâu.</p>
+<p><strong>Đánh giá rủi ro pháp lý</strong> (<code>legal-risk-assessment</code>): chấm rủi ro theo mức nghiêm trọng nhân khả năng xảy ra, kèm tiêu chí khi nào chuyển cấp trên hoặc thuê luật sư ngoài.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Bên sản phẩm muốn thu thêm dữ liệu cá nhân của khách, kiểm giúp mình cần duyệt những gì.</code></pre>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Lớp 3 · Trả lời, tóm tắt và chuẩn bị họp</h3>
+<p><strong>Soạn trả lời theo mẫu</strong> (<code>legal-response</code>): trả lời các câu hỏi pháp lý quen thuộc từ mẫu có sẵn, như yêu cầu của chủ thể dữ liệu, thông báo giữ hồ sơ, câu hỏi từ nhà cung cấp, yêu cầu NDA. Có bước kiểm xem tình huống nào không nên dùng mẫu.</p>
+<p><strong>Chuẩn bị họp</strong> (<code>meeting-briefing</code>): bản tóm tắt trước buổi đàm phán, họp hội đồng, rà soát tuân thủ, và theo dõi việc phát sinh sau họp.</p>
+<p><strong>Bản tin pháp chế</strong> (<code>brief</code>): bản tin hằng ngày, tra cứu một chủ đề, hoặc bản nhanh khi có sự cố như lộ dữ liệu, dọa kiện, cơ quan quản lý hỏi.</p>
+<p class="small">Nói thử:</p>
+<pre><code>Chuẩn bị bản tóm tắt cho buổi đàm phán với nhà cung cấp chiều mai.</code></pre>
+</div>
+
+<h2>Cài trong khoảng 15 phút</h2>
+<p>Chọn một trong hai cách, tùy bạn đang dùng ứng dụng nào. Riêng pháp chế có thêm bước 3, đừng bỏ qua nhé.</p>
+<h3>Cách 1 · Claude Cowork (dễ nhất)</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> vào <a href="https://claude.com/plugins/">claude.com/plugins</a> và cài plugin <code>legal</code>. README gốc hướng dẫn cài plugin cho Cowork ở trang này.</li>
+<li>Vào <a href="https://claude.com/plugins/" target="_blank" rel="noopener">claude.com/plugins</a>.</li>
+<li>Tìm plugin <code>legal</code> và bấm cài.</li>
 </ol>
-<h3>Cách 2: Claude Code</h3>
+<h3>Cách 2 · Claude Code trên máy tính</h3>
 <ol>
-<li><strong>NGƯỜI:</strong> mở terminal, chạy hai lệnh sau, chép đúng từ README của kho gốc. Lệnh đầu thêm kho plugin của Anthropic, lệnh thứ hai cài nhóm pháp chế.
-<pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install legal@knowledge-work-plugins</pre></li>
-<li><strong>TỰ ĐỘNG:</strong> sau khi cài, plugin tự kích hoạt. README gốc ghi: kỹ năng tự chạy khi đúng việc, và lệnh gõ tắt dùng được ngay trong phiên làm việc.</li>
-<li><strong>NGƯỜI:</strong> kiểm đã cài chưa. Gõ <code>/plugin</code>, mở thẻ Installed và tìm <code>legal</code>. Theo Docs, các bạn cũng có thể gõ <code>/</code> rồi tìm kỹ năng của plugin dưới dạng <code>/legal:&lt;tên-kỹ-năng&gt;</code>.</li>
-<li><strong>NGƯỜI:</strong> tạo file <code>legal.local.md</code> ghi quan điểm đàm phán (playbook) của tổ chức: mức trách nhiệm chấp nhận, điều khoản bồi thường, thời hạn NDA, luật áp dụng ưa dùng. Trên Cowork, lưu file vào một thư mục đã chia sẻ với Cowork, plugin tự tìm thấy. Trên Claude Code, lưu vào thư mục <code>.claude/</code> của dự án. README gốc có mẫu file này.</li>
+<li>Mở terminal, chạy hai lệnh này (chép nguyên):
+<pre><code>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install legal@knowledge-work-plugins</code></pre></li>
+<li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>legal</code> là được.</li>
 </ol>
-<p>Muốn tắt hoặc gỡ plugin, chạy một trong hai lệnh sau:</p>
-<pre>claude plugin disable legal@knowledge-work-plugins
-claude plugin uninstall legal@knowledge-work-plugins</pre>
-<p><strong>Nối công cụ (không bắt buộc):</strong> README ghi plugin chạy tốt nhất khi nối với công cụ sẵn có, và khi thiếu công cụ nào thì plugin ghi chú chỗ thiếu rồi gợi ý kiểm tay. CONNECTORS.md của nhóm liệt kê các loại sau.</p>
+<h3>Bước 3 · Sửa bộ quan điểm đàm phán theo luật Việt Nam</h3>
+<p>Bộ quan điểm mặc định của plugin theo luật Mỹ (Delaware, New York, California). Bạn tạo file <code>legal.local.md</code> ghi quan điểm của tổ chức mình: mức trách nhiệm chấp nhận, điều khoản bồi thường, thời hạn NDA, luật áp dụng ưa dùng. Kho gốc có mẫu file này.</p>
 <ul>
-<li>Lịch: Google Calendar, hoặc Microsoft 365.</li>
-<li>Chat: Slack, hoặc Microsoft Teams.</li>
-<li>Kho tài liệu: Box, Egnyte, hoặc Dropbox, SharePoint, Google Drive.</li>
-<li>Quản lý hợp đồng (CLM): Ironclad, Agiloft.</li>
-<li>CRM: Salesforce, HubSpot.</li>
-<li>Email: Gmail, hoặc Microsoft 365.</li>
-<li>Ký điện tử: DocuSign, hoặc Adobe Sign.</li>
-<li>Bộ văn phòng: Microsoft 365, hoặc Google Workspace.</li>
-<li>Quản lý công việc: Atlassian (Jira, Confluence), hoặc Linear, Asana.</li>
+<li>Trên Cowork: lưu file vào một thư mục đã chia sẻ với Cowork, plugin tự tìm thấy.</li>
+<li>Trên Claude Code: lưu vào thư mục <code>.claude/</code> của dự án.</li>
+</ul>
+<div class="box ok">
+<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
+<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+</div>
+
+<h2>Thử ngay việc đầu tiên</h2>
+<ol>
+<li>Lấy <strong>một NDA mẫu</strong>: bản mẫu công khai, hoặc bản cũ đã thay tên công ty và tên người bằng tên giả. Đừng dùng hợp đồng thật của khách ngay.</li>
+<li>Dán hoặc tải file lên, nói rõ <strong>hợp đồng chịu luật Việt Nam</strong> và bên mình là bên nào.</li>
+<li>Nhờ phân loại xanh, vàng, đỏ (câu mẫu ở trên). Hỏi thêm "vì sao điều khoản này bị đánh vàng?" để xem Claude lập luận thế nào.</li>
+<li>Đọc lại kết quả như đang kiểm bài của một chuyên viên mới. Chỗ nào lệch với cách bên bạn vẫn làm thì ghi vào <code>legal.local.md</code>.</li>
+</ol>
+<p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
+
+<div class="box warn">
+<h3 style="margin-top:0">Lưu ý cho pháp chế Việt Nam</h3>
+<ul>
+<li><strong>Luôn có luật sư có chuyên môn xem lại</strong> trước khi dựa vào kết quả. Chính plugin ghi rõ nó không đưa ra tư vấn pháp lý.</li>
+<li>Kỹ năng viết theo thông lệ Mỹ, còn <strong>luật Việt Nam khác</strong>. Sửa <code>legal.local.md</code> theo luật và thông lệ hợp đồng Việt Nam là bước bắt buộc, và luôn đối chiếu với văn bản pháp luật hiện hành cùng quy chế công ty.</li>
+<li>Hợp đồng và tài liệu của khách hàng là dữ liệu mật. <strong>Không đưa lên dịch vụ AI khi chưa có chính sách nội bộ cho phép</strong>; hỏi IT và lãnh đạo pháp chế trước.</li>
+</ul>
+</div>
+
+<div class="box ok">
+<h3 style="margin-top:0">Vướng bước nào? Lazy AI hỗ trợ cài đặt</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, nói bạn làm pháp chế và đang kẹt ở bước nào. Bên mình hướng dẫn tiếp từng bước cài đặt, miễn phí.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<a class="cta alt" href="https://www.facebook.com/danny.nguyen.622972" target="_blank" rel="noopener">Xem video trên Facebook</a>
+</div>
+
+<h2>Đọc tiếp cho người làm pháp chế</h2>
+<ul>
+<li><a href="../kn-operations/">Kỹ năng Claude cho vận hành</a>: đánh giá nhà cung cấp, theo dõi rủi ro và tuân thủ.</li>
+<li><a href="../kn-human-resources/">Kỹ năng Claude cho nhân sự</a>: thư mời nhận việc, chính sách công ty.</li>
+<li><a href="../kn-finance/">Kỹ năng Claude cho kế toán</a>: kiểm soát nội bộ và hỗ trợ kiểm toán.</li>
+<li><a href="../ky-nang-theo-nghe/">Xem cả 18 nghề</a>.</li>
 </ul>
 
-<h2>Cách gọi kỹ năng</h2>
-<p>Có hai cách, theo README gốc và Docs của Claude Code.</p>
-<ul>
-<li><strong>Nói việc bằng lời thường.</strong> Các bạn cứ kể việc cần làm, kỹ năng tự chạy khi đúng việc.</li>
-<li><strong>Gọi thẳng bằng lệnh gõ tắt</strong> <code>/legal:&lt;tên-kỹ-năng&gt;</code>. Theo Docs, kỹ năng của plugin luôn có tên dạng <code>/tên-plugin:tên-kỹ-năng</code>.</li>
-</ul>
-<p>Ba ví dụ cho nhóm pháp chế:</p>
-<ul>
-<li><code>/legal:review-contract</code>, rồi dán hoặc tải hợp đồng lên và nói rõ bên mình là bên nào, hạn chốt, điều khoản cần chú ý. README gốc mô tả đúng quy trình này.</li>
-<li><code>/legal:triage-nda</code>, rồi dán nội dung NDA. Kết quả là xanh, vàng hoặc đỏ.</li>
-<li><code>/legal:vendor-check Acme Corp</code>, tức là gõ tên nhà cung cấp ngay sau lệnh. README gốc ghi lệnh này nhận tên nhà cung cấp.</li>
-</ul>
-
-<h2>Các kỹ năng trong nhóm</h2>
-<p>Danh sách dưới đây gồm đủ 9 kỹ năng, đếm từ thư mục <code>skills</code> của plugin.</p>
-<ul>
-<li><code>/legal:brief</code>: Tạo bản tóm tắt cho công việc pháp chế: bản tin hằng ngày, tra cứu một chủ đề, hoặc bản nhanh khi có sự cố (lộ dữ liệu, dọa kiện, cơ quan quản lý hỏi). <em>Câu gọi mẫu:</em> "Soạn bản tin pháp chế sáng nay từ email, lịch và các hợp đồng đang chờ."</li>
-<li><code>/legal:compliance-check</code>: Kiểm tra tuân thủ cho một hành động, tính năng hoặc sáng kiến kinh doanh: quy định nào áp dụng, cần ai duyệt, rủi ro ở đâu. <em>Câu gọi mẫu:</em> "Bên sản phẩm muốn thu thêm dữ liệu cá nhân của khách, kiểm giúp mình cần duyệt những gì."</li>
-<li><code>/legal:legal-response</code>: Soạn trả lời cho các câu hỏi pháp lý quen thuộc từ mẫu có sẵn, kèm bước kiểm xem tình huống nào không nên dùng mẫu. Dùng cho yêu cầu của chủ thể dữ liệu, thông báo giữ hồ sơ tố tụng, câu hỏi từ nhà cung cấp, yêu cầu NDA, trát. <em>Câu gọi mẫu:</em> "Soạn thư trả lời một yêu cầu xóa dữ liệu cá nhân theo mẫu của bên mình."</li>
-<li><code>/legal:legal-risk-assessment</code>: Đánh giá và phân loại rủi ro pháp lý theo mức độ nghiêm trọng nhân khả năng xảy ra, kèm tiêu chí khi nào phải chuyển cấp trên hoặc thuê luật sư ngoài. <em>Câu gọi mẫu:</em> "Đánh giá rủi ro của điều khoản bồi thường trong hợp đồng này và cho biết có cần chuyển lên cấp trên không."</li>
-<li><code>/legal:meeting-briefing</code>: Chuẩn bị bản tóm tắt cho cuộc họp có liên quan pháp lý (đàm phán hợp đồng, họp hội đồng, rà soát tuân thủ) và theo dõi các việc phát sinh sau họp. <em>Câu gọi mẫu:</em> "Chuẩn bị bản tóm tắt cho buổi đàm phán với nhà cung cấp chiều mai."</li>
-<li><code>/legal:review-contract</code>: Rà một hợp đồng theo bộ quan điểm đàm phán (playbook) của tổ chức: chỉ ra chỗ lệch, soạn đề xuất sửa, phân tích ảnh hưởng kinh doanh. <em>Câu gọi mẫu:</em> "Rà hợp đồng này giúp mình, bên mình là bên mua, cần chốt trong tuần này, chú ý điều khoản dữ liệu và trách nhiệm."</li>
-<li><code>/legal:signature-request</code>: Chuẩn bị và chuyển một văn bản đi ký điện tử: chạy danh mục kiểm trước khi ký, đặt thứ tự người ký, gửi đi. <em>Câu gọi mẫu:</em> "Kiểm tên pháp nhân và phụ lục của hợp đồng này rồi chuẩn bị gửi ký."</li>
-<li><code>/legal:triage-nda</code>: Phân loại nhanh một NDA mới thành XANH (duyệt theo chuẩn), VÀNG (cần luật sư xem) hoặc ĐỎ (cần rà soát đầy đủ). Soát cả điều khoản cấm lôi kéo nhân sự, cấm cạnh tranh và phần ngoại lệ còn thiếu. <em>Câu gọi mẫu:</em> "Phân loại NDA mà bên kinh doanh vừa gửi, cho mình biết xanh, vàng hay đỏ."</li>
-<li><code>/legal:vendor-check</code>: Kiểm tình trạng các thỏa thuận hiện có với một nhà cung cấp trên mọi hệ thống đã nối (quản lý hợp đồng, CRM, email, kho tài liệu): cái gì đã ký, còn thiếu gì, sắp hết hạn khi nào. <em>Câu gọi mẫu:</em> "Kiểm giúp mình đã có những thỏa thuận nào với nhà cung cấp Acme và cái nào sắp hết hạn."</li>
-</ul>
-
-<h2>Lưu ý khi dùng ở Việt Nam</h2>
-<ul>
-<li>Bộ quan điểm mặc định trong plugin theo luật Mỹ (Delaware, New York, California). README gốc yêu cầu ai dùng luật khác phải sửa <code>legal.local.md</code> theo luật và thông lệ hợp đồng của nước mình trước khi tin kết quả. Với các bạn ở Việt Nam, đây là bước bắt buộc.</li>
-<li>Nhận xét của chúng mình: khi nhờ rà hợp đồng, các bạn nên ghi rõ trong lời nhờ là hợp đồng chịu luật Việt Nam, rồi để luật sư của mình đối chiếu với văn bản pháp luật hiện hành.</li>
-<li>Các công cụ trong CONNECTORS.md (Box, Egnyte, DocuSign, Salesforce…) là ví dụ của thị trường Mỹ. Nhận xét của chúng mình: nhiều đơn vị ở Việt Nam dùng thư mục chung, email và file Word, các bạn vẫn dán hoặc tải văn bản lên là dùng được, không cần nối gì.</li>
-<li>Các bạn không nên đưa tài liệu mật của khách hàng lên dịch vụ AI khi chưa có chính sách nội bộ cho phép. Đây là ý của chúng mình, không có trong README gốc.</li>
-</ul>
-
-<p>Chúng mình chưa cài thử nhóm này; lệnh và tên kỹ năng lấy từ kho gốc của Anthropic.</p>
-<p class="small">Xem các nghề khác: <a href="../ky-nang-theo-nghe/">Kỹ năng AI theo từng nghề</a>.</p>
-
-<h2>Các bạn muốn có bộ kỹ năng riêng cho nghề của mình?</h2>
-<p>Follow chúng mình trên Threads và inbox, hoặc nhắn <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>.</p>
-<p class="small">Cập nhật 03/11/2026.</p>
+<details class="box"><summary><strong>Phần kỹ thuật: gọi bằng lệnh gõ tắt, tắt hoặc gỡ plugin, nối công cụ</strong></summary>
+<p>Ngoài nói bằng lời thường, bạn có thể gọi thẳng kỹ năng bằng lệnh dạng <code>/legal:&lt;tên-kỹ-năng&gt;</code>. Ví dụ:</p>
+<pre><code>/legal:review-contract
+/legal:triage-nda
+/legal:vendor-check Acme Corp</code></pre>
+<p>Với <code>review-contract</code>, gõ lệnh rồi dán hoặc tải hợp đồng lên, nói rõ bên mình là bên nào, hạn chốt, điều khoản cần chú ý. Với <code>triage-nda</code>, gõ lệnh rồi dán nội dung NDA. <code>vendor-check</code> nhận tên nhà cung cấp ngay sau lệnh.</p>
+<p>Tắt hoặc gỡ plugin:</p>
+<pre><code>claude plugin disable legal@knowledge-work-plugins
+claude plugin uninstall legal@knowledge-work-plugins</code></pre>
+<p>Nối công cụ (không bắt buộc): lịch (Google Calendar, Microsoft 365), chat (Slack, Microsoft Teams), kho tài liệu (Box, Egnyte, Dropbox, SharePoint, Google Drive), quản lý hợp đồng (Ironclad, Agiloft), CRM (Salesforce, HubSpot), email (Gmail, Microsoft 365), ký điện tử (DocuSign, Adobe Sign), bộ văn phòng (Microsoft 365, Google Workspace), quản lý công việc (Jira, Confluence, Linear, Asana). Thiếu công cụ nào thì plugin ghi chú chỗ thiếu và gợi ý kiểm tay. Chưa nối gì vẫn dùng được bằng cách dán hoặc tải văn bản lên.</p>
+<p class="small">Lệnh và tên kỹ năng lấy từ kho gốc của Anthropic (anthropics/knowledge-work-plugins). Cập nhật 19/12/2026.</p>
 </details>
+
 <!-- LAG:NEXT START --><section class="lag-next"><h2>Đọc tiếp</h2><ul class="lag-list"><li class="lag-card" data-group="doi-ai" data-slug="doi-ai-50k"><h2 class="lag-pin">Ghim</h2><time datetime="2026-10-30">2026-10-30</time><h3><a href="../doi-ai-50k/">Dựng đội AI trên Discord với 50.000đ — Lazy AI Guide</a></h3><p>Hướng dẫn từng bước dựng một đội AI Agent trên Discord: Hermes + CLIProxy + model rẻ của Kira. Chạy thật, có ảnh, có chi phí đo thật.</p></li><li class="lag-card" data-group="ky-nang" data-slug="ky-nang-theo-nghe"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../ky-nang-theo-nghe/">Kỹ năng Claude theo từng nghề: 18 bài cài đặt và cách gọi</a></h3><p>Mục lục 18 nghề trong kho kỹ năng mở của Anthropic. Mỗi nghề một bài: cách cài, cách gọi và đủ danh sách kỹ năng.</p></li><li class="lag-card" data-group="ky-nang" data-slug="kn-small-business"><time datetime="2026-11-03">2026-11-03</time><h3><a href="../kn-small-business/">Kỹ năng Claude cho chủ cơ sở nhỏ: cách cài và cách gọi</a></h3><p>Plugin small-business của Anthropic có 44 kỹ năng cho chủ shop, quán, doanh nghiệp nhỏ: tiền, bán hàng, marketing, tuyển người. Cách cài và cách gọi.</p></li></ul></section><!-- LAG:NEXT END -->
 </main>
 <footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
