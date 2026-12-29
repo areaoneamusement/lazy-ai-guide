@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dùng AI với dữ liệu công ty: 3 cấp an toàn, tự xếp cấp bằng 3 câu hỏi — Lazy AI Guide</title>
+<meta name="description" content="Trước khi dán file vào Claude hay ChatGPT: 3 câu hỏi để xếp dữ liệu vào cấp 1, 2, 3, cách che thông tin khách đúng, và hai việc nên làm ngay hôm nay.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Theme Gumroad cho bài viết: nền nóng đặc, viền đen dày, bóng cứng */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background-color:#ff90e8;background-image:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#000;line-height:1.65;max-width:100%;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:#000;font-weight:600}
+img{max-width:100%;height:auto}
+.nav{background:#fff;border-bottom:2px solid #000;padding:12px max(20px,calc((100% - 860px)/2 + 20px));display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:10}
+.nav a{color:#000;text-decoration:none;font-size:14px;font-weight:600;padding:4px 10px;border:2px solid transparent;border-radius:4px}
+.nav a:hover{border-color:#000;background:#ff90e8}.nav .brand{color:#000;font-weight:800;font-size:16px;padding-left:0;border-left:0;margin-right:auto}
+.hero{background-color:#ffe600;background-image:none;color:#000;padding:56px 24px 48px;text-align:center;border-bottom:2px solid #000}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:960px;margin:0 auto 16px;color:#000}
+.hero p{color:#000;max-width:680px;margin:0 auto;font-size:17px}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.pill{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:4px 12px;font-size:14px;font-weight:600}
+main{max-width:860px;width:100%;margin:0 auto;padding:40px 20px 80px}
+h2{font-size:clamp(32px,3.5vw,48px);font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:48px 0 14px;color:#000}
+h1,h2,h3{text-wrap:balance}
+h3{font-size:20px;font-weight:800;margin:28px 0 8px;color:#000}
+p,li{font-size:16px}ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+p{margin:8px 0}
+.box{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:18px 20px;margin:20px 0}
+.note{background:#fff3b0}.ok{background:#c9f5d3}.warn{background:#ffc9d1}
+.diagram{font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:pre;overflow-x:auto;max-width:100%;background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:18px}
+code{font-family:ui-monospace,Menlo,monospace;background:#fff;color:#000;border:1px solid #000;border-radius:4px;padding:0 4px;font-size:14px}
+pre{background:#fff;color:#000;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:16px;overflow-x:auto;max-width:100%;font-size:13.5px;line-height:1.5;margin:12px 0}
+pre code{background:none;border:0;padding:0;color:inherit}
+table{width:100%;max-width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;background:#fff;color:#000;border:2px solid #000;border-radius:0;box-shadow:4px 4px 0px #000}
+th,td{border:1px solid #000;padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#ff90e8;font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:800;border:2px solid #000;border-radius:4px;padding:1px 6px;white-space:nowrap;color:#000}
+.nguoi{background:#ff90e8;color:#000}.tudong{background:#90d8ff;color:#000}
+figure{margin:20px 0}figure img{display:block;width:100%;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000}
+figcaption{font-size:14px;color:#222;margin-top:10px}
+.cta{display:inline-block;background:#ff6b81;color:#000;text-decoration:none;font-weight:700;border:2px solid #000;border-radius:4px;box-shadow:4px 4px 0px #000;padding:12px 20px;margin:6px 10px 6px 0;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0px #000}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0px #000}
+.cta.alt{background:#fff;color:#000}
+.small{font-size:14px;color:#222}
+footer{text-align:center;color:#000;font-size:14px;font-weight:600;padding:30px;background:#fff;border-top:2px solid #000}
+@media (max-width:600px){
+.nav{padding:10px 16px;gap:4px 4px}
+.nav a{padding:2px 6px}
+.nav .brand{flex-basis:100%;margin-right:0}
+.nav .brand+a{margin-left:-8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hero{padding:40px 16px 36px}
+main{padding:28px 16px 64px}
+th,td{padding:8px;font-size:14px}
+.tag{white-space:normal}
+}
+</style>
+<!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
+<body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/"><span class="lag-desktop">Bắt đầu với Claude</span><span class="lag-mobile">Bắt đầu</span></a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+
+<header class="hero">
+  <h1>Dùng AI với dữ liệu công ty: 3 cấp an toàn, tự xếp cấp bằng 3 câu hỏi</h1>
+  <p>Trước khi dán một file vào Claude hay ChatGPT, mất 30 giây để biết nó thuộc cấp nào và được làm gì với nó.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 20 phút</span><span class="pill">Token: ít</span></div>
+</header>
+
+<main>
+<div class="box note"><p><b>Đang giao việc lặp lại cho AI?</b> Bài trước <a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a> có câu lệnh mẫu. Bài này là bước nên làm trước khi dán dữ liệu thật vào các câu lệnh đó.</p></div>
+<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Tự xếp một file vào cấp 1, 2 hoặc 3 bằng 3 câu hỏi. Biết cấp nào dùng AI thoải mái, cấp nào phải che trước, cấp nào không đưa vào AI chạy trên mạng.</p></div>
+<h2>Bản ngắn</h2>
+<table>
+<tr><th>Cấp</th><th>Là gì</th><th>Làm gì với AI</th></tr>
+<tr><td>🟢 Cấp 1</td><td>Ai xem cũng được: bài đã đăng, mô tả sản phẩm công khai, dữ liệu mẫu tự bịa</td><td>Dùng thoải mái</td></tr>
+<tr><td>🟡 Cấp 2</td><td>Có tên, số điện thoại, địa chỉ, ghi chú riêng của người khác</td><td>Che trước. Công ty cho phép thì mới dùng</td></tr>
+<tr><td>🔴 Cấp 3</td><td>Bảng lương, hợp đồng mật, thứ công ty cấm đưa ra ngoài</td><td>Không dán vào AI chạy trên mạng</td></tr>
+</table>
+<h2>3 câu hỏi trước khi dán</h2>
+<ol>
+<li><b>Đăng nội dung này lên mạng công khai có sao không?</b> Không sao → cấp 1. Có sao → hỏi tiếp.</li>
+<li><b>Trong file có tên, số điện thoại, địa chỉ, thông tin riêng của ai không?</b> Có → ít nhất cấp 2.</li>
+<li><b>Nếu file này lộ ra ngoài, công ty hay khách có bị hại không?</b> Có, hoặc công ty đã cấm → cấp 3.</li>
+</ol>
+<p>Không chắc câu nào thì coi như cấp cao hơn và hỏi công ty trước.</p>
+<h2>Lỗi hay gặp</h2>
+<ul>
+<li>Nghĩ "sếp chưa cấm" là "được phép". Chưa đủ: cần sếp, IT hoặc văn bản công ty nói rõ.</li>
+<li>Xoá cột tên khách rồi dán cả file. Tên và số điện thoại vẫn hay nằm trong cột ghi chú, địa chỉ, email.</li>
+<li>Nghĩ dùng AI trên máy mình là dữ liệu ở lại trong máy. Phần AI đọc vẫn được gửi lên máy chủ của hãng.</li>
+</ul>
+<div class="box ok">
+<h3 style="margin-top:0">Không chắc dữ liệu của mình thuộc cấp nào?</h3>
+<p>Nhắn Bot Lazy AI trên Zalo, kể việc bạn muốn giao cho AI và file bạn hay mở. Bot hỏi vài câu để xếp cấp tạm và gợi ý lộ trình hợp với cấp đó. Đừng gửi dữ liệu thật cho bot, chỉ cần kể loại dữ liệu.</p>
+<a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI trên Zalo</a>
+<p class="small">Bạn vẫn tự xếp cấp được theo bài này, miễn phí.</p>
+</div>
+<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
+
+<h2>Vì sao phải xếp cấp trước</h2>
+<p>Cuối năm là lúc dân văn phòng dán nhiều thứ vào AI nhất: báo cáo tổng kết, bảng tổng hợp, email gửi đối tác. Chủ shop thì dán sổ đơn, danh sách khách để nhờ AI soạn tin chúc Tết. Phần lớn những thứ đó không sao. Nhưng có một số file, dán vào rồi thì không lấy lại được.</p>
+<p>Điều nên biết trước: khi bạn dán nội dung vào Claude, ChatGPT hay Gemini bản web hoặc bản cài trên máy, phần nội dung AI đọc được gửi lên máy chủ của hãng để xử lý. Kết nối được mã hoá, nghĩa là người ngoài khó đọc trộm trên đường truyền. Nhưng mã hoá không giữ nội dung ở lại máy bạn. Vì vậy câu hỏi đúng không phải "AI này có an toàn không", mà là "file này có được phép ra khỏi công ty không".</p>
+<p>Chúng mình dùng đúng cách xếp cấp dưới đây khi tư vấn trên Zalo: bot hỏi để xếp cấp tạm, rồi chốt cấp ở buổi đầu, trước khi nối bất kỳ tài khoản nào của khách.</p>
+
+<h2>Ba cấp, nói kỹ hơn</h2>
+<h3>🟢 Cấp 1: ai xem cũng được</h3>
+<ul>
+<li>Bài đã đăng trên trang của công ty, mô tả sản phẩm, bảng giá công khai.</li>
+<li>Tài liệu học, hướng dẫn chung, văn bản pháp luật đã công bố.</li>
+<li>Dữ liệu mẫu bạn tự bịa để tập (ví dụ "Khách A mua 3 hộp").</li>
+</ul>
+<p>Làm gì: dùng AI thoải mái. Đây là chỗ tốt nhất để tập câu lệnh. Mới làm quen thì nên tập toàn bộ bằng dữ liệu cấp 1.</p>
+
+<h3>🟡 Cấp 2: có thông tin riêng của người khác</h3>
+<ul>
+<li>Sổ đơn có tên, số điện thoại, địa chỉ khách.</li>
+<li>Email trao đổi với đối tác, biên bản họp có tên người và việc riêng.</li>
+<li>Bảng số liệu nội bộ chưa công bố nhưng công ty không cấm dùng công cụ ngoài.</li>
+</ul>
+<p>Làm gì: che phần riêng trước (cách che ở dưới). Chỉ dùng khi công ty cho phép dùng công cụ AI đó cho loại việc này.</p>
+
+<h3>🔴 Cấp 3: không được ra ngoài</h3>
+<ul>
+<li>Bảng lương, hồ sơ nhân sự, hợp đồng có điều khoản bảo mật.</li>
+<li>Dữ liệu khách mà quy định công ty hoặc hợp đồng cấm chia sẻ ra ngoài.</li>
+<li>Bất cứ thứ gì công ty đã nói rõ "không đưa vào AI".</li>
+</ul>
+<p>Làm gì: không dán vào AI chạy trên mạng, kể cả Claude hay ChatGPT, kể cả bản trả tiền. Nếu vẫn muốn AI giúp việc này, có hai cách: dùng AI với dữ liệu mẫu cùng kiểu để làm khung (công thức, mẫu báo cáo), rồi tự điền số thật ngoài AI; hoặc bàn với IT về AI chạy tại chỗ trên máy của công ty.</p>
+
+<h2>Ba câu hỏi, ví dụ cụ thể</h2>
+<div class="diagram">Câu 1: Đăng công khai được không?
+   ├── Được ─────────────────────────► CẤP 1
+   └── Không
+        │
+Câu 2: Có tên, số, thông tin riêng của ai không?
+   ├── Có ──► ít nhất CẤP 2 (che trước)
+   └── Không
+        │
+Câu 3: Lộ ra thì công ty/khách có bị hại? Công ty cấm?
+   ├── Có ───────────────────────────► CẤP 3
+   └── Không ────────────────────────► CẤP 2</div>
+<table>
+<tr><th>File</th><th>Trả lời 3 câu</th><th>Cấp</th></tr>
+<tr><td>Bài giới thiệu sản phẩm sắp đăng fanpage</td><td>Câu 1: đăng được</td><td>🟢 1</td></tr>
+<tr><td>Sổ đơn Tết có tên và số điện thoại khách</td><td>Câu 1: không. Câu 2: có. Câu 3: shop nhỏ không cấm, lộ thì khách phiền</td><td>🟡 2, che rồi mới dùng</td></tr>
+<tr><td>Bảng tổng hợp doanh số phòng, chưa công bố</td><td>Câu 1: không. Câu 2: không có tên khách. Câu 3: tuỳ quy định công ty</td><td>🟡 2 nếu công ty cho phép, 🔴 3 nếu cấm</td></tr>
+<tr><td>Bảng lương tháng 12</td><td>Câu 3: lộ ra thì có hại</td><td>🔴 3</td></tr>
+</table>
+<p>Hai trường hợp giữa bảng là chỗ hay sai nhất. Một file không có tên ai vẫn có thể là cấp 3, chỉ vì công ty đã cấm. Và một file của shop nhỏ không ai cấm vẫn là cấp 2, vì nó có thông tin riêng của khách.</p>
+
+<h2>Che dữ liệu cấp 2 thế nào cho đúng</h2>
+<p>Che trước khi dán, ngay trong Excel hay Google Sheet, không nhờ AI che giùm (nhờ AI che nghĩa là đã gửi bản chưa che lên rồi).</p>
+<ol>
+<li><b>Lưu một bản sao</b> để che. Bản gốc giữ nguyên.</li>
+<li><b>Thay tên bằng mã</b>: Nguyễn Văn A → KH01, Trần Thị B → KH02. Giữ một bảng đối chiếu riêng ở máy bạn, không dán bảng này vào AI.</li>
+<li><b>Xoá hẳn cột số điện thoại, email, địa chỉ</b> nếu việc đó không cần. Tóm tắt đơn, đếm đơn, viết mẫu tin chúc Tết đều không cần số điện thoại.</li>
+<li><b>Lọc cột ghi chú</b>. Đây là chỗ hay sót nhất: "giao cho chị Hoa, gọi số 09..." Dùng Ctrl+F tìm chữ số liền nhau, chữ "@", chữ "anh", "chị".</li>
+<li><b>Chỉ dán đúng phần cần</b>: muốn AI đếm đơn theo ngày thì dán cột ngày và cột sản phẩm, không dán cả file.</li>
+</ol>
+<p>Sau khi che, bạn có thể nhờ AI kiểm lại lần hai bằng câu lệnh dưới. Câu lệnh này chỉ dùng cho bản đã che, không thay cho bước tự che.</p>
+<pre><code>Đây là bảng tôi đã che thông tin cá nhân. Đừng phân tích nội dung vội.
+Trước hết, liệt kê mọi ô còn trông giống tên người, số điện thoại,
+email, địa chỉ nhà hoặc số tài khoản. Ghi rõ dòng và cột.
+Nếu không thấy ô nào, trả lời đúng một câu: "Không thấy thông tin cá nhân".</code></pre>
+
+<h2>Hai việc nhỏ nên làm ngay hôm nay</h2>
+<h3>1. Xem công tắc dữ liệu trong tài khoản AI cá nhân</h3>
+<p>Với tài khoản Claude cá nhân (Free, Pro, Max), vào Settings → Privacy và xem công tắc cho phép dùng cuộc trò chuyện để cải thiện model. Không muốn thì tắt. ChatGPT và Gemini cũng có mục tương tự trong phần cài đặt dữ liệu. Lưu ý: tắt công tắc này chỉ là không cho hãng dùng để huấn luyện, nội dung vẫn được gửi lên máy chủ để xử lý. Nó không biến dữ liệu cấp 3 thành cấp 2.</p>
+<h3>2. Hỏi công ty một câu, bằng chữ</h3>
+<p>Nhắn sếp hoặc IT: "Em muốn dùng [tên công cụ AI] để [việc cụ thể], dữ liệu gồm [loại dữ liệu, không gửi dữ liệu thật]. Công ty có cho phép không?" Có câu trả lời bằng chữ thì bạn yên tâm, và lần sau chỉ cần làm đúng phạm vi đó.</p>
+
+<h2>Dành cho chủ shop: mùa Tết là mùa sổ khách dày nhất</h2>
+<p>Giáp Tết, sổ đơn và danh sách khách là thứ shop dán vào AI nhiều nhất: nhờ tổng hợp đơn, nhờ soạn tin báo lịch nghỉ Tết. Hai việc này đều làm được mà không cần số điện thoại khách:</p>
+<ul>
+<li>Tổng hợp đơn: dán cột ngày, sản phẩm, số lượng. Bỏ tên và số.</li>
+<li>Soạn tin lịch nghỉ Tết: nhờ AI viết một mẫu có chỗ trống <code>[tên khách]</code>, rồi tự điền khi gửi.</li>
+</ul>
+<p>Nếu bạn dùng trợ lý AI trực Zalo, nguyên tắc cũng vậy: file kiến thức của bot chỉ có sản phẩm, giá, cách giao hàng (cấp 1). Thông tin khách để trong sổ riêng của shop, không đưa vào file kiến thức. Xem thêm bài <a href="../tro-ly-ai-truc-zalo-cho-shop/">Trợ lý AI trực Zalo cho shop nhỏ</a>.</p>
+
+<h2>Tóm lại</h2>
+<ul>
+<li>Hỏi 3 câu: đăng công khai được không, có thông tin riêng của ai không, lộ ra có hại không.</li>
+<li>Cấp 1 dùng thoải mái, cấp 2 che trước và cần công ty cho phép, cấp 3 không đưa vào AI trên mạng.</li>
+<li>Không chắc thì coi như cấp cao hơn, và hỏi công ty bằng chữ.</li>
+</ul>
+<p>Bài này không phải tư vấn pháp lý. Quy định của công ty bạn và hợp đồng bạn đã ký luôn đứng trên mọi hướng dẫn chung.</p>
+
+<p class="small">Đọc thêm: <a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng giao Claude được ngay</a> · <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> · <a href="../claude-hay-chatgpt/">Claude hay ChatGPT tốt hơn? Đo bằng việc thật</a>.</p>
+<p class="small">Bản đầu 29/12/2026.</p>
+</details>
+</main>
+<footer>linhnlm · <a href="../">Lazy AI Guide</a> · <a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></footer>
+</body>
+</html>
