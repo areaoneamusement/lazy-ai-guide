@@ -5,14 +5,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho chủ shop, quán nhỏ: 44 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<title>Quản lý công việc hằng ngày của cửa hàng với plugin Claude — Lazy AI Guide</title>
 <meta name="description" content="44 kỹ năng Claude cho chủ shop online, quán nhỏ, doanh nghiệp nhỏ: nhắc nợ, dự báo dòng tiền, nhập hàng, đăng bài, trả lời khách, tuyển người. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
-<meta property="og:title" content="Kỹ năng Claude cho chủ shop, quán nhỏ: 44 việc giao được, cài trong 15 phút">
+<meta property="og:title" content="Quản lý công việc hằng ngày của cửa hàng với plugin Claude">
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với các AI agent</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Chủ shop ơi, giao bớt việc lặp lại cho Claude</h1>
+  <h1>Quản lý công việc hằng ngày của cửa hàng</h1>
   <p>44 kỹ năng Claude viết riêng cho chủ shop, chủ quán, chủ doanh nghiệp nhỏ đang tự lo cả tiền, bán hàng, marketing lẫn tuyển người. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
   <div class="pills"><span class="pill">44 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
@@ -23,7 +23,7 @@
 <li>Bạn bán hàng online hoặc mở quán nhỏ, một mình kiêm luôn kế toán, chăm khách, đăng bài, nhập hàng.</li>
 <li>Tối nào cũng ngồi trả lời tin nhắn, nhắc khách nợ, xem hàng nào sắp hết, mà vẫn thấy sót việc.</li>
 <li>Muốn có "trợ lý" làm giúp phần giấy tờ lặt vặt nhưng chưa thuê được người.</li>
-<li>Đã nghe về Claude nhưng chưa biết dùng vào việc gì cho đúng việc của shop.</li>
+<li>Muốn thử trợ lý AI nhưng chưa biết dùng vào việc gì cho đúng việc của shop.</li>
 </ul>
 <p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình, cũng không cần nhớ tên kỹ năng nào.</p>
 </div>
@@ -141,8 +141,8 @@ claude plugin install small-business@knowledge-work-plugins</code></pre></li>
 <li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>small-business</code> là được.</li>
 </ol>
 <div class="box ok">
-<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
-<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+<h3 style="margin-top:0">Lần đầu giao việc cho AI?</h3>
+<p>Thử <a href="../bat-dau-voi-claude/">giao một việc cho trợ lý AI</a> bằng dữ liệu mẫu. Phần cài plugin và các lệnh trong bài này dành riêng cho Claude.</p>
 </div>
 
 <h2>Thử ngay việc đầu tiên</h2>
@@ -151,7 +151,7 @@ claude plugin install small-business@knowledge-work-plugins</code></pre></li>
 <li>Chọn một việc nhỏ đang làm bạn mệt: danh sách khách còn nợ, bảng thu chi tháng trước, hoặc danh sách hàng tồn.</li>
 <li><strong>Dùng số liệu mẫu hoặc đã che</strong> cho lần thử đầu: đổi tên khách thành "Khách A, Khách B", bỏ số điện thoại, địa chỉ.</li>
 <li>Tải file lên hoặc dán vào, nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
-<li>Đọc lại kết quả như đang kiểm bài của một bạn nhân viên mới. Sai chỗ nào thì nói lại chỗ đó, Claude sửa tiếp.</li>
+<li>Đối chiếu bản nháp với dữ liệu gốc. Chỉ rõ từng chỗ sai và yêu cầu trợ lý sửa lại.</li>
 </ol>
 <p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ, không cần vội.</p>
 

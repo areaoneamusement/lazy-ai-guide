@@ -5,14 +5,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho nhà thiết kế: 7 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<title>Rà giao diện và tổng hợp phản hồi người dùng với plugin Claude — Lazy AI Guide</title>
 <meta name="description" content="7 kỹ năng Claude cho designer, UX writer, researcher: góp ý thiết kế, rà chuẩn tiếp cận, viết chữ giao diện, design system, nghiên cứu người dùng, bàn giao. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
-<meta property="og:title" content="Kỹ năng Claude cho nhà thiết kế: 7 việc giao được, cài trong 15 phút">
+<meta property="og:title" content="Rà giao diện và tổng hợp phản hồi người dùng với plugin Claude">
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với các AI agent</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Designer ơi, giao bớt việc lặp lại cho Claude</h1>
+  <h1>Rà giao diện và tổng hợp phản hồi người dùng</h1>
   <p>7 kỹ năng Claude viết riêng cho designer, UX writer, UX researcher: góp ý thiết kế, rà chuẩn tiếp cận, viết chữ giao diện, tổng hợp nghiên cứu, soạn tài liệu bàn giao. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
   <div class="pills"><span class="pill">7 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
@@ -23,7 +23,7 @@
 <li>Làm thiết kế một mình, không có ai góp ý trước khi đưa sếp hay khách xem.</li>
 <li>Mỗi lần bàn giao cho lập trình là một lần ngồi ghi spacing, trạng thái, trường hợp biên đến mỏi tay.</li>
 <li>Loay hoay mãi với chữ trên một cái nút, một thông báo lỗi, một màn hình trống.</li>
-<li>Đã nghe về Claude nhưng chưa biết bắt đầu từ đâu cho đúng việc thiết kế.</li>
+<li>Muốn thử trợ lý AI nhưng chưa biết bắt đầu từ đâu cho đúng việc thiết kế.</li>
 </ul>
 <p>Nếu bạn gật đầu ít nhất một ý, đọc tiếp nhé. Bạn không cần biết lập trình, cũng không cần nối Figma mới dùng được.</p>
 </div>
@@ -81,8 +81,8 @@ claude plugin install design@knowledge-work-plugins</code></pre></li>
 <li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>design</code> là được.</li>
 </ol>
 <div class="box ok">
-<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
-<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+<h3 style="margin-top:0">Lần đầu giao việc cho AI?</h3>
+<p>Thử <a href="../bat-dau-voi-claude/">giao một việc cho trợ lý AI</a> bằng dữ liệu mẫu. Phần cài plugin và các lệnh trong bài này dành riêng cho Claude.</p>
 </div>
 
 <h2>Thử ngay việc đầu tiên</h2>
@@ -91,7 +91,7 @@ claude plugin install design@knowledge-work-plugins</code></pre></li>
 <li>Chụp một màn hình bạn đang làm dở, hoặc lấy một màn hình mẫu tự dựng nhanh.</li>
 <li><strong>Dùng thiết kế mẫu hoặc đã che</strong> cho lần thử đầu: tránh màn hình có dữ liệu khách thật hay dự án khách chưa cho công bố.</li>
 <li>Tải ảnh lên, nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
-<li>Đọc lại góp ý như đang nghe một đồng nghiệp: ý nào đúng thì giữ, ý nào chưa hợp bối cảnh thì nói lại cho Claude hiểu.</li>
+<li>Đọc lại góp ý như đang nghe một đồng nghiệp: ý nào đúng thì giữ, ý nào chưa hợp bối cảnh thì giải thích thêm cho trợ lý.</li>
 </ol>
 <p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
 

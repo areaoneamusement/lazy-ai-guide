@@ -5,14 +5,14 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kỹ năng Claude cho kỹ sư phần mềm: 10 việc giao được, cài trong 15 phút — Lazy AI Guide</title>
+<title>Rà mã nguồn và tìm nguyên nhân lỗi với plugin Claude — Lazy AI Guide</title>
 <meta name="description" content="10 kỹ năng Claude cho kỹ sư phần mềm: rà code, gỡ lỗi, ADR, thiết kế hệ thống, kiểm thử, danh mục phát hành, ứng phó sự cố, tài liệu. Hướng dẫn cài từng bước và câu nói mẫu để giao việc đầu tiên.">
-<meta property="og:title" content="Kỹ năng Claude cho kỹ sư phần mềm: 10 việc giao được, cài trong 15 phút">
+<meta property="og:title" content="Rà mã nguồn và tìm nguyên nhân lỗi với plugin Claude">
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với các AI agent</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <header class="hero">
-  <h1>Kỹ sư ơi, giao bớt việc lặp lại cho Claude</h1>
+  <h1>Rà mã nguồn và tìm nguyên nhân lỗi</h1>
   <p>10 kỹ năng Claude viết riêng cho kỹ sư phần mềm: rà code, gỡ lỗi, viết ADR, lập danh mục trước khi phát hành, ứng phó sự cố, viết tài liệu. Bài này dẫn bạn từ lúc cài đến lúc giao được việc đầu tiên, từng bước một.</p>
   <div class="pills"><span class="pill">10 kỹ năng</span><span class="pill">Cài khoảng 15 phút</span><span class="pill">Hướng dẫn miễn phí</span></div>
 </header>
@@ -84,8 +84,8 @@ claude plugin install engineering@knowledge-work-plugins</code></pre></li>
 <li>Kiểm tra: mở Claude Code, gõ <code>/plugin</code>, thẻ Installed có <code>engineering</code> là được.</li>
 </ol>
 <div class="box ok">
-<h3 style="margin-top:0">Chưa cài Claude bao giờ?</h3>
-<p>Không sao. Đọc <a href="../bat-dau-voi-claude/">Bắt đầu với Claude</a> trước, xong quay lại đây.</p>
+<h3 style="margin-top:0">Lần đầu giao việc cho AI?</h3>
+<p>Thử <a href="../bat-dau-voi-claude/">giao một việc cho trợ lý AI</a> bằng dữ liệu mẫu. Phần cài plugin và các lệnh trong bài này dành riêng cho Claude.</p>
 </div>
 
 <h2>Thử ngay việc đầu tiên</h2>
@@ -94,7 +94,7 @@ claude plugin install engineering@knowledge-work-plugins</code></pre></li>
 <li>Chọn một thứ nhỏ: một đoạn diff, một stack trace, hoặc tên bản phát hành sắp tới.</li>
 <li><strong>Dùng repo cá nhân, code mẫu hoặc đã che</strong> cho lần thử đầu. Xóa khóa truy cập, mật khẩu, chuỗi kết nối khỏi code và log trước khi dán.</li>
 <li>Dán vào, nói một việc ở lớp bạn đang mệt nhất (câu mẫu ở trên).</li>
-<li>Đọc lại kết quả như đang rà PR của một đồng đội mới: đồng ý chỗ nào, phản biện chỗ nào, rồi nói lại cho Claude sửa.</li>
+<li>Đọc lại kết quả như đang rà PR của một đồng đội mới: đồng ý chỗ nào, phản biện chỗ nào, rồi yêu cầu trợ lý sửa lại.</li>
 </ol>
 <p>Thấy kết quả dùng được thì thử tiếp kỹ năng thứ hai. Mỗi tuần thêm một việc là đủ.</p>
 

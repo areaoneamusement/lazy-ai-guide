@@ -3,7 +3,7 @@
   if (nav) {
     // Older article templates still include separate desktop and mobile labels.
     const legacyStart = nav.querySelector('a.lag-start > .lag-desktop');
-    if (legacyStart) legacyStart.parentElement.textContent = 'Bắt đầu với Claude/GPT/Gemini';
+    if (legacyStart) legacyStart.parentElement.textContent = 'Bắt đầu với các AI agent';
     const toggle = nav.querySelector('.lag-toggle');
     const close = () => {nav.classList.remove('lag-open');toggle.setAttribute('aria-expanded','false');};
     toggle.setAttribute('aria-label', 'Menu');
@@ -57,13 +57,21 @@
     const items=[...list.children];let page=1;
     const pager=document.createElement('div');pager.className='lag-pages';list.after(pager);
     const input=catalogue?document.querySelector('.lag-search input'):null;
+    // Index only visible copy, with beginner-friendly synonyms for task searches.
+    const searchable = text => fold(text).trim().replace(/\s+/g, ' ')
+      .replace(/\b(?:cac )?(?:ai agents?|agents? ai|tro ly ai)\b/g, 'ai agent');
+    const searchIndex = new Map(items.map(item => {
+      const copy = Array.from(item.childNodes, node => node.textContent).join(' ');
+      return [item, searchable(copy)];
+    }));
     const filters=catalogue?[...document.querySelectorAll('[data-filter]')]:[];
     const query=new URLSearchParams(location.search);
     page=Math.max(1,parseInt(query.get(catalogue?'page':'latest')||'1',10)||1);
     function render(update=false) {
       const group=catalogue?decodeURIComponent(location.hash.slice(1)):'';
       const valid=filters.some(a=>a.dataset.filter===group)?group:'';
-      const matches=items.filter(item=>(!valid||item.dataset.group===valid)&&(!input||fold(item.textContent).includes(fold(input.value))));
+      const term = searchable(input?.value || '');
+      const matches=items.filter(item=>(!valid||item.dataset.group===valid)&&(!term||searchIndex.get(item).includes(term)));
       const count=Math.ceil(matches.length/8);page=Math.min(page,Math.max(1,count));
       const visible=new Set(matches.slice((page-1)*8,page*8));items.forEach(item=>item.hidden=!visible.has(item));
       filters.forEach(a=>{if(a.dataset.filter===valid)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});

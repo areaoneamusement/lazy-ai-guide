@@ -5,57 +5,57 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5FQGBV5X2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q5FQGBV5X2');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bắt đầu làm việc với Claude: hướng dẫn miễn phí — Lazy AI Guide</title>
-<meta name="description" content="Hướng dẫn miễn phí cho dân văn phòng: đăng ký Claude Pro, cài Claude Code trên máy tính, cài Claude Duet, giao việc đầu tiên và giữ an toàn dữ liệu.">
+<title>Bắt đầu với các AI agent — Lazy AI Guide</title>
+<meta name="description" content="Thử biến ghi chú họp thành bảng công việc với Claude, ChatGPT hoặc Gemini. Có câu lệnh mẫu và bảng đối chiếu để tự kiểm tra.">
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-reader"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với các AI agent</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 
 <header class="hero">
-  <h1>Bắt đầu làm việc với Claude</h1>
-  <p>Đăng ký Claude Pro, cài Claude Code trên máy tính, cài Claude Duet, rồi giao việc đầu tiên.</p>
-  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: khoảng 30 phút</span><span class="pill">Token: ít</span></div>
+  <h1>Bắt đầu với các AI agent</h1>
+  <p>Thử biến ba dòng ghi chú họp thành danh sách việc cần làm. Bạn có thể dùng Claude, ChatGPT hoặc Gemini và tự kiểm tra kết quả ngay trong cuộc trò chuyện.</p>
+  <div class="pills"><span class="pill">Cấp: Dễ</span><span class="pill">Thực hành: 10 phút</span><span class="pill">Dữ liệu mẫu</span></div>
 </header>
 <main>
-<div class="box ok"><h3 style="margin-top:0">Bạn sẽ làm được</h3><p>Bạn có Claude Code trên máy tính và Claude Duet trên điện thoại. Bạn giao được việc đầu tiên, như rà file trong một thư mục.</p></div>
-<h2>Cần chuẩn bị</h2>
+<div class="box ok"><h3>AI agent là gì?</h3><p>Trợ lý AI có thể giúp bạn soạn nháp, tóm tắt và đặt câu hỏi. Khi được giao một mục tiêu, một AI agent có thể tự lên kế hoạch, thực hiện nhiều bước và dùng công cụ trong phạm vi bạn cho phép. Chẳng hạn, agent có thể đọc ghi chú, tìm việc chưa có hạn và soạn thư hỏi lại.</p><p>Bài đầu tiên chỉ cần khung trò chuyện. Bạn tự đưa ghi chú vào và duyệt từng bước. Không cần nối email, cấp quyền đọc thư mục hay cài thêm phần mềm.</p></div>
+<h2>1. Chọn một trợ lý bạn đã dùng</h2>
+<p>Mở <a href="https://claude.ai">Claude</a>, <a href="https://chatgpt.com/">ChatGPT</a> hoặc <a href="https://gemini.google.com/">Gemini</a>. Chọn một công cụ, mở cuộc trò chuyện mới rồi gửi đoạn mẫu bên dưới. Nếu dùng tài khoản công việc, hãy chọn công cụ được đơn vị cho phép.</p>
+<p>Mỗi dịch vụ có giao diện và giới hạn riêng. Khả năng đọc tệp, kết nối ứng dụng hoặc tự thực hiện tác vụ còn tùy công cụ, tài khoản và quyền truy cập.</p>
+<h2>2. Giao một việc có kết quả rõ ràng</h2>
+<p>Đây là một yêu cầu mẫu, còn gọi là prompt. Bạn có thể chép cả đoạn để thử.</p>
+<pre><code>Từ ghi chú họp giả định dưới đây, lập bảng gồm ba cột: việc cần làm, người phụ trách, hạn chót. Nếu thiếu thông tin, ghi “chưa rõ”. Không tự đoán. Cuối bảng, viết một câu hỏi để chốt phần còn thiếu.
+
+- Mai gửi bản nháp trước 16 giờ thứ Ba.
+- Nam kiểm lại số liệu trước 12 giờ thứ Tư.
+- Cần chọn người gửi báo cáo cho khách. Chưa chốt ngày gửi.</code></pre>
+<h2>3. So lại với ghi chú gốc</h2>
+<table><thead><tr><th>Việc cần làm</th><th>Người phụ trách</th><th>Hạn chót</th></tr></thead><tbody>
+<tr><td>Gửi bản nháp</td><td>Mai</td><td>Trước 16 giờ thứ Ba</td></tr>
+<tr><td>Kiểm lại số liệu</td><td>Nam</td><td>Trước 12 giờ thứ Tư</td></tr>
+<tr><td>Gửi báo cáo cho khách</td><td>Chưa rõ</td><td>Chưa rõ</td></tr>
+</tbody></table>
+<p>Điểm dễ sai là dòng cuối. Nếu trợ lý tự giao việc cho Mai hoặc Nam, hãy hỏi lại “Dòng nào trong ghi chú cho biết ai gửi báo cáo? Nếu không có, sửa lại thành chưa rõ.”</p>
+<h2>4. Dùng kết quả cho bước tiếp theo</h2>
+<pre><code>Từ bảng đã kiểm, soạn một tin nhắn dưới 50 từ hỏi cả nhóm ai sẽ gửi báo cáo và hạn gửi là khi nào. Chỉ viết bản nháp, không gửi.</code></pre>
+<p>Đọc lại tên, giờ và người nhận trước khi tự gửi. Khi muốn lặp lại việc này, lưu câu lệnh cùng một ví dụ đạt yêu cầu để dùng lần sau.</p>
+<div class="box warn"><strong>Trước khi dùng tài liệu thật</strong><p>Thử bằng dữ liệu giả trước. Không đưa mật khẩu, mã xác thực hay thông tin riêng tư vào câu lệnh. Đọc <a href="../an-toan-du-lieu-khi-dung-ai/">cách phân loại dữ liệu</a> trước khi dùng tài liệu công ty.</p></div>
+<h2>Chọn việc tiếp theo</h2>
 <ul>
-<li>Máy Windows 10 bản 1809 trở lên hoặc macOS 13 trở lên, RAM từ 4 GB.</li>
-<li>Thẻ có thanh toán quốc tế cho gói Pro (giá niêm yết 20 USD mỗi tháng).</li>
-<li>Một thư mục nhỏ để thử, chỉ có dữ liệu không nhạy cảm.</li>
-<li>Điện thoại iPhone hoặc Android để cài Duet.</li>
+<li><a href="../5-viec-van-phong-giao-claude/">5 việc văn phòng có thể giao cho trợ lý AI</a> để thử soạn email, gộp bảng hoặc viết báo cáo.</li>
+<li><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI cá nhân</a> để chọn một bước lặp lại trong công việc của bạn.</li>
 </ul>
-<h2>Các bước</h2>
-<ol>
-<li>Vào claude.ai, đăng ký rồi nâng cấp lên gói Pro.</li>
-<li>Tải ứng dụng Claude bản Windows hoặc macOS, cài như phần mềm thường.</li>
-<li>Mở Claude, đăng nhập đúng tài khoản Pro, bấm thẻ Code ở thanh bên trái.</li>
-<li>Chọn môi trường Local, bấm Open folder… và chọn thư mục thử. Để chế độ quyền là Manual.</li>
-<li>Gõ yêu cầu đầu tiên:
-<pre><code>Đọc các file trong thư mục này và liệt kê file nào có vẻ là bản mới nhất của từng báo cáo.</code></pre></li>
-<li>Tải Claude Duet trên điện thoại (máy Windows dùng bản web claude.ai/duet), đăng nhập cùng tài khoản.</li>
-<li>Kết nối email và lịch, rồi nhắn cho Duet:
-<pre><code>Mỗi sáng thứ Hai, nhắc mình các hạn chót trong tuần.</code></pre></li>
-</ol>
-<h2>Kết quả cần thấy</h2>
-<p>Claude Code trả về danh sách file trong thư mục bạn chọn. Duet nhận lời nhắc, và hỏi trước khi gửi gì thay bạn.</p>
-<h2>Lỗi hay gặp</h2>
-<ul>
-<li>Bấm Code mà hiện lời mời nâng cấp: tài khoản đang đăng nhập chưa có gói trả phí. Kiểm tra lại email.</li>
-<li>Gói Free không có Claude Code và Duet.</li>
-<li>Không thấy Duet: kiểm tra tài khoản đã ở gói trả phí chưa.</li>
-</ul>
+<p class="small">Hướng dẫn chính thức của <a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">Claude</a>, <a href="https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq">ChatGPT</a> và <a href="https://support.google.com/gemini/answer/13278668">Gemini</a>.</p>
 <div class="box ok">
 <p>Muốn đăng ký gói coaching, bạn nhắn cho mình qua <a href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Bot Lazy AI trên Zalo</a>. Khi đăng ký, bạn nhận thông tin chuyển khoản qua Zalo. Tháng coaching bắt đầu sau khi mình xác nhận đã nhận tiền.</p>
 <a class="cta" href="https://zalo.me/3343191510980752628" target="_blank" rel="noopener">Nhắn Bot Lazy AI tư vấn coaching</a>
 </div>
-<details class="box"><summary><strong>Đọc bản đầy đủ</strong></summary>
-<p>Bạn cần một gói Claude trả phí (Pro trở lên), cài ứng dụng Claude trên máy tính để có Claude Code, rồi cài Claude Duet trên điện thoại. Làm xong ba việc đó, bạn đã có một trợ lý giúp gom email, nhắc hạn, viết báo cáo lặp lại và sắp xếp file.</p>
+<details class="box"><summary><strong>Tùy chọn riêng cho Claude Code và Claude Duet</strong></summary>
+<p>Phần này lưu lại hướng dẫn cài đặt cho người đã chọn hệ công cụ Claude. Bạn có thể bỏ qua nếu chỉ muốn thử bài tập trên. Lệnh, yêu cầu về gói và cách cấp quyền dưới đây chỉ áp dụng cho công cụ được nêu. Hãy kiểm tra tài liệu của hãng trước khi đăng ký.</p>
 <p>Tài liệu đi theo đúng thứ tự bạn sẽ làm:</p>
 <ol>
 <li><a href="#phan-1">Đăng ký gói Claude có Claude Code và cài trên máy tính.</a></li>
 <li><a href="#phan-2">Cài Claude Duet để Claude theo dõi việc giúp bạn mỗi ngày.</a></li>
-<li><a href="#phan-3">Cách giao việc cho Claude để ra kết quả tốt.</a></li>
+<li><a href="#phan-3">Cách giao việc và kiểm tra kết quả.</a></li>
 <li><a href="#khi-da-quen">Khi đã quen: bảo mật, cấp dữ liệu và cách nâng cấp môi trường làm việc.</a></li>
 </ol>
 <p>Các hướng dẫn được viết cho máy Windows 11, vì đa số người đăng ký dùng máy này. Máy Mac làm gần như giống hệt, chỗ nào khác sẽ ghi rõ.</p>
@@ -127,15 +127,15 @@
 <li>Duet có thể làm việc cùng Claude Code, ví dụ mở một phiên làm việc trên máy tính, nhưng sẽ hỏi bạn trước.</li>
 </ul>
 
-<h2 id="phan-3">Phần 3. Cách làm việc với Claude</h2>
-<p>Giao việc cho Claude như giao cho một nhân viên mới giỏi nhưng chưa biết gì về công ty bạn: nói rõ mục tiêu, đưa đủ tài liệu, và xem lại kết quả trước khi dùng. Ba thói quen dưới đây giúp kết quả tốt lên rõ rệt.</p>
+<h2 id="phan-3">Phần 3. Giao việc và kiểm tra kết quả</h2>
+<p>Giao việc cho trợ lý AI như giao cho một nhân viên mới giỏi nhưng chưa biết gì về công ty bạn: nói rõ mục tiêu, đưa đủ tài liệu, và xem lại kết quả trước khi dùng. Ba thói quen dưới đây giúp kết quả tốt lên rõ rệt.</p>
 <h3>Ba thói quen nên có</h3>
 <ol>
 <li><strong>Nói kết quả bạn muốn, không chỉ nói việc.</strong> Thay vì "tóm tắt email", hãy viết "tóm tắt email tuần này thành danh sách việc cần làm, việc gấp lên đầu, mỗi việc một dòng kèm hạn".</li>
-<li><strong>Đưa đủ bối cảnh.</strong> Kéo file vào, mở đúng thư mục, hoặc dán mẫu báo cáo cũ. Claude làm theo mẫu tốt hơn nhiều so với tự đoán.</li>
-<li><strong>Sửa ngay trong cuộc trò chuyện.</strong> Nếu kết quả chưa đúng, nói chỗ sai và cách muốn sửa, Claude sẽ làm lại. Khi đã ưng một cách làm, hãy nhờ Claude ghi nhớ để lần sau khỏi dặn lại.</li>
+<li><strong>Đưa đủ bối cảnh.</strong> Kéo file vào, mở đúng thư mục, hoặc dán mẫu báo cáo cũ. Một ví dụ giúp trợ lý hiểu cấu trúc bạn muốn.</li>
+<li><strong>Sửa ngay trong cuộc trò chuyện.</strong> Nếu kết quả chưa đúng, nêu rõ chỗ sai và cách sửa. Lưu câu lệnh đã thử để dùng lại.</li>
 </ol>
-<h3>Dùng công cụ nào cho việc nào</h3>
+<h3>Ví dụ riêng khi dùng bộ công cụ Claude</h3>
 <table>
 <tr><th>Việc</th><th>Dùng</th><th>Ví dụ câu giao việc</th></tr>
 <tr><td>Email dồn, sót việc</td><td>Duet</td><td>"Mỗi sáng tóm tắt email cần mình trả lời, soạn sẵn nháp cho 3 email gấp nhất."</td></tr>
@@ -149,10 +149,10 @@
 <p>Quy tắc ngắn: việc cần theo dõi theo thời gian (email, lịch, lời nhắc) giao cho Duet. Việc làm trên file trong máy (báo cáo, Excel, sắp xếp thư mục) mở Claude Code và chọn đúng thư mục.</p>
 <h3>Giữ an toàn dữ liệu</h3>
 <ul>
-<li>Chỉ đưa vào Claude dữ liệu công việc khi công ty bạn cho phép dùng AI.</li>
+<li>Chỉ dùng dữ liệu công việc đã được phép chia sẻ với công cụ bạn chọn.</li>
 <li>Không dán mật khẩu, số thẻ hay mã OTP vào cuộc trò chuyện.</li>
 <li>Với Claude Code, để chế độ Manual cho tới khi bạn hiểu rõ Claude sẽ làm gì với file. Sao lưu thư mục quan trọng trước khi nhờ Claude đổi tên hoặc gộp file hàng loạt.</li>
-<li>Luôn đọc lại email, báo cáo do Claude soạn trước khi gửi đi.</li>
+<li>Luôn đọc lại email, báo cáo do trợ lý AI soạn trước khi gửi đi.</li>
 </ul>
 
 <h2 id="khi-da-quen">Khi đã quen: dữ liệu của bạn thuộc cấp nào?</h2>
@@ -188,7 +188,7 @@
 <p>Dữ liệu không được gửi ra ngoài thì không dùng Claude cho dữ liệu đó. Bạn cần một hệ server và AI chạy local riêng trong công ty, tức là máy chủ đủ mạnh để chạy mô hình AI tại chỗ, phần mềm chạy mô hình, và người quản trị hệ thống. Claude vẫn dùng được cho những việc không đụng tới dữ liệu này.</p>
 
 <h2 id="phan-4">Phần 4. Gói coaching theo công việc của bạn</h2>
-<p>Hướng dẫn cài đặt và setup là miễn phí. Khi đã quen làm việc với Claude, nếu muốn có người kèm thêm, gói custom theo từng công việc được đăng ký riêng, giá <strong>2.000.000 đồng cho 1 tháng</strong>, mỗi tuần <strong>2 buổi coaching online</strong> qua MS Teams hoặc Google Meet. Nội dung coaching là bảo mật, cấp dữ liệu và cách nâng cấp môi trường làm việc ở phần trên, áp vào đúng những việc bạn đang vướng. Nếu bạn nghỉ giữa chừng, học phí không được hoàn lại.</p>
+<p>Hướng dẫn cài đặt và setup là miễn phí. Khi đã quen giao việc cho trợ lý AI, nếu muốn có người kèm thêm, gói custom theo từng công việc được đăng ký riêng, giá <strong>2.000.000 đồng cho 1 tháng</strong>, mỗi tuần <strong>2 buổi coaching online</strong> qua MS Teams hoặc Google Meet. Nội dung coaching là bảo mật, cấp dữ liệu và cách nâng cấp môi trường làm việc ở phần trên, áp vào đúng những việc bạn đang vướng. Nếu bạn nghỉ giữa chừng, học phí không được hoàn lại.</p>
 <table>
 <tr><th>Nội dung</th><th>Chi tiết</th></tr>
 <tr><td>Giá</td><td>2.000.000 đồng</td></tr>
@@ -197,7 +197,7 @@
 <tr><td>Hình thức</td><td>Họp online qua MS Teams hoặc Google Meet</td></tr>
 <tr><td>Nội dung các buổi</td><td>Bảo mật, cấp dữ liệu và nâng cấp môi trường làm việc, áp vào đúng những việc bạn đang vướng</td></tr>
 </table>
-<p>Gói này hợp với bạn nếu đã quen làm việc với Claude và muốn đưa dữ liệu thật, việc thật vào một cách an toàn. Ví dụ về những việc hay vướng: báo cáo tuần vẫn phải làm tay, thư mục quá nhiều bản trùng, hoặc muốn theo dõi số liệu trong file Excel mà chưa biết giao cho Claude ra sao.</p>
+<p>Gói này hợp với bạn nếu đã quen giao việc cho trợ lý AI và muốn đưa dữ liệu thật, việc thật vào một cách an toàn. Ví dụ về những việc hay vướng: báo cáo tuần vẫn phải làm tay, thư mục quá nhiều bản trùng, hoặc muốn theo dõi số liệu trong file Excel mà chưa biết giao cho Claude ra sao.</p>
 
 
 
