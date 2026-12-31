@@ -6,7 +6,6 @@ nav.lag-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;fle
 .lag-nav .lag-start,.lag-toggle{background:#ffe600;border:2px solid #000;border-radius:4px;box-shadow:3px 3px #000}
 #lag-menu{display:flex;gap:8px;flex-wrap:wrap}
 .lag-toggle{box-shadow:none;font:inherit;padding:5px 10px;cursor:pointer}
-.lag-mobile{display:none}
 .lag-nav a:focus-visible,button:focus-visible,input:focus-visible,.lag-topics a:focus-visible{outline:3px solid #000;outline-offset:3px}
 .lag-topics{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
 .lag-topics a,.lag-all,.lag-pages button{display:inline-block;color:#000;background:#fff;border:2px solid #000;border-radius:4px;padding:8px 12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
@@ -33,7 +32,6 @@ body:has(.lag-catalogue){margin:0;background:#ff90e8;color:#000;font:16px/1.65 I
  nav.lag-nav{padding:10px 12px;gap:8px}
  .lag-nav a{padding:5px 6px}
  .lag-nav .lag-brand{font-size:15px}
- .lag-desktop{display:none}.lag-mobile{display:inline}
  #lag-menu{width:100%;gap:4px}
  .lag-nav.lag-enhanced #lag-menu{display:none}
  .lag-nav.lag-enhanced.lag-open #lag-menu{display:flex;flex-direction:column}
@@ -57,3 +55,7 @@ body:has(.lag-catalogue){margin:0;background:#ff90e8;color:#000;font:16px/1.65 I
 .lag-capdo-col li a{color:#000;font-weight:700}.lag-capdo-col li span{display:block;font-size:13px;color:#333}
 .lag-cap{display:inline-block;font-size:13px;font-weight:700;border:2px solid #000;border-radius:4px;padding:0 6px;background:#fff3b0}
 details.box>summary{cursor:pointer;font-size:17px}
+@media(max-width:520px){
+ .lag-nav .lag-start{order:1;width:100%;text-align:center;overflow-wrap:anywhere}
+ .lag-nav #lag-menu{order:2}
+}

@@ -1,6 +1,9 @@
 (() => {
   const nav = document.querySelector('.lag-nav');
   if (nav) {
+    // Older article templates still include separate desktop and mobile labels.
+    const legacyStart = nav.querySelector('a.lag-start > .lag-desktop');
+    if (legacyStart) legacyStart.parentElement.textContent = 'Bắt đầu với Claude/GPT/Gemini';
     const toggle = nav.querySelector('.lag-toggle');
     const close = () => {nav.classList.remove('lag-open');toggle.setAttribute('aria-expanded','false');};
     nav.classList.add('lag-enhanced'); toggle.hidden = false;
