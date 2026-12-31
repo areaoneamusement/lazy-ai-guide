@@ -10,26 +10,26 @@
   gtag('js', new Date());
   gtag('config', 'G-Q5FQGBV5X2');
 </script>
-<meta name="viewport" content="width=1080">
+<meta name="viewport" content="width=device-width">
 <title>BIẾN MÁY TÍNH THÀNH ĐỘI AI — Phần 1/3</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  width: 1080px;
+  width: 100%; max-width: 1080px;
   margin: 0 auto;
-  background: #FEFCF8;
+  background: #191b22;
   font-family: 'Inter', sans-serif;
-  color: #1a1a1a;
+  color: #f6f6fa;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-.container { width: 1080px; padding: 0 48px; }
+.container { width: 100%; max-width: 1080px; padding: 0 48px; }
 
 /* Title Banner */
 .title-banner {
-  background: #1a1a1a;
-  color: white;
+  background: #282932;
+  color: #f6f6fa;
   padding: 40px 48px 36px;
   text-align: center;
   position: relative;
@@ -61,8 +61,8 @@ body {
 }
 .title-banner .tagline {
   display: inline-block;
-  background: #FACC15;
-  color: #1a1a1a;
+  background: #ffea47;
+  color: #f6f6fa;
   padding: 10px 28px;
   border-radius: 8px;
   font-size: 16px;
@@ -71,7 +71,7 @@ body {
 
 /* Section styling */
 .section { padding: 32px 48px 28px; }
-.section + .section { border-top: 2px solid #E5E5E5; }
+.section + .section { border-top: 2px solid #40424f; }
 
 .section-header {
   display: flex;
@@ -81,8 +81,8 @@ body {
 }
 .section-num {
   width: 40px; height: 40px;
-  background: #1a1a1a;
-  color: white;
+  background: #282932;
+  color: #f6f6fa;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -97,7 +97,7 @@ body {
   letter-spacing: -0.5px;
 }
 .section-title span {
-  color: #666;
+  color: #c6cad7;
   font-weight: 500;
   font-size: 18px;
   display: block;
@@ -106,8 +106,8 @@ body {
 
 /* Cards */
 .card {
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 22px 24px;
   margin-bottom: 16px;
@@ -119,7 +119,7 @@ body {
 }
 .card p, .card li {
   font-size: 15px;
-  color: #444;
+  color: #c6cad7;
   line-height: 1.7;
 }
 
@@ -134,8 +134,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 12px;
   padding: 12px 20px;
   font-size: 14px;
@@ -148,7 +148,7 @@ body {
 }
 .ai-pill .price {
   font-weight: 400;
-  color: #888;
+  color: #c6cad7;
   font-size: 13px;
 }
 
@@ -161,84 +161,84 @@ body {
   margin: 16px 0;
 }
 .diagram-box {
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 22px 20px;
   text-align: center;
 }
-.diagram-box.before { border-color: #FCA5A5; background: #FFF5F5; }
-.diagram-box.after { border-color: #86EFAC; background: #F0FDF4; }
+.diagram-box.before { border-color: #41434f; background: #2c2227; }
+.diagram-box.after { border-color: #41434f; background: #192a26; }
 .diagram-label {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 16px;
-  color: #888;
+  color: #c6cad7;
 }
-.diagram-box.before .diagram-label { color: #DC2626; }
-.diagram-box.after .diagram-label { color: #16A34A; }
+.diagram-box.before .diagram-label { color: #ffa5ba; }
+.diagram-box.after .diagram-label { color: #88e6c2; }
 .diagram-arrow-center {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 28px;
-  color: #ccc;
+  color: #c6cad7;
 }
 
 .node {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 10px;
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 600;
   margin: 4px;
-  background: white;
+  background: #191b22;
 }
 .node.you {
-  background: #FACC15;
-  border-color: #1a1a1a;
+  background: #ffea47;
+  border-color: #41434f;
   font-weight: 800;
 }
 .node.captain {
-  background: #1a1a1a;
-  color: white;
-  border-color: #1a1a1a;
+  background: #282932;
+  color: #f6f6fa;
+  border-color: #41434f;
 }
 .conn-lines {
   font-size: 22px;
-  color: #999;
+  color: #c6cad7;
   margin: 8px 0;
   line-height: 1.2;
 }
 .exhaust-label {
   font-size: 12px;
-  color: #DC2626;
+  color: #ffa5ba;
   font-weight: 600;
   margin-top: 8px;
 }
 .easy-label {
   font-size: 12px;
-  color: #16A34A;
+  color: #88e6c2;
   font-weight: 600;
   margin-top: 8px;
 }
 
 /* Key message callout */
 .key-message {
-  background: #FFFBEB;
-  border: 2px solid #FACC15;
+  background: #2c2227;
+  border: 2px solid #40424f;
   border-radius: 12px;
   padding: 16px 24px;
   text-align: center;
   font-size: 17px;
   font-weight: 700;
   margin: 16px 0 0;
-  color: #92400E;
+  color: #ffa5ba;
 }
 .key-message::before {
   content: '';
@@ -253,15 +253,15 @@ body {
   margin: 16px 0;
 }
 .choice-card {
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 20px 16px;
   text-align: center;
   position: relative;
 }
 .choice-card.recommended {
-  border-color: #1a1a1a;
+  border-color: #41434f;
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 }
 .choice-card .rec-badge {
@@ -269,8 +269,8 @@ body {
   top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1a1a1a;
-  color: white;
+  background: #282932;
+  color: #f6f6fa;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 14px;
@@ -288,7 +288,7 @@ body {
   margin: 0 auto 14px;
   font-size: 24px;
   font-weight: 800;
-  color: white;
+  color: #f6f6fa;
 }
 .choice-card h4 {
   font-size: 16px;
@@ -297,7 +297,7 @@ body {
 }
 .choice-card .model-name {
   font-size: 13px;
-  color: #888;
+  color: #c6cad7;
   margin-bottom: 12px;
 }
 .choice-card .price-tag {
@@ -307,7 +307,7 @@ body {
 }
 .choice-card .price-period {
   font-size: 12px;
-  color: #888;
+  color: #c6cad7;
 }
 .choice-card .features {
   list-style: none;
@@ -316,12 +316,12 @@ body {
 }
 .choice-card .features li {
   font-size: 12px;
-  color: #555;
+  color: #c6cad7;
   padding: 2px 0;
 }
 .choice-card .features li::before {
   content: '✓ ';
-  color: #16A34A;
+  color: #88e6c2;
   font-weight: 700;
 }
 
@@ -341,19 +341,19 @@ body {
   margin-top: 1px;
 }
 .callout.info {
-  background: #EFF6FF;
-  border: 2px solid #93C5FD;
-  color: #1E40AF;
+  background: #202437;
+  border: 2px solid #40424f;
+  color: #b8caff;
 }
 .callout.tip {
-  background: #F0FDF4;
-  border: 2px solid #86EFAC;
-  color: #166534;
+  background: #192a26;
+  border: 2px solid #40424f;
+  color: #88e6c2;
 }
 .callout.warning {
-  background: #FFFBEB;
-  border: 2px solid #FCD34D;
-  color: #92400E;
+  background: #2c2227;
+  border: 2px solid #40424f;
+  color: #ffa5ba;
 }
 .callout strong {
   display: block;
@@ -363,8 +363,8 @@ body {
 
 /* Misconception block */
 .misconception {
-  background: #FFF5F5;
-  border: 2px solid #FCA5A5;
+  background: #2c2227;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 22px;
   margin: 16px 0;
@@ -376,8 +376,8 @@ body {
   margin-bottom: 16px;
 }
 .misconception .wrong .x-mark {
-  background: #DC2626;
-  color: white;
+  background: #403446;
+  color: #f6f6fa;
   width: 28px; height: 28px;
   border-radius: 50%;
   display: flex;
@@ -390,7 +390,7 @@ body {
 .misconception .wrong p {
   font-size: 16px;
   font-weight: 600;
-  color: #991B1B;
+  color: #ffa5ba;
 }
 .misconception .right {
   display: flex;
@@ -398,8 +398,8 @@ body {
   gap: 12px;
 }
 .misconception .right .check-mark {
-  background: #16A34A;
-  color: white;
+  background: #235647;
+  color: #f6f6fa;
   width: 28px; height: 28px;
   border-radius: 50%;
   display: flex;
@@ -412,13 +412,13 @@ body {
 .misconception .right p {
   font-size: 16px;
   font-weight: 600;
-  color: #166534;
+  color: #88e6c2;
 }
 
 /* Reality card */
 .reality-card {
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 22px;
   margin: 16px 0;
@@ -438,27 +438,27 @@ body {
   gap: 12px;
   padding: 7px 0;
   font-size: 14px;
-  color: #444;
-  border-bottom: 1px solid #F3F3F3;
+  color: #c6cad7;
+  border-bottom: 1px solid #40424f;
 }
 .step-list li:last-child { border-bottom: none; }
 .step-list li .step-num {
   width: 28px; height: 28px;
-  background: #F3F4F6;
+  background: #191b22;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
   font-weight: 700;
-  color: #666;
+  color: #c6cad7;
   flex-shrink: 0;
 }
 
 /* Analogy box */
 .analogy-box {
-  background: #F5F3FF;
-  border: 2px solid #C4B5FD;
+  background: #202437;
+  border: 2px solid #40424f;
   border-radius: 16px;
   padding: 22px;
   margin: 16px 0;
@@ -471,12 +471,12 @@ body {
 .analogy-box h4 {
   font-size: 16px;
   font-weight: 700;
-  color: #5B21B6;
+  color: #b8caff;
   margin-bottom: 8px;
 }
 .analogy-box p {
   font-size: 15px;
-  color: #6D28D9;
+  color: #b8caff;
   max-width: 700px;
   margin: 0 auto;
 }
@@ -489,8 +489,8 @@ body {
   gap: 0;
   margin: 20px 0;
   padding: 24px 16px;
-  background: white;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 16px;
 }
 .flow-node {
@@ -500,16 +500,16 @@ body {
   min-width: 150px;
 }
 .flow-node.app {
-  background: #EFF6FF;
-  border: 2px solid #93C5FD;
+  background: #202437;
+  border: 2px solid #40424f;
 }
 .flow-node.proxy {
-  background: #FEF3C7;
-  border: 2px solid #FCD34D;
+  background: #2c2227;
+  border: 2px solid #40424f;
 }
 .flow-node.cloud {
-  background: #F0FDF4;
-  border: 2px solid #86EFAC;
+  background: #192a26;
+  border: 2px solid #40424f;
 }
 .flow-node .flow-icon { font-size: 28px; margin-bottom: 6px; }
 .flow-node .flow-label {
@@ -519,12 +519,12 @@ body {
 }
 .flow-node .flow-sub {
   font-size: 11px;
-  color: #888;
+  color: #c6cad7;
   font-family: 'JetBrains Mono', monospace;
 }
 .flow-arrow {
   font-size: 24px;
-  color: #CBD5E1;
+  color: #c6cad7;
   padding: 0 8px;
   display: flex;
   flex-direction: column;
@@ -533,7 +533,7 @@ body {
 }
 .flow-arrow .arrow-label {
   font-size: 10px;
-  color: #999;
+  color: #c6cad7;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -543,15 +543,15 @@ body {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border: 2px solid #E5E5E5;
+  border: 2px solid #40424f;
   border-radius: 16px;
   overflow: hidden;
   margin: 20px 0;
   font-size: 14px;
 }
 .comparison-table thead th {
-  background: #1E293B;
-  color: white;
+  background: #1e293b;
+  color: #f6f6fa;
   padding: 12px 16px;
   text-align: left;
   font-weight: 700;
@@ -560,29 +560,29 @@ body {
 .comparison-table thead th:first-child {
   width: 140px;
 }
-.comparison-table thead th.bad { background: #991B1B; }
-.comparison-table thead th.good { background: #166534; }
+.comparison-table thead th.bad { background: #403446; }
+.comparison-table thead th.good { background: #235647; }
 .comparison-table tbody td {
   padding: 10px 16px;
-  border-bottom: 1px solid #F3F3F3;
+  border-bottom: 1px solid #40424f;
   vertical-align: top;
   font-size: 13px;
 }
 .comparison-table tbody tr:last-child td { border-bottom: none; }
 .comparison-table tbody td:first-child {
   font-weight: 700;
-  color: #555;
-  background: #FAFAFA;
+  color: #c6cad7;
+  background: #191b22;
 }
-.comparison-table tbody td:nth-child(2) { background: #FFF5F5; }
-.comparison-table tbody td:nth-child(3) { background: #F0FDF4; }
-.comparison-table .bad-text { color: #DC2626; }
-.comparison-table .good-text { color: #16A34A; font-weight: 600; }
+.comparison-table tbody td:nth-child(2) { background: #2c2227; }
+.comparison-table tbody td:nth-child(3) { background: #192a26; }
+.comparison-table .bad-text { color: #ffa5ba; }
+.comparison-table .good-text { color: #88e6c2; font-weight: 600; }
 
 /* Big callout at bottom */
 .big-callout {
-  background: #1a1a1a;
-  color: white;
+  background: #282932;
+  color: #f6f6fa;
   border-radius: 16px;
   padding: 24px;
   text-align: center;
@@ -595,32 +595,32 @@ body {
   color: rgba(255,255,255,0.85);
 }
 .big-callout .formula strong {
-  color: #FACC15;
+  color: #facc15;
   font-weight: 800;
 }
 .big-callout .result {
   font-size: 22px;
   font-weight: 800;
   margin-top: 12px;
-  color: #4ADE80;
+  color: #88e6c2;
 }
 
 /* Section connector arrow */
 .section-connector {
   text-align: center;
   padding: 4px 0;
-  color: #ccc;
+  color: #c6cad7;
   font-size: 24px;
 }
 
 /* Code inline */
 code {
   font-family: 'JetBrains Mono', monospace;
-  background: #F1F5F9;
+  background: #191b22;
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 13px;
-  color: #334155;
+  color: #b8caff;
 }
 
 /* Problem list */
@@ -634,14 +634,14 @@ code {
   gap: 10px;
   padding: 5px 0;
   font-size: 14px;
-  color: #444;
+  color: #c6cad7;
 }
 .problem-list li .emoji { flex-shrink: 0; }
 
 /* Nav Bar */
 .top-nav {
-  background: #fff;
-  border-bottom: 2px solid #E5E5E5;
+  background: #191b22;
+  border-bottom: 2px solid #40424f;
   padding: 14px 48px;
   max-width: 1080px;
   margin: 0 auto;
@@ -653,18 +653,18 @@ code {
 }
 .top-nav a {
   text-decoration: none;
-  color: #666;
+  color: #c6cad7;
   padding: 6px 14px;
   border-radius: 8px;
   transition: background 0.15s, color 0.15s;
 }
-.top-nav a:hover { background: #F3F4F6; color: #1a1a1a; }
+.top-nav a:hover { background: #191b22; color: #f6f6fa; }
 .top-nav a.active {
-  background: #4F46E5;
-  color: #fff;
+  background: #403446;
+  color: #f6f6fa;
   font-weight: 700;
 }
-.top-nav .sep { color: #ddd; font-weight: 300; }
+.top-nav .sep { color: #c6cad7; font-weight: 300; }
 
 /* Bottom Nav */
 .bottom-nav {
@@ -688,25 +688,25 @@ code {
 }
 .bottom-nav a:hover { transform: translateY(-2px); }
 .bottom-nav .btn-next {
-  background: #4F46E5;
-  color: #fff;
+  background: #403446;
+  color: #f6f6fa;
 }
 .bottom-nav .btn-prev {
-  background: #F3F4F6;
-  color: #1a1a1a;
+  background: #191b22;
+  color: #f6f6fa;
 }
 
 /* Footer */
 .footer {
   text-align: center;
   padding: 20px 48px;
-  border-top: 2px solid #E5E5E5;
-  color: #aaa;
+  border-top: 2px solid #40424f;
+  color: #c6cad7;
   font-size: 13px;
 }
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-guide"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 <div class="top-nav">
   <a href="../">← Trang chủ</a>
@@ -736,12 +736,12 @@ code {
     <div class="card">
       <h3>Bạn chắc đang dùng ít nhất 1 trong các AI này:</h3>
       <div class="ai-pills">
-        <div class="ai-pill"><div class="dot" style="background:#10A37F"></div>ChatGPT <span class="price">$20/tháng Plus</span></div>
-        <div class="ai-pill"><div class="dot" style="background:#D97706"></div>Claude <span class="price">$20–200/tháng Pro/Max</span></div>
-        <div class="ai-pill"><div class="dot" style="background:#4285F4"></div>Gemini <span class="price">Miễn phí / Advanced</span></div>
-        <div class="ai-pill"><div class="dot" style="background:#1DA1F2"></div>Grok <span class="price">Premium+</span></div>
-        <div class="ai-pill"><div class="dot" style="background:#4D6BFF"></div>DeepSeek <span class="price">Miễn phí / rẻ</span></div>
-        <div class="ai-pill"><div class="dot" style="background:#FF6B35"></div>Llama / Qwen <span class="price">Miễn phí (open-source)</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #235647"></div>ChatGPT <span class="price">$20/tháng Plus</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #235647"></div>Claude <span class="price">$20–200/tháng Pro/Max</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #403446"></div>Gemini <span class="price">Miễn phí / Advanced</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #403446"></div>Grok <span class="price">Premium+</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #403446"></div>DeepSeek <span class="price">Miễn phí / rẻ</span></div>
+        <div class="ai-pill"><div class="dot" style="background: #235647"></div>Llama / Qwen <span class="price">Miễn phí (open-source)</span></div>
       </div>
     </div>
 
@@ -753,7 +753,7 @@ code {
         <li><span class="emoji">🔍</span> <strong>Gemini</strong> — search giỏi, xử lý dữ liệu Google, miễn phí</li>
         <li><span class="emoji">⚡</span> <strong>Grok</strong> — realtime X/Twitter, nhanh, ít kiểm duyệt</li>
       </ul>
-      <p style="font-size:15px; color:#DC2626; font-weight:600; margin-top:12px;">→ Nhưng BẠN phải tự copy-paste giữa các tab, rất mệt</p>
+      <p style="font-size:15px; color: #ffa5ba; font-weight:600; margin-top:12px;">→ Nhưng BẠN phải tự copy-paste giữa các tab, rất mệt</p>
     </div>
 
     <!-- Before / After Diagram -->
@@ -809,7 +809,7 @@ code {
       <!-- Claude Opus -->
       <div class="choice-card recommended">
         <div class="rec-badge">⭐ Khuyên dùng</div>
-        <div class="ai-icon" style="background:#D97706;">C</div>
+        <div class="ai-icon" style="background: #235647;">C</div>
         <h4>Claude Opus</h4>
         <div class="model-name">claude-opus-4</div>
         <div class="price-tag">$100</div>
@@ -823,7 +823,7 @@ code {
       </div>
       <!-- GPT-4o -->
       <div class="choice-card">
-        <div class="ai-icon" style="background:#10A37F;">G</div>
+        <div class="ai-icon" style="background: #235647;">G</div>
         <h4>GPT-4o / GPT-5</h4>
         <div class="model-name">gpt-4o / gpt-5</div>
         <div class="price-tag">$20</div>
@@ -837,7 +837,7 @@ code {
       </div>
       <!-- Gemini -->
       <div class="choice-card">
-        <div class="ai-icon" style="background:#4285F4;">G</div>
+        <div class="ai-icon" style="background: #403446;">G</div>
         <h4>Gemini Pro</h4>
         <div class="model-name">gemini-2.5-pro</div>
         <div class="price-tag">Free</div>
@@ -875,14 +875,14 @@ code {
         <div class="x-mark">✕</div>
         <div>
           <p>Hiểu lầm phổ biến: "Dùng API = tốn tiền theo token, đắt lắm!"</p>
-          <p style="font-weight:400; font-size:14px; color:#666; margin-top:6px;">→ Đúng nếu bạn mua API key riêng. Nhưng chúng ta KHÔNG làm vậy.</p>
+          <p style="font-weight:400; font-size:14px; color: #c6cad7; margin-top:6px;">→ Đúng nếu bạn mua API key riêng. Nhưng chúng ta KHÔNG làm vậy.</p>
         </div>
       </div>
       <div class="right">
         <div class="check-mark">✓</div>
         <div>
           <p>Cách của chúng ta: Dùng CLIProxyAPI — KHÔNG tốn thêm đồng nào!</p>
-          <p style="font-weight:400; font-size:14px; color:#666; margin-top:6px;">→ Tận dụng subscription bạn đang trả ($20–200/tháng) để tạo API miễn phí.</p>
+          <p style="font-weight:400; font-size:14px; color: #c6cad7; margin-top:6px;">→ Tận dụng subscription bạn đang trả ($20–200/tháng) để tạo API miễn phí.</p>
         </div>
       </div>
     </div>
@@ -928,19 +928,19 @@ code {
         <span>→→→</span>
         <span class="arrow-label">Yêu cầu</span>
       </div>
-      <div class="flow-node proxy" style="min-width: 200px; background: #1a1a1a; border-color: #1a1a1a; color: white;">
+      <div class="flow-node proxy" style="min-width: 200px; background: #282932; border-color: #41434f; color: #f6f6fa;">
         <div class="flow-icon">⚙️</div>
-        <div class="flow-label" style="color: #FACC15;">Hermes Agent</div>
+        <div class="flow-label" style="color: #facc15;">Hermes Agent</div>
         <div style="font-size:11px; color: rgba(255,255,255,0.7); margin-top:4px;">Bộ não điều phối đội AI<br>Cấu hình & quản lý tất cả Agent</div>
       </div>
       <div class="flow-arrow">
         <span>→→→</span>
         <span class="arrow-label">Gọi AI qua</span>
       </div>
-      <div class="flow-node" style="min-width: 160px; background: #FEF3C7; border: 2px solid #FCD34D;">
+      <div class="flow-node" style="min-width: 160px; background: #2c2227; border: 2px solid #40424f;">
         <div class="flow-icon">🔄</div>
         <div class="flow-label">CLIProxyAPI</div>
-        <div style="font-size:11px; color:#92400E; margin-top:4px; font-weight:600;">Chạy trên máy bạn<br>Biến subscription → API</div>
+        <div style="font-size:11px; color: #ffa5ba; margin-top:4px; font-weight:600;">Chạy trên máy bạn<br>Biến subscription → API</div>
       </div>
       <div class="flow-arrow">
         <span>→→→</span>
@@ -949,7 +949,7 @@ code {
       <div class="flow-node cloud">
         <div class="flow-icon">☁️</div>
         <div class="flow-label">Claude / GPT / Gemini</div>
-        <div style="font-size:11px; color:#166534; margin-top:4px; font-weight:600;">KHÔNG tốn thêm tiền</div>
+        <div style="font-size:11px; color: #88e6c2; margin-top:4px; font-weight:600;">KHÔNG tốn thêm tiền</div>
       </div>
     </div>
 
@@ -964,20 +964,20 @@ code {
     </div>
 
     <!-- Flexibility explanation -->
-    <div class="card" style="border-color: #93C5FD; background: #F0F7FF;">
+    <div class="card" style="border-color: #41434f; background: #202437;">
       <h3>Linh hoạt theo túi tiền</h3>
-      <p style="font-size: 15px; color: #444; margin-bottom: 14px;">CLIProxy không giới hạn cách bạn dùng. Tuỳ ngân sách, chọn 1 trong các cách sau:</p>
+      <p style="font-size: 15px; color: #c6cad7; margin-bottom: 14px;">CLIProxy không giới hạn cách bạn dùng. Tuỳ ngân sách, chọn 1 trong các cách sau:</p>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div style="background: white; border: 2px solid #E5E5E5; border-radius: 12px; padding: 16px;">
+        <div style="background: #191b22; border: 2px solid #40424f; border-radius: 12px; padding: 16px;">
           <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">Tiết kiệm nhất</div>
-          <p style="font-size: 13px; color: #555;">Chỉ 1 subscription (VD: Claude Max $100/tháng) → dùng <strong>nhiều model</strong> của cùng 1 AI cho các bot khác nhau (Opus điều phối, Sonnet viết bài, Haiku làm việc nhẹ)</p>
+          <p style="font-size: 13px; color: #c6cad7;">Chỉ 1 subscription (VD: Claude Max $100/tháng) → dùng <strong>nhiều model</strong> của cùng 1 AI cho các bot khác nhau (Opus điều phối, Sonnet viết bài, Haiku làm việc nhẹ)</p>
         </div>
-        <div style="background: white; border: 2px solid #E5E5E5; border-radius: 12px; padding: 16px;">
+        <div style="background: #191b22; border: 2px solid #40424f; border-radius: 12px; padding: 16px;">
           <div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">Đa dạng nhất</div>
-          <p style="font-size: 13px; color: #555;">2-4 subscription khác nhau (VD: Claude + ChatGPT + Gemini free) → mỗi AI làm việc nó giỏi nhất. CLIProxy gộp tất cả vào 1 chỗ.</p>
+          <p style="font-size: 13px; color: #c6cad7;">2-4 subscription khác nhau (VD: Claude + ChatGPT + Gemini free) → mỗi AI làm việc nó giỏi nhất. CLIProxy gộp tất cả vào 1 chỗ.</p>
         </div>
       </div>
-      <div style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: #92400E;">
+      <div style="background: #2c2227; border: 1.5px solid #FCD34D; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: #ffa5ba;">
         💡 <strong>Nguyên tắc:</strong> Kinh tế đến đâu thì dùng kiểu đấy. Có $20/tháng? Dùng 1 sub. Có $200/tháng? Dùng 3-4 sub cho đa dạng hơn. Model miễn phí (DeepSeek, Gemini) cũng dùng được.
       </div>
     </div>

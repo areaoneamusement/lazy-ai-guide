@@ -1,0 +1,1701 @@
+/*
+ * lazy-hub.css — Hub design system for index.html, bai-viet/index.html, video/index.html
+ * Visual standard: thiet-ke-ai-ca-nhan (charcoal #101116, card #191b22, yellow #ffea47, pink #ffa5e8)
+ * + Trigger.dev atmospheric workflow hero & crisp dark cards.
+ * Intentionally scoped so shared .lag-nav in dieu-huong.css remains untouched for Codex integration.
+ */
+
+:root {
+  --lh-bg: #101116;
+  --lh-surface: #15161d;
+  --lh-card: #191b22;
+  --lh-card-hover: #21232d;
+  --lh-line: #343640;
+  --lh-line-soft: #262832;
+  --lh-line-strong: #494b59;
+  --lh-ink: #f6f6fa;
+  --lh-soft: #b9bdc9;
+  --lh-dim: #8d91a2;
+  --lh-y: #ffea47;
+  --lh-y-ink: #161614;
+  --lh-y-soft: rgba(255, 234, 71, 0.12);
+  --lh-y-border: rgba(255, 234, 71, 0.36);
+  --lh-pink: #ffa5e8;
+  --lh-pink-soft: rgba(255, 165, 232, 0.12);
+  --lh-pink-border: rgba(255, 165, 232, 0.32);
+  --lh-violet: #9791ff;
+  --lh-mint: #6ee7b7;
+  --lh-mint-soft: rgba(110, 231, 183, 0.12);
+  --lh-mint-border: rgba(110, 231, 183, 0.32);
+  --lh-radius: 14px;
+  --lh-radius-sm: 10px;
+  --lh-max: 1180px;
+  --lh-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--lh-bg);
+}
+
+html body.lazy-hub-page {
+  margin: 0;
+  background: var(--lh-bg);
+  color: var(--lh-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  color-scheme: dark;
+}
+
+.lazy-hub-page main,
+.lazy-hub-page main *,
+.lazy-hub-page header.lh-hero,
+.lazy-hub-page header.lh-hero *,
+.lazy-hub-page footer.lh-footer,
+.lazy-hub-page footer.lh-footer * {
+  box-sizing: border-box;
+}
+
+.lazy-hub-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.lazy-hub-page main, .lazy-hub-page header.lh-hero, .lazy-hub-page footer.lh-footer) a {
+  color: var(--lh-ink);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.lazy-hub-page main a:focus-visible,
+.lazy-hub-page header.lh-hero a:focus-visible,
+.lazy-hub-page footer.lh-footer a:focus-visible,
+.lazy-hub-page main button:focus-visible,
+.lazy-hub-page main input:focus-visible {
+  outline: 3px solid var(--lh-pink);
+  outline-offset: 3px;
+}
+
+.lh-wrap,
+.lazy-hub-page .container {
+  width: min(var(--lh-max), 92%);
+  max-width: var(--lh-max);
+  margin: 0 auto;
+}
+
+.lh-section {
+  padding: 68px 0;
+  border-top: 1px solid var(--lh-line-soft);
+  scroll-margin-top: 76px;
+}
+
+.lh-section--first {
+  border-top: 0;
+}
+
+.lazy-hub-page h1,
+.lazy-hub-page h2,
+.lazy-hub-page h3 {
+  margin: 0;
+  color: var(--lh-ink);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lazy-hub-page h1 {
+  font-size: clamp(38px, 4.6vw, 66px);
+  font-weight: 760;
+  line-height: 1.07;
+}
+
+.lazy-hub-page h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 740;
+}
+
+.lazy-hub-page h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.lazy-hub-page main p,
+.lazy-hub-page header.lh-hero p {
+  margin: 0;
+  color: var(--lh-soft);
+  text-wrap: pretty;
+}
+
+/* ── PILL BADGES & EYEBROWS ── */
+.lh-pill,
+.lazy-hub-page .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #f9ecff;
+  background: #24222c;
+  border: 1px solid #494350;
+  border-radius: 999px;
+  box-shadow: none;
+  padding: 5px 14px;
+  margin: 0 0 18px;
+}
+
+.lh-pill::before,
+.lazy-hub-page .section-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lh-pink);
+  flex-shrink: 0;
+}
+
+.lh-pill--yellow::before {
+  background: var(--lh-y);
+}
+
+.lazy-hub-page .nhan {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lh-y);
+  background: var(--lh-y-soft);
+  border: 1px solid var(--lh-y-border);
+  border-radius: 999px;
+  line-height: 1.35;
+}
+
+/* ── BUTTONS ── */
+.lazy-hub-page .lh-btn,
+.lazy-hub-page a.lh-btn,
+.lazy-hub-page .btn,
+.lazy-hub-page a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--lh-radius-sm);
+  border: 1px solid var(--lh-y);
+  background: var(--lh-y);
+  color: var(--lh-y-ink);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+
+.lazy-hub-page .lh-btn:hover,
+.lazy-hub-page a.lh-btn:hover,
+.lazy-hub-page .btn:hover,
+.lazy-hub-page a.btn:hover {
+  background: #fff070;
+  border-color: #fff070;
+  color: var(--lh-y-ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.lazy-hub-page .lh-btn:active,
+.lazy-hub-page .btn:active {
+  transform: translateY(0);
+}
+
+.lazy-hub-page .lh-btn--ghost,
+.lazy-hub-page a.lh-btn--ghost,
+.lazy-hub-page .btn.phu,
+.lazy-hub-page a.btn.phu {
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line-strong);
+  color: var(--lh-ink);
+}
+
+.lazy-hub-page .lh-btn--ghost:hover,
+.lazy-hub-page a.lh-btn--ghost:hover,
+.lazy-hub-page .btn.phu:hover,
+.lazy-hub-page a.btn.phu:hover {
+  background: #252734;
+  border-color: var(--lh-y);
+  color: var(--lh-ink);
+}
+
+.lazy-hub-page .lh-btn--subtle,
+.lazy-hub-page a.lh-btn--subtle {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--lh-line);
+  color: var(--lh-ink);
+  padding: 9px 15px;
+  font-size: 14.5px;
+}
+
+.lazy-hub-page .lh-btn--subtle:hover,
+.lazy-hub-page a.lh-btn--subtle:hover {
+  background: #242632;
+  border-color: var(--lh-y);
+  color: var(--lh-y);
+}
+
+/* ── TRIGGER.DEV-INSPIRED ATMOSPHERIC HERO ── */
+.lh-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 86px 0 56px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--lh-line-soft);
+}
+
+.lh-hero--compact {
+  padding: 58px 0 42px;
+}
+
+.lh-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 85% at 45% 0%, rgba(72, 61, 110, 0.34), transparent 72%),
+    radial-gradient(ellipse 46% 55% at 80% 10%, rgba(255, 234, 71, 0.06), transparent 70%);
+}
+
+.lh-hero-art::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1600px;
+  height: 540px;
+  background: url('./lazy-hub-workflow.svg') center top / 1600px 540px no-repeat;
+  opacity: 0.48;
+  -webkit-mask-image: linear-gradient(to bottom, #000 8%, rgba(0, 0, 0, 0.58) 54%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 8%, rgba(0, 0, 0, 0.58) 54%, transparent 94%);
+}
+
+.lh-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 56% 58% at 50% 42%, rgba(16, 17, 22, 0.72), transparent 82%);
+}
+
+.lh-hero-center {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.lh-hero-center h1 {
+  margin: 0 auto 18px;
+}
+
+.lh-hero-lead {
+  font-size: clamp(17px, 1.8vw, 19.5px);
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--lh-soft);
+}
+
+.lh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* 3-pillar spotlight rail at the base of the Hero */
+.lh-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.lh-pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  background: rgba(25, 27, 34, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--lh-line);
+  border-radius: var(--lh-radius);
+  text-align: left;
+}
+
+.lh-pillar:hover {
+  background: var(--lh-card-hover);
+  border-color: var(--lh-y);
+  transform: translateY(-2px);
+}
+
+.lh-pillar--accent {
+  background: linear-gradient(145deg, rgba(44, 41, 28, 0.92), rgba(25, 27, 34, 0.92));
+  border-color: var(--lh-y-border);
+}
+
+.lh-pillar--accent:hover {
+  border-color: var(--lh-y);
+}
+
+.lh-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  color: var(--lh-dim);
+}
+
+.lh-pillar-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lh-y);
+  font-weight: 600;
+}
+
+.lh-pillar--pink .lh-pillar-tag {
+  color: var(--lh-pink);
+}
+
+.lh-pillar--mint .lh-pillar-tag {
+  color: var(--lh-mint);
+}
+
+.lh-pillar strong {
+  font-size: 18px;
+  font-weight: 720;
+  color: var(--lh-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lh-pillar span.lh-pillar-desc {
+  font-size: 14.5px;
+  color: var(--lh-soft);
+  line-height: 1.48;
+}
+
+.lh-pillar-go {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--lh-y);
+}
+
+/* ── SECTION HEADERS ── */
+.lh-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.lh-head-copy {
+  max-width: 700px;
+}
+
+.lh-head-copy p.section-desc,
+.lh-section-desc {
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--lh-soft);
+  max-width: 660px;
+}
+
+/* ── HỌC THEO CẤP ĐỘ (LAG:CAPDO) ── */
+.lazy-hub-page .lag-capdo {
+  margin: 0;
+}
+
+.lazy-hub-page .lag-capdo > h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 740;
+  margin: 0 0 10px;
+  color: var(--lh-ink);
+}
+
+.lazy-hub-page .lag-capdo > p {
+  color: var(--lh-soft);
+  max-width: 680px;
+  margin: 0 0 24px;
+  font-size: 16.5px;
+}
+
+.lazy-hub-page .lag-capdo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 0;
+}
+
+.lazy-hub-page .lag-capdo-col {
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-top: 2px solid var(--lh-line-strong);
+  border-radius: var(--lh-radius);
+  box-shadow: none;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lazy-hub-page .lag-capdo-col.cap-de {
+  border-top-color: var(--lh-mint);
+}
+
+.lazy-hub-page .lag-capdo-col.cap-vua {
+  border-top-color: var(--lh-y);
+}
+
+.lazy-hub-page .lag-capdo-col.cap-kho {
+  border-top-color: var(--lh-pink);
+}
+
+.lazy-hub-page .lag-capdo-col h3 {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 14px;
+  font-family: var(--lh-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 0 0 10px;
+  border: 1px solid var(--lh-line);
+}
+
+.lazy-hub-page .cap-de h3 {
+  background: var(--lh-mint-soft);
+  border-color: var(--lh-mint-border);
+  color: var(--lh-mint);
+}
+
+.lazy-hub-page .cap-vua h3 {
+  background: var(--lh-y-soft);
+  border-color: var(--lh-y-border);
+  color: var(--lh-y);
+}
+
+.lazy-hub-page .cap-kho h3 {
+  background: var(--lh-pink-soft);
+  border-color: var(--lh-pink-border);
+  color: var(--lh-pink);
+}
+
+.lazy-hub-page .lag-capdo-mo {
+  font-size: 14.5px;
+  color: var(--lh-soft);
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lh-line-soft);
+}
+
+.lazy-hub-page .lag-capdo-col ol {
+  list-style: none;
+  counter-reset: capdo-item;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lazy-hub-page .lag-capdo-col li {
+  counter-increment: capdo-item;
+  position: relative;
+  margin: 0;
+  padding: 9px 10px 9px 34px;
+  border-radius: 9px;
+  background: rgba(16, 17, 22, 0.55);
+  border: 1px solid transparent;
+  font-size: 14.5px;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lazy-hub-page .lag-capdo-col li::before {
+  content: counter(capdo-item, decimal-leading-zero);
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  font-family: var(--lh-mono);
+  font-size: 11.5px;
+  color: var(--lh-dim);
+}
+
+.lazy-hub-page .lag-capdo-col li:hover {
+  background: #20222c;
+  border-color: var(--lh-line-strong);
+}
+
+.lazy-hub-page .lag-capdo-col li a {
+  display: block;
+  color: var(--lh-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lazy-hub-page .lag-capdo-col li a:hover {
+  color: var(--lh-y);
+}
+
+.lazy-hub-page .lag-capdo-col li span {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--lh-mono);
+  font-size: 12px;
+  color: var(--lh-dim);
+}
+
+/* ── TOPIC CHIPS (LAG:TOPICS) & LAG:ALL ── */
+.lh-topics-bar {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--lh-line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.lh-topics-label {
+  font-family: var(--lh-mono);
+  font-size: 13px;
+  color: var(--lh-dim);
+}
+
+.lazy-hub-page .lag-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+}
+
+.lazy-hub-page .lag-home-topics {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lazy-hub-page .lag-topics a,
+.lazy-hub-page .lag-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lh-ink);
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.lazy-hub-page .lag-topics a:hover,
+.lazy-hub-page .lag-all:hover {
+  background: #252734;
+  border-color: var(--lh-y);
+  color: var(--lh-y);
+}
+
+.lazy-hub-page .lag-topics a[aria-current] {
+  background: var(--lh-y);
+  border-color: var(--lh-y);
+  color: var(--lh-y-ink);
+}
+
+.lazy-hub-page .lag-topics a[aria-current]:hover {
+  color: var(--lh-y-ink);
+}
+
+/* ── GHIM: QUY TRÌNH 5 BƯỚC (CONNECTED WORKFLOW RAIL LIKE thiet-ke-ai-ca-nhan) ── */
+.lazy-hub-page .ghim .the {
+  background: linear-gradient(145deg, #1b1d26, #14151c);
+  border: 1px solid var(--lh-line-strong);
+  border-radius: 18px;
+  box-shadow: none;
+  padding: 36px;
+}
+
+.lh-ghim-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.lh-ghim-copy {
+  max-width: 720px;
+}
+
+.lazy-hub-page .ghim h2 {
+  margin: 14px 0 12px;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.lazy-hub-page .ghim .dan {
+  font-size: 16.5px;
+  max-width: 720px;
+  color: var(--lh-soft);
+  margin: 0;
+}
+
+.lazy-hub-page .quy-trinh {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+.lazy-hub-page .quy-trinh li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-line);
+  border-radius: 12px;
+  padding: 18px 16px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lazy-hub-page .quy-trinh li:hover {
+  border-color: var(--lh-y);
+  background: #171922;
+}
+
+.lazy-hub-page .quy-trinh li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  right: -13px;
+  width: 13px;
+  height: 1px;
+  background: #61636f;
+}
+
+.lazy-hub-page .quy-trinh b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 720;
+  color: var(--lh-ink);
+  margin: 0;
+}
+
+.lazy-hub-page .quy-trinh .so {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 7px;
+  background: var(--lh-y-soft);
+  border: 1px solid var(--lh-y-border);
+  color: var(--lh-y);
+  flex-shrink: 0;
+}
+
+.lazy-hub-page .quy-trinh li:nth-child(even) .so {
+  background: var(--lh-pink-soft);
+  border-color: var(--lh-pink-border);
+  color: var(--lh-pink);
+}
+
+.lazy-hub-page .quy-trinh span.mo {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--lh-soft);
+}
+
+/* ── TƯ VẤN SPOTLIGHT ── */
+.lh-consult-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid var(--lh-y-border);
+  background:
+    radial-gradient(ellipse 60% 90% at 95% 0%, rgba(255, 234, 71, 0.08), transparent 65%),
+    linear-gradient(135deg, #21212b, #15161d);
+}
+
+.lh-consult-copy h2 {
+  margin-bottom: 14px;
+}
+
+.lh-consult-copy p {
+  font-size: 16.5px;
+  margin-bottom: 24px;
+}
+
+.lh-consult-flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.lh-consult-step {
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-line);
+}
+
+.lh-consult-step--after {
+  background: #27251a;
+  border-color: var(--lh-y-border);
+}
+
+.lh-consult-step--review {
+  border-color: var(--lh-pink-border);
+}
+
+.lh-consult-step strong {
+  display: block;
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--lh-soft);
+}
+
+.lh-consult-step--after strong {
+  color: var(--lh-y);
+}
+
+.lh-consult-step--review strong {
+  color: var(--lh-pink);
+}
+
+.lh-consult-step span {
+  display: block;
+  font-size: 14.5px;
+  color: var(--lh-ink);
+  line-height: 1.45;
+}
+
+/* ── TỔNG HỢP MỚI NHẤT ── */
+.lazy-hub-page .tong-hop .the {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.lh-latest-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.lh-latest-main {
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.lazy-hub-page .tong-hop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.lazy-hub-page .tong-hop h3 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  margin-bottom: 10px;
+}
+
+.lh-latest-intro {
+  font-size: 15px;
+  color: var(--lh-soft);
+  margin-bottom: 18px !important;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 14px 16px 14px 86px;
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-line-soft);
+  border-radius: 11px;
+  font-size: 15px;
+  line-height: 1.54;
+  color: var(--lh-soft);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li:hover {
+  border-color: var(--lh-line-strong);
+  background: #151720;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li .nhan {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  min-width: 58px;
+  justify-content: center;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li a {
+  color: var(--lh-ink);
+  font-weight: 680;
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li a:hover {
+  color: var(--lh-y);
+}
+
+.lazy-hub-page .tong-hop ul.lag-list li strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Digest sidebar (tom-tat) */
+.lazy-hub-page .tong-hop .tom-tat {
+  background: var(--lh-surface);
+  border: 1px solid var(--lh-line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0;
+}
+
+.lh-digest-title {
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lh-y);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lh-digest-title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lh-y);
+}
+
+.lazy-hub-page .tong-hop .tom-tat p {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--lh-soft);
+  padding: 12px 0;
+  border-top: 1px solid var(--lh-line-soft);
+  margin: 0;
+}
+
+.lazy-hub-page .tong-hop .tom-tat p:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lazy-hub-page .tong-hop .tom-tat strong {
+  color: var(--lh-ink);
+  font-weight: 680;
+}
+
+.lazy-hub-page .tong-hop .tom-tat a {
+  color: var(--lh-y);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lazy-hub-page .tong-hop .tom-tat a:hover {
+  color: #fff38a;
+}
+
+/* ── PAGINATION (generated by dieu-huong.js) ── */
+.lazy-hub-page .lag-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 0;
+}
+
+.lazy-hub-page .lag-page-status {
+  font-family: var(--lh-mono);
+  font-size: 13px;
+  color: var(--lh-dim);
+  margin-right: 6px;
+}
+
+.lazy-hub-page .lag-pages button {
+  color: var(--lh-ink);
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-line);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.lazy-hub-page .lag-pages button:hover:not(:disabled) {
+  border-color: var(--lh-y);
+  background: #222430;
+}
+
+.lazy-hub-page .lag-pages button[aria-current] {
+  background: var(--lh-y);
+  border-color: var(--lh-y);
+  color: var(--lh-y-ink);
+}
+
+.lazy-hub-page .lag-pages button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── GUIDES BENTO GRID ── */
+.lazy-hub-page .guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lazy-hub-page .guide-card {
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: var(--lh-radius);
+  box-shadow: none;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.lazy-hub-page .guide-card:hover {
+  border-color: var(--lh-y);
+  background: var(--lh-card-hover);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.lazy-hub-page .guide-card .nhan {
+  margin-bottom: 4px;
+  width: fit-content;
+}
+
+.lazy-hub-page .guide-card h3 {
+  font-size: 18.5px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.lazy-hub-page .guide-card p {
+  font-size: 14.8px;
+  line-height: 1.55;
+  color: var(--lh-soft);
+  flex: 1;
+}
+
+.lazy-hub-page .guide-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0 8px;
+}
+
+.lazy-hub-page .guide-tags span {
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--lh-line-soft);
+  border-radius: 6px;
+  font-family: var(--lh-mono);
+  font-size: 12px;
+  color: var(--lh-dim);
+}
+
+.lazy-hub-page .guide-card .btn {
+  width: fit-content;
+  padding: 9px 15px;
+  font-size: 14px;
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-line-strong);
+  color: var(--lh-ink);
+}
+
+.lazy-hub-page .guide-card:hover .btn {
+  background: var(--lh-y);
+  border-color: var(--lh-y);
+  color: var(--lh-y-ink);
+}
+
+/* ── CHÚNG MÌNH (BOT ROSTER) ── */
+.lazy-hub-page .doi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lazy-hub-page .nhan-vat {
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: var(--lh-radius);
+  box-shadow: none;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lazy-hub-page .nhan-vat:hover {
+  border-color: var(--lh-line-strong);
+  background: var(--lh-card-hover);
+}
+
+.lh-bot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lazy-hub-page .nhan-vat h3 {
+  font-size: 18px;
+  font-weight: 720;
+  margin: 0;
+}
+
+.lazy-hub-page .nhan-vat .vai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--lh-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lh-y);
+  background: var(--lh-y-soft);
+  border: 1px solid var(--lh-y-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lazy-hub-page .nhan-vat:nth-child(3n+2) .vai {
+  color: var(--lh-pink);
+  background: var(--lh-pink-soft);
+  border-color: var(--lh-pink-border);
+}
+
+.lazy-hub-page .nhan-vat:nth-child(3n) .vai {
+  color: var(--lh-violet);
+  background: rgba(151, 145, 255, 0.12);
+  border-color: rgba(151, 145, 255, 0.34);
+}
+
+.lazy-hub-page .nhan-vat p {
+  font-size: 14.8px;
+  line-height: 1.52;
+  color: var(--lh-soft);
+}
+
+/* ── LỜI MỜI CLOSING CTA ── */
+.lazy-hub-page .loi-moi {
+  background: radial-gradient(ellipse 70% 80% at 50% 0%, #211f2b, transparent 72%);
+}
+
+.lazy-hub-page .loi-moi .the {
+  text-align: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 12px 0 8px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.lazy-hub-page .loi-moi h2 {
+  margin-bottom: 14px;
+}
+
+.lazy-hub-page .loi-moi p {
+  font-size: 17.5px;
+  margin: 0 auto 26px;
+  max-width: 600px;
+}
+
+.lazy-hub-page .nut-hang {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ── FOOTER ── */
+footer.lh-footer {
+  border-top: 1px solid var(--lh-line-soft);
+  background: #0d0e13;
+  padding: 28px 0;
+}
+
+.lazy-hub-page .footer-inner {
+  width: min(var(--lh-max), 92%);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.lazy-hub-page .footer-copy {
+  font-size: 14px;
+  color: var(--lh-dim);
+  margin: 0;
+}
+
+.lazy-hub-page .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lazy-hub-page .footer-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lh-soft);
+}
+
+.lazy-hub-page .footer-links a:hover {
+  color: var(--lh-y);
+}
+
+/* ==========================================================================
+   CATALOGUE PAGE (bai-viet/index.html)
+   ========================================================================== */
+.lazy-hub-page main.lag-catalogue {
+  width: min(var(--lh-max), 92%);
+  max-width: var(--lh-max);
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+
+.lh-cat-section {
+  padding: 40px 0 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--lh-line-soft);
+}
+
+.lh-filter-panel {
+  background: var(--lh-surface);
+  border: 1px solid var(--lh-line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lh-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lazy-hub-page .lag-search {
+  display: block;
+  width: 100%;
+}
+
+.lazy-hub-page .lag-search input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--lh-line-strong);
+  border-radius: var(--lh-radius-sm);
+  background: var(--lh-bg);
+  color: var(--lh-ink);
+  font: inherit;
+  font-size: 15.5px;
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+.lazy-hub-page .lag-search input::placeholder {
+  color: var(--lh-dim);
+}
+
+.lazy-hub-page .lag-search input:focus {
+  outline: none;
+  border-color: var(--lh-y);
+}
+
+.lazy-hub-page .lag-results {
+  font-family: var(--lh-mono);
+  font-size: 13.5px;
+  color: var(--lh-soft);
+}
+
+.lazy-hub-catalogue ul.lag-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.lazy-hub-catalogue .lag-card {
+  position: relative;
+  display: block;
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: var(--lh-radius);
+  box-shadow: none;
+  margin: 0;
+  padding: 22px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.lazy-hub-catalogue .lag-card:hover {
+  border-color: var(--lh-y);
+  background: var(--lh-card-hover);
+  transform: translateY(-2px);
+}
+
+.lazy-hub-catalogue .lag-card:has(.lag-pin) {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #25231b, #191b22);
+  border-color: var(--lh-y-border);
+}
+
+.lazy-hub-catalogue .lag-pin {
+  display: block;
+  width: fit-content;
+  background: var(--lh-y);
+  color: var(--lh-y-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 2px 11px;
+  margin: 0 0 10px;
+  font-family: var(--lh-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lazy-hub-catalogue .lag-card time {
+  display: inline-block;
+  font-family: var(--lh-mono);
+  font-size: 12.5px;
+  color: var(--lh-dim);
+  margin: 0 10px 4px 0;
+  vertical-align: middle;
+}
+
+.lazy-hub-catalogue .lag-cap {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--lh-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--lh-line-strong);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 0 0 4px 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--lh-soft);
+  vertical-align: middle;
+}
+
+.lazy-hub-catalogue .lag-card h3 {
+  font-size: 19px;
+  line-height: 1.32;
+  margin: 12px 0 8px;
+}
+
+.lazy-hub-catalogue .lag-card a {
+  color: var(--lh-ink);
+  font-weight: 720;
+}
+
+.lazy-hub-catalogue .lag-card a:hover {
+  color: var(--lh-y);
+}
+
+.lazy-hub-catalogue .lag-card p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.55;
+  color: var(--lh-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   VIDEO PAGE (video/index.html)
+   ========================================================================== */
+.lazy-hub-video .lh-video-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.lazy-hub-video .lh-video-topics a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: rgba(25, 27, 34, 0.9);
+  border: 1px solid var(--lh-line-strong);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--lh-ink);
+}
+
+.lazy-hub-video .lh-video-topics a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lh-y);
+}
+
+.lazy-hub-video .lh-video-topics a:nth-child(2)::before {
+  background: var(--lh-pink);
+}
+
+.lazy-hub-video .lh-video-topics a:nth-child(3)::before {
+  background: var(--lh-violet);
+}
+
+.lazy-hub-video .lh-video-topics a:hover {
+  background: var(--lh-y);
+  border-color: var(--lh-y);
+  color: var(--lh-y-ink);
+}
+
+.lazy-hub-video .lh-video-topics a:hover::before {
+  background: var(--lh-y-ink);
+}
+
+.lazy-hub-video main.lh-video-main {
+  width: min(var(--lh-max), 92%);
+  margin: 0 auto;
+  padding: 12px 0 72px;
+}
+
+.lazy-hub-video main section {
+  scroll-margin-top: 84px;
+  padding: 44px 0 12px;
+  border-top: 1px solid var(--lh-line-soft);
+}
+
+.lazy-hub-video main section:first-of-type {
+  border-top: 0;
+}
+
+.lh-video-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.lh-video-sec-num {
+  font-family: var(--lh-mono);
+  font-size: 13px;
+  color: var(--lh-y);
+  margin-right: 10px;
+}
+
+.lazy-hub-video .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 345px), 1fr));
+  gap: 16px;
+}
+
+.lazy-hub-video .card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  background: var(--lh-card);
+  border: 1px solid var(--lh-line);
+  border-radius: var(--lh-radius);
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.lazy-hub-video .card:hover,
+.lazy-hub-video .card:focus-visible {
+  background: var(--lh-card-hover);
+  border-color: var(--lh-y);
+  transform: translateY(-2px);
+}
+
+.lazy-hub-video .card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  background: #0c0d12;
+  border-right: 1px solid var(--lh-line-soft);
+}
+
+.lazy-hub-video .copy {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lazy-hub-video .copy h3 {
+  font-size: 17.5px;
+  line-height: 1.28;
+  color: var(--lh-ink);
+}
+
+.lazy-hub-video .copy p {
+  font-size: 14.2px;
+  line-height: 1.5;
+  color: var(--lh-soft);
+}
+
+.lazy-hub-video .copy b {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lh-y);
+  background: var(--lh-y-soft);
+  border: 1px solid var(--lh-y-border);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lazy-hub-video .card:hover .copy b,
+.lazy-hub-video .card:focus-visible .copy b {
+  background: var(--lh-y);
+  color: var(--lh-y-ink);
+}
+
+.lh-end-banner {
+  margin-top: 48px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #21212b, #15161d);
+  border: 1px solid var(--lh-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lh-end-banner p {
+  font-size: 15.5px;
+  color: var(--lh-soft);
+  margin-top: 4px;
+}
+
+.lh-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .lh-pillars,
+  .lazy-hub-page .lag-capdo-grid,
+  .lazy-hub-page .guides-grid,
+  .lazy-hub-page .doi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lazy-hub-page .quy-trinh {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lazy-hub-page .quy-trinh li:not(:last-child)::after {
+    display: none;
+  }
+
+  .lh-consult-card,
+  .lh-latest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  html body.lazy-hub-page {
+    font-size: 16px;
+  }
+
+  .lh-hero {
+    padding: 56px 0 36px;
+  }
+
+  .lh-hero--compact {
+    padding: 40px 0 28px;
+  }
+
+  .lh-hero-art::before {
+    width: 1020px;
+    background-size: 1020px auto;
+    left: 58%;
+  }
+
+  .lh-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lh-hero-actions .lh-btn {
+    width: 100%;
+  }
+
+  .lh-section {
+    padding: 44px 0;
+  }
+
+  .lh-pillars,
+  .lazy-hub-page .lag-capdo-grid,
+  .lazy-hub-page .quy-trinh,
+  .lazy-hub-page .guides-grid,
+  .lazy-hub-page .doi-grid,
+  .lazy-hub-catalogue ul.lag-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lazy-hub-page .ghim .the,
+  .lh-consult-card,
+  .lh-latest-main,
+  .lazy-hub-page .tong-hop .tom-tat,
+  .lh-filter-panel,
+  .lh-end-banner {
+    padding: 20px;
+  }
+
+  .lazy-hub-page .tong-hop ul.lag-list li {
+    padding: 14px 16px;
+  }
+
+  .lazy-hub-page .tong-hop ul.lag-list li .nhan {
+    position: static;
+    margin-right: 8px;
+    margin-bottom: 4px;
+    vertical-align: 1px;
+  }
+
+  .lazy-hub-video .card {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .lazy-hub-video .card img {
+    min-height: 166px;
+  }
+
+  .lazy-hub-video .copy {
+    padding: 13px 14px;
+  }
+
+  .lazy-hub-page .nut-hang {
+    flex-direction: column;
+  }
+
+  .lazy-hub-page .nut-hang .btn {
+    width: 100%;
+  }
+
+  .lazy-hub-page .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Lazy 10 reads the digest before the list in source order. */
+.lazy-hub-page .lh-latest-main { order: -1; }

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 540" fill="none">
+  <g transform="translate(-80 160) skewY(-16)">
+    <!-- Track 1 -->
+    <path d="M0 0h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(20 15)" opacity=".72">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">01 · Viết Spec</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">02 · Bot Review</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">03 · Bot Dev</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">04 · Test ẩn</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Track 2 -->
+    <path d="M0 64h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(184 79)" opacity=".70">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Claude / GPT</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Chấm chéo hãng</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">05 · Go-live</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Chạy thật</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Track 3 -->
+    <path d="M0 128h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(360 143)" opacity=".68">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Đội AI 50k</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">An toàn dữ liệu</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Tư vấn AI cá nhân</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Người duyệt</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Track 4 -->
+    <path d="M0 192h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(96 207)" opacity=".66">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Trực Zalo 24/7</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Học theo cấp độ</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Kỹ năng theo nghề</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Job tự động</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Track 5 -->
+    <path d="M0 256h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(278 271)" opacity=".60">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Tóm tắt họp</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Rà chỗ thiếu</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Bản ngắn 15 phút</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Kiểm bằng chứng</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Track 6 -->
+    <path d="M0 320h1880" stroke="#3c3a49" stroke-width="1"/>
+    <g transform="translate(48 335)" opacity=".52">
+      <g transform="translate(0 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Bà Cô · Điều phối</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(368 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffea47"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Rì viu · Chấm bài</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(736 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#ffa5e8"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Kiu-ây · Kiểm thử</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(1104 0)">
+        <rect width="236" height="36" rx="8" fill="#1d1e28" stroke="#4c4b5c"/>
+        <circle cx="18" cy="18" r="4" fill="#9791ff"/>
+        <text x="34" y="23" fill="#a8aab9" font-size="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Đép · Lập trình</text>
+        <path d="M236 18h130m-8-5 8 5-8 5" stroke="#6d6f80" stroke-width="1.2"/>
+      </g>
+    </g>
+  </g>
+</svg>

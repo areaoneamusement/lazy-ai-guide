@@ -7,38 +7,26 @@
 <meta name="description" content="Xem video ngắn về cách dùng AI để tóm tắt cuộc họp, soạn email và trả lời khách trên Zalo.">
 <link rel="stylesheet" href="../dieu-huong.css">
 <script defer src="../dieu-huong.js"></script>
-<style>
-body{margin:0;background:#fffaf4;color:#111;font:16px/1.5 system-ui,sans-serif}
-header{background:#ff90e8;border-bottom:2px solid}
-.wrap,main{max-width:1120px;margin:auto;padding:24px 18px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(36px,6vw,68px);line-height:1.15;letter-spacing:-.04em}
-header p{margin:12px 0 18px}
-a{color:inherit}
-.topics,.grid{display:flex;flex-wrap:wrap;gap:12px}
-.topics a,.card{background:white;border:2px solid;border-radius:6px;box-shadow:4px 4px #111;text-decoration:none}
-.topics a{padding:7px 12px;font-weight:700}
-section{scroll-margin-top:88px;margin-bottom:38px}
-h2{margin-bottom:16px;font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:20px}
-.card{display:grid;grid-template-columns:33% 1fr;overflow:hidden}
-.card:hover,.topics a:hover,.card:focus-visible{background:#fff3a5}
-img{display:block;width:100%;height:auto;align-self:center}
-.copy{padding:14px;display:flex;flex-direction:column;gap:10px}
-h3{font-size:18px;line-height:1.25}
-.copy p{font-size:15px}
-b{margin-top:auto;background:#ffe600;align-self:flex-start;font-size:14px;padding:4px 8px}
-</style>
+<link rel="stylesheet" href="../lazy-hub.css">
 </head>
-<body>
-<nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav>
-<header><div class="wrap">
+<body class="lazy-hub-page lazy-hub-video">
+<nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav>
+<header class="lh-hero lh-hero--compact">
+<div class="lh-hero-art" aria-hidden="true"></div>
+<div class="lh-wrap">
+<div class="lh-hero-center">
+<span class="lh-pill">Video ngắn · Facebook Reels</span>
 <h1>Video Lazy AI</h1>
-<p>19 video ngắn • Chọn một tình huống để mở Reel trực tiếp trên Facebook.</p>
-<div class="topics"><a href="#tet">Tết bận rộn</a><a href="#van-phong">AI ở văn phòng</a><a href="#khach-hang">Chăm sóc khách hàng</a></div>
-</div></header>
-<main>
-<section id="tet"><h2>Tết bận rộn</h2>
+<p class="lh-hero-lead">19 video ngắn • Chọn một tình huống để mở Reel trực tiếp trên Facebook.</p>
+<div class="topics lh-video-topics"><a href="#tet">Tết bận rộn</a><a href="#van-phong">AI ở văn phòng</a><a href="#khach-hang">Chăm sóc khách hàng</a></div>
+</div>
+</div>
+</header>
+<main class="lh-video-main">
+<section id="tet">
+<div class="lh-video-sec-head">
+<h2><span class="lh-video-sec-num">01</span>Tết bận rộn</h2>
+</div>
 <div class="grid">
 <a class="card" href="https://www.facebook.com/reel/2360074941509269/" target="_blank" rel="noopener noreferrer">
   <img src="v040.jpg" width="252" height="448" loading="lazy" alt="">
@@ -69,7 +57,10 @@ b{margin-top:auto;background:#ffe600;align-self:flex-start;font-size:14px;paddin
   <div class="copy"><h3>Tìm giò cho mâm cỗ ngày 29 Tết</h3><p>Chị Lan nhắn ba cửa hàng. Thông tin nào giúp chị quyết định mua ngay?</p><b>▶ Xem trên Facebook</b></div>
 </a>
 </div></section>
-<section id="van-phong"><h2>AI ở văn phòng</h2>
+<section id="van-phong">
+<div class="lh-video-sec-head">
+<h2><span class="lh-video-sec-num">02</span>AI ở văn phòng</h2>
+</div>
 <div class="grid">
 <a class="card" href="https://www.facebook.com/reel/1714058773567684/" target="_blank" rel="noopener noreferrer">
   <img src="v031b.jpg" width="252" height="448" loading="lazy" alt="">
@@ -92,7 +83,10 @@ b{margin-top:auto;background:#ffe600;align-self:flex-start;font-size:14px;paddin
   <div class="copy"><h3>Họp xong, ai làm gì?</h3><p>Dùng câu lệnh ba dòng để tách đầu việc, người phụ trách và thời hạn từ ghi chú.</p><b>▶ Xem trên Facebook</b></div>
 </a>
 </div></section>
-<section id="khach-hang"><h2>Chăm sóc khách hàng</h2>
+<section id="khach-hang">
+<div class="lh-video-sec-head">
+<h2><span class="lh-video-sec-num">03</span>Chăm sóc khách hàng</h2>
+</div>
 <div class="grid">
 <a class="card" href="https://www.facebook.com/reel/2303980533505961/" target="_blank" rel="noopener noreferrer">
   <img src="v015.jpg" width="252" height="448" loading="lazy" alt="">
@@ -123,5 +117,14 @@ b{margin-top:auto;background:#ffe600;align-self:flex-start;font-size:14px;paddin
   <div class="copy"><h3>Khách hỏi giá lúc 11 giờ đêm</h3><p>Làm quen với trợ lý trực Zalo qua tình huống khách cần báo giá ngoài giờ.</p><b>▶ Xem trên Facebook</b></div>
 </a>
 </div></section>
-<a href="../bai-viet/">Đọc tất cả bài hướng dẫn →</a>
+<div class="lh-end-banner">
+<div>
+<h3>Muốn xem hướng dẫn chi tiết từng bước?</h3>
+<p>Đọc kho bài hướng dẫn kèm câu lệnh mẫu hoặc thử tìm bước tốn thời gian nhất trong công việc.</p>
+</div>
+<div class="lh-end-actions">
+<a class="lh-btn lh-btn--ghost" href="../bai-viet/">Đọc tất cả bài hướng dẫn →</a>
+<a class="lh-btn" href="../thiet-ke-ai-ca-nhan/">Tư vấn thiết kế AI cá nhân ↗</a>
+</div>
+</div>
 </main></body></html>

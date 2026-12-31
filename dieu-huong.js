@@ -6,10 +6,50 @@
     if (legacyStart) legacyStart.parentElement.textContent = 'Bắt đầu với Claude/GPT/Gemini';
     const toggle = nav.querySelector('.lag-toggle');
     const close = () => {nav.classList.remove('lag-open');toggle.setAttribute('aria-expanded','false');};
+    toggle.setAttribute('aria-label', 'Menu');
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) close(); });
+    nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) close(); });
+    nav.querySelectorAll('a').forEach(a => {
+      if (!a.hash && a.origin === location.origin && a.pathname === location.pathname)
+        a.setAttribute('aria-current','page');
+    });
     nav.classList.add('lag-enhanced'); toggle.hidden = false;
     toggle.addEventListener('click', () => {const open=toggle.getAttribute('aria-expanded')!=='true';nav.classList.toggle('lag-open',open);toggle.setAttribute('aria-expanded',String(open));});
     nav.addEventListener('keydown', e => {if(e.key==='Escape'){close();toggle.focus();}});
     nav.querySelectorAll('#lag-menu a').forEach(a=>a.addEventListener('click',close));
+  }
+  // Keep the original reading order and deep links, including with JavaScript off.
+  const article = document.querySelector('.lag-reader main');
+  const headings = article ? [...article.querySelectorAll(':scope > h2')] : [];
+  if (headings.length >= 3) {
+    const layout = document.createElement('div');
+    layout.className = 'lag-layout';
+    const contents = document.createElement('details');
+    contents.className = 'lag-contents';
+    contents.innerHTML = '<summary>Trong bài này</summary><nav aria-label="Trong bài này"></nav>';
+    const links = headings.map((heading, i) => {
+      if (!heading.id) heading.id = 'muc-' + (i + 1);
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      contents.lastChild.append(link);
+      return link;
+    });
+    article.before(layout);
+    layout.append(contents, article);
+    const wide = matchMedia('(min-width: 1150px)');
+    const resize = () => { contents.open = wide.matches; };
+    wide.addEventListener('change', resize);
+    resize();
+    function highlight() {
+      const current = headings.filter(h => h.getBoundingClientRect().top <= 150).length - 1;
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', highlight, { passive: true });
+    highlight();
   }
   const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
   document.querySelectorAll('[data-paginate]').forEach(list => {

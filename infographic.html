@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1080, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biến Máy Tính Thành Đội AI</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
@@ -10,15 +10,15 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  width: 1080px;
-  background: #FEFCF8;
+  width: 100%; max-width: 1080px;
+  background: #191b22;
   font-family: 'Inter', sans-serif;
-  color: #1a1a1a;
+  color: #f6f6fa;
   line-height: 1.5;
 }
 
 .container {
-  width: 1080px;
+  width: 100%; max-width: 1080px;
   padding: 40px 60px;
 }
 
@@ -26,7 +26,7 @@ body {
 .title-section {
   text-align: center;
   padding: 50px 0 30px;
-  border-bottom: 3px solid #1a1a1a;
+  border-bottom: 3px solid #40424f;
   margin-bottom: 40px;
 }
 .title-section h1 {
@@ -37,7 +37,7 @@ body {
 }
 .title-section .subtitle {
   font-size: 20px;
-  color: #666;
+  color: #c6cad7;
   font-weight: 400;
 }
 
@@ -74,7 +74,7 @@ body {
 .connector {
   width: 3px;
   height: 30px;
-  background: #1a1a1a;
+  background: #282932;
   margin: 0 auto;
   position: relative;
 }
@@ -85,7 +85,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   font-size: 12px;
-  color: #1a1a1a;
+  color: #f6f6fa;
 }
 
 /* Idea section */
@@ -94,7 +94,7 @@ body {
   border-radius: 16px;
   padding: 30px;
   text-align: center;
-  background: #fff;
+  background: #191b22;
 }
 .idea-illustration {
   display: flex;
@@ -113,24 +113,24 @@ body {
 .stick-figure .head {
   width: 24px;
   height: 24px;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 50%;
 }
 .stick-figure .body {
   font-size: 10px;
   font-weight: 600;
-  color: #666;
+  color: #c6cad7;
 }
 .computer-icon {
   width: 80px;
   height: 64px;
-  border: 3px solid #1a1a1a;
+  border: 3px solid #40424f;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32px;
-  background: #f5f5f0;
+  background: #191b22;
   position: relative;
 }
 .computer-icon::after {
@@ -141,7 +141,7 @@ body {
   transform: translateX(-50%);
   width: 40px;
   height: 3px;
-  background: #1a1a1a;
+  background: #282932;
   border-radius: 2px;
 }
 .idea-text {
@@ -151,7 +151,7 @@ body {
 }
 .idea-sub {
   font-size: 16px;
-  color: #666;
+  color: #c6cad7;
 }
 
 /* Prep section */
@@ -165,9 +165,9 @@ body {
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 12px;
-  background: #fff;
+  background: #191b22;
 }
 .prep-number {
   width: 40px;
@@ -192,7 +192,7 @@ body {
   font-weight: 700;
 }
 .prep-text .note {
-  color: #888;
+  color: #c6cad7;
   font-size: 14px;
 }
 
@@ -201,12 +201,12 @@ body {
   border: 2.5px solid #1a1a1a;
   border-radius: 16px;
   padding: 24px 28px;
-  background: #fff;
+  background: #191b22;
 }
 .step-label {
   display: inline-block;
-  background: #1a1a1a;
-  color: #FEFCF8;
+  background: #282932;
+  color: #f6f6fa;
   padding: 4px 16px;
   border-radius: 20px;
   font-size: 14px;
@@ -221,7 +221,7 @@ body {
 }
 .step-content {
   font-size: 16px;
-  color: #444;
+  color: #c6cad7;
 }
 .step-content li {
   list-style: none;
@@ -233,7 +233,7 @@ body {
   content: '→';
   position: absolute;
   left: 0;
-  color: #1a1a1a;
+  color: #f6f6fa;
   font-weight: 700;
 }
 
@@ -252,11 +252,11 @@ body {
   padding: 6px 12px;
   border: 1.5px solid #1a1a1a;
   border-radius: 8px;
-  background: #f5f5f0;
+  background: #191b22;
 }
 .bot-arrow {
   font-size: 16px;
-  color: #1a1a1a;
+  color: #f6f6fa;
   text-align: center;
 }
 .bot-model {
@@ -264,9 +264,9 @@ body {
   padding: 6px 12px;
   border: 1.5px solid #3B82F6;
   border-radius: 8px;
-  color: #3B82F6;
+  color: #95c3ff;
   font-weight: 600;
-  background: #EFF6FF;
+  background: #202437;
 }
 
 /* Flow */
@@ -280,20 +280,20 @@ body {
 }
 .flow-node {
   padding: 10px 16px;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
-  background: #fff;
+  background: #191b22;
 }
 .flow-node.highlight {
-  background: #1a1a1a;
-  color: #FEFCF8;
+  background: #282932;
+  color: #f6f6fa;
 }
 .flow-arrow {
   font-size: 20px;
-  color: #1a1a1a;
+  color: #f6f6fa;
 }
 
 /* Comparison */
@@ -303,7 +303,7 @@ body {
   gap: 20px;
 }
 .compare-col {
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 14px;
   overflow: hidden;
 }
@@ -315,13 +315,13 @@ body {
   letter-spacing: 0.5px;
 }
 .compare-col.vps .compare-header {
-  background: #F3F4F6;
-  border-bottom: 2px solid #1a1a1a;
+  background: #191b22;
+  border-bottom: 2px solid #40424f;
 }
 .compare-col.hermes .compare-header {
-  background: #1a1a1a;
-  color: #FEFCF8;
-  border-bottom: 2px solid #1a1a1a;
+  background: #282932;
+  color: #f6f6fa;
+  border-bottom: 2px solid #40424f;
 }
 .compare-body {
   padding: 16px;
@@ -340,13 +340,13 @@ body {
 .shared-features {
   text-align: center;
   padding: 14px;
-  background: #F0FDF4;
-  border: 2px solid #22C55E;
+  background: #192a26;
+  border: 2px solid #40424f;
   border-radius: 10px;
   margin-top: 16px;
   font-size: 15px;
   font-weight: 600;
-  color: #166534;
+  color: #88e6c2;
 }
 
 /* Pros/Cons */
@@ -360,19 +360,19 @@ body {
   padding: 20px;
 }
 .pros-col {
-  border: 2px solid #22C55E;
-  background: #F0FDF4;
+  border: 2px solid #40424f;
+  background: #192a26;
 }
 .cons-col {
-  border: 2px solid #F59E0B;
-  background: #FFFBEB;
+  border: 2px solid #40424f;
+  background: #2c2227;
 }
 .pros-col h3, .cons-col h3 {
   font-size: 18px;
   margin-bottom: 12px;
 }
-.pros-col h3 { color: #166534; }
-.cons-col h3 { color: #92400E; }
+.pros-col h3 { color: #88e6c2; }
+.cons-col h3 { color: #ffa5ba; }
 .pros-col li, .cons-col li {
   list-style: none;
   padding: 5px 0;
@@ -383,17 +383,17 @@ body {
 .footer {
   text-align: center;
   padding: 30px 0 20px;
-  border-top: 2px solid #1a1a1a;
+  border-top: 2px solid #40424f;
   margin-top: 30px;
   font-size: 14px;
-  color: #888;
+  color: #c6cad7;
 }
 .footer strong {
-  color: #1a1a1a;
+  color: #f6f6fa;
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="dieu-huong.css"><script defer src="dieu-huong.js"></script></head>
+<body class="lag-guide"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="./">Lazy AI Guide</a><a class="lag-start" href="./bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="./#tong-hop">Mới nhất</a><a href="./video/">Video</a><a href="./bai-viet/">Tất cả bài</a><a href="./thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="./#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 <div class="container">
 
   <!-- TITLE -->
@@ -532,7 +532,7 @@ body {
         <div class="bot-arrow">→</div>
         <div class="bot-model">DeepSeek</div>
       </div>
-      <p style="text-align: center; margin-top: 12px; font-size: 14px; color: #888;">Mỗi bot 1 chuyên môn — giỏi hơn 1 bot làm tất cả</p>
+      <p style="text-align: center; margin-top: 12px; font-size: 14px; color: #c6cad7;">Mỗi bot 1 chuyên môn — giỏi hơn 1 bot làm tất cả</p>
     </div>
   </div>
 
@@ -573,7 +573,7 @@ body {
         <div class="flow-arrow">→</div>
         <div class="flow-node">👤 Bạn</div>
       </div>
-      <p style="font-size: 16px; color: #666; margin-top: 8px;">Bạn chỉ cần nói với đội trưởng — nó tự phân việc cho chuyên gia</p>
+      <p style="font-size: 16px; color: #c6cad7; margin-top: 8px;">Bạn chỉ cần nói với đội trưởng — nó tự phân việc cho chuyên gia</p>
     </div>
   </div>
 
@@ -650,7 +650,7 @@ body {
   <!-- FOOTER -->
   <div class="footer">
     <strong>Hermes Agent</strong> — Mã nguồn mở · hermes-agent.nousresearch.com<br>
-    <span style="font-size: 12px; color: #aaa;">Setup bởi Đội Hermes "Sân 7" · 2026</span>
+    <span style="font-size: 12px; color: #c6cad7;">Setup bởi Đội Hermes "Sân 7" · 2026</span>
   </div>
 
 </div>

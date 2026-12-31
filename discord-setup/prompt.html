@@ -16,9 +16,9 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  background: #FEFCF8;
+  background: #191b22;
   font-family: 'Inter', sans-serif;
-  color: #1a1a1a;
+  color: #f6f6fa;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -26,7 +26,7 @@ body {
 
 /* Nav */
 .nav {
-  background: #1a1a1a;
+  background: #282932;
   padding: 14px 24px;
   display: flex;
   align-items: center;
@@ -41,19 +41,19 @@ body {
   transition: color 0.2s;
 }
 .nav a:hover, .nav a.active {
-  color: #fff;
+  color: #f6f6fa;
 }
 .nav .brand {
   font-weight: 800;
   font-size: 15px;
-  color: #fff;
+  color: #f6f6fa;
   margin-right: auto;
 }
 
 /* Hero */
 .hero {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  color: #fff;
+  background: linear-gradient(135deg,#352c42,#222431);
+  color: #f6f6fa;
   text-align: center;
   padding: 48px 24px 40px;
 }
@@ -93,8 +93,8 @@ body {
   .mode-intro { grid-template-columns: 1fr; }
 }
 .mode-card {
-  background: #fff;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 12px;
   padding: 24px;
 }
@@ -105,7 +105,7 @@ body {
 }
 .mode-card p {
   font-size: 14px;
-  color: #555;
+  color: #c6cad7;
   line-height: 1.5;
 }
 
@@ -113,7 +113,7 @@ body {
 .tabs {
   display: flex;
   gap: 0;
-  border-bottom: 2px solid #E5E5E5;
+  border-bottom: 2px solid #40424f;
   margin-bottom: 0;
 }
 .tab-btn {
@@ -123,17 +123,17 @@ body {
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: #888;
+  color: #c6cad7;
   cursor: pointer;
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
   transition: color 0.2s, border-color 0.2s;
 }
 .tab-btn:hover {
-  color: #1a1a1a;
+  color: #f6f6fa;
 }
 .tab-btn.active {
-  color: #1a1a1a;
+  color: #f6f6fa;
   border-bottom-color: #4F46E5;
 }
 
@@ -174,12 +174,12 @@ body {
 }
 .btn:active { transform: scale(0.97); }
 .btn-copy {
-  background: #4F46E5;
-  color: #fff;
+  background: #403446;
+  color: #f6f6fa;
 }
-.btn-copy:hover { background: #4338CA; }
+.btn-copy:hover { background: #403446; }
 .btn-copy.copied {
-  background: #059669;
+  background: #235647;
 }
 .btn-download {
   background: rgba(255,255,255,0.15);
@@ -189,8 +189,8 @@ body {
   background: rgba(255,255,255,0.25);
 }
 .prompt-box {
-  background: #1a1a1a;
-  color: #d4d4d4;
+  background: #282932;
+  color: #c6cad7;
   padding: 20px;
   border-radius: 0 0 10px 10px;
   overflow-x: auto;
@@ -209,18 +209,18 @@ body {
   margin-top: auto;
   text-align: center;
   padding: 24px;
-  border-top: 1px solid #E5E5E5;
+  border-top: 1px solid #40424f;
   font-size: 13px;
-  color: #aaa;
+  color: #c6cad7;
 }
 .footer a {
-  color: #4F46E5;
+  color: #b8caff;
   text-decoration: none;
   font-weight: 600;
 }
 </style>
 <!-- LAG:ASSETS START --><link rel="stylesheet" href="../dieu-huong.css"><script defer src="../dieu-huong.js"></script><!-- LAG:ASSETS END --></head>
-<body><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="☰" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../bai-viet/">Tất cả bài</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
+<body class="lag-guide"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="../">Lazy AI Guide</a><a class="lag-start" href="../bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="../#tong-hop">Mới nhất</a><a href="../video/">Video</a><a href="../bai-viet/">Tất cả bài</a><a href="../thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="../#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 
 
 

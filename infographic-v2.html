@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1080, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biến Máy Tính Thành Đội AI — Hướng Dẫn Chi Tiết</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -10,16 +10,16 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  width: 1080px;
-  background: #FEFCF8;
+  width: 100%; max-width: 1080px;
+  background: #191b22;
   font-family: 'Inter', sans-serif;
-  color: #1a1a1a;
+  color: #f6f6fa;
   line-height: 1.6;
   font-size: 16px;
 }
 
 .container {
-  width: 1080px;
+  width: 100%; max-width: 1080px;
   padding: 50px 60px;
 }
 
@@ -27,7 +27,7 @@ body {
 .title-section {
   text-align: center;
   padding: 40px 0 30px;
-  border-bottom: 3px solid #1a1a1a;
+  border-bottom: 3px solid #40424f;
   margin-bottom: 40px;
 }
 .title-section h1 {
@@ -39,13 +39,13 @@ body {
 }
 .title-section .subtitle {
   font-size: 20px;
-  color: #666;
+  color: #c6cad7;
   font-weight: 400;
   margin-bottom: 6px;
 }
 .title-section .tagline {
   font-size: 15px;
-  color: #999;
+  color: #c6cad7;
   font-style: italic;
 }
 
@@ -59,13 +59,13 @@ body {
   gap: 14px;
   margin-bottom: 18px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #E5E5E5;
+  border-bottom: 2px solid #40424f;
 }
 .section-number {
   width: 48px;
   height: 48px;
-  background: #1a1a1a;
-  color: #fff;
+  background: #282932;
+  color: #f6f6fa;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -74,11 +74,11 @@ body {
   font-weight: 700;
   flex-shrink: 0;
 }
-.section-number.green { background: #16A34A; }
-.section-number.blue { background: #2563EB; }
-.section-number.purple { background: #7C3AED; }
-.section-number.orange { background: #EA580C; }
-.section-number.red { background: #DC2626; }
+.section-number.green { background: #235647; }
+.section-number.blue { background: #403446; }
+.section-number.purple { background: #403446; }
+.section-number.orange { background: #235647; }
+.section-number.red { background: #403446; }
 .section-title {
   font-size: 26px;
   font-weight: 700;
@@ -87,34 +87,34 @@ body {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #888;
+  color: #c6cad7;
   margin-top: 2px;
 }
 
 /* ===== CONTENT BLOCKS ===== */
 .content-box {
-  background: #fff;
-  border: 2px solid #E5E5E5;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 14px;
   padding: 24px 28px;
   margin-bottom: 16px;
 }
 .content-box.highlight {
-  border-color: #2563EB;
-  background: #F0F7FF;
+  border-color: #41434f;
+  background: #202437;
 }
 .content-box.warning {
-  border-color: #F59E0B;
-  background: #FFFBEB;
+  border-color: #41434f;
+  background: #2c2227;
 }
 .content-box.success {
-  border-color: #16A34A;
-  background: #F0FDF4;
+  border-color: #41434f;
+  background: #192a26;
 }
 .content-box.dark {
-  background: #1a1a1a;
-  color: #E5E5E5;
-  border-color: #333;
+  background: #282932;
+  color: #c6cad7;
+  border-color: #41434f;
 }
 
 .content-box h3 {
@@ -126,11 +126,11 @@ body {
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #444;
+  color: #c6cad7;
 }
 .content-box p {
   margin-bottom: 10px;
-  color: #444;
+  color: #c6cad7;
 }
 .content-box ul {
   list-style: none;
@@ -145,15 +145,15 @@ body {
   position: absolute;
   left: 0;
   font-weight: 700;
-  color: #2563EB;
+  color: #b8caff;
 }
-.content-box.warning ul li::before { color: #F59E0B; }
-.content-box.success ul li::before { color: #16A34A; }
+.content-box.warning ul li::before { color: #f59e0b; }
+.content-box.success ul li::before { color: #88e6c2; }
 
 /* ===== CODE BLOCKS ===== */
 .code-block {
-  background: #1E293B;
-  color: #E2E8F0;
+  background: #1e293b;
+  color: #c6cad7;
   padding: 16px 20px;
   border-radius: 10px;
   font-family: 'JetBrains Mono', monospace;
@@ -164,29 +164,29 @@ body {
   white-space: pre-wrap;
   word-break: break-all;
 }
-.code-block .comment { color: #64748B; }
-.code-block .cmd { color: #38BDF8; }
-.code-block .string { color: #A5F3FC; }
-.code-block .highlight-line { color: #FBBF24; }
+.code-block .comment { color: #b8caff; }
+.code-block .cmd { color: #38bdf8; }
+.code-block .string { color: #a5f3fc; }
+.code-block .highlight-line { color: #fbbf24; }
 
 /* ===== CONNECTOR ===== */
 .connector {
   width: 3px;
   height: 28px;
-  background: #D4D4D4;
+  background: #191b22;
   margin: 0 auto;
 }
 .connector-arrow {
   text-align: center;
   font-size: 20px;
-  color: #D4D4D4;
+  color: #c6cad7;
   margin: -6px 0;
 }
 
 /* ===== DIAGRAM ===== */
 .diagram-box {
-  background: #F8FAFC;
-  border: 2px solid #E2E8F0;
+  background: #191b22;
+  border: 2px solid #40424f;
   border-radius: 14px;
   padding: 24px;
   margin: 12px 0;
@@ -201,28 +201,28 @@ body {
 }
 .flow-node {
   padding: 10px 16px;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #40424f;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   text-align: center;
-  background: #fff;
+  background: #191b22;
 }
 .flow-node.dark {
-  background: #1a1a1a;
-  color: #fff;
+  background: #282932;
+  color: #f6f6fa;
 }
 .flow-node.blue {
-  background: #EFF6FF;
-  border-color: #2563EB;
-  color: #1E40AF;
+  background: #202437;
+  border-color: #41434f;
+  color: #b8caff;
 }
 .flow-node.green {
-  background: #F0FDF4;
-  border-color: #16A34A;
-  color: #166534;
+  background: #192a26;
+  border-color: #41434f;
+  color: #88e6c2;
 }
-.flow-arrow { font-size: 18px; color: #666; }
+.flow-arrow { font-size: 18px; color: #c6cad7; }
 
 /* ===== COMPARISON ===== */
 .comparison-grid {
@@ -232,7 +232,7 @@ body {
   margin: 12px 0;
 }
 .compare-col {
-  border: 2px solid #E5E5E5;
+  border: 2px solid #40424f;
   border-radius: 14px;
   overflow: hidden;
 }
@@ -243,13 +243,13 @@ body {
   text-align: center;
 }
 .compare-col.left .compare-header {
-  background: #F3F4F6;
-  border-bottom: 2px solid #E5E5E5;
+  background: #191b22;
+  border-bottom: 2px solid #40424f;
 }
 .compare-col.right .compare-header {
-  background: #1a1a1a;
-  color: #fff;
-  border-bottom: 2px solid #1a1a1a;
+  background: #282932;
+  color: #f6f6fa;
+  border-bottom: 2px solid #40424f;
 }
 .compare-body {
   padding: 16px;
@@ -268,7 +268,7 @@ body {
   font-size: 15px;
 }
 .data-table th {
-  background: #F3F4F6;
+  background: #191b22;
   padding: 10px 14px;
   text-align: left;
   font-weight: 600;
@@ -280,7 +280,7 @@ body {
   vertical-align: top;
 }
 .data-table tr:nth-child(even) td {
-  background: #FAFAFA;
+  background: #191b22;
 }
 
 /* ===== CALLOUT ===== */
@@ -294,15 +294,15 @@ body {
   align-items: flex-start;
 }
 .callout.info {
-  background: #EFF6FF;
+  background: #202437;
   border: 1.5px solid #93C5FD;
 }
 .callout.tip {
-  background: #F0FDF4;
+  background: #192a26;
   border: 1.5px solid #86EFAC;
 }
 .callout.warn {
-  background: #FFFBEB;
+  background: #2c2227;
   border: 1.5px solid #FCD34D;
 }
 .callout-icon {
@@ -319,26 +319,26 @@ body {
   margin: 12px 0;
 }
 .choice-card {
-  border: 2px solid #E5E5E5;
+  border: 2px solid #40424f;
   border-radius: 12px;
   padding: 18px;
   text-align: center;
-  background: #fff;
+  background: #191b22;
 }
 .choice-card.recommended {
-  border-color: #2563EB;
-  background: #F0F7FF;
+  border-color: #41434f;
+  background: #202437;
 }
 .choice-card .emoji { font-size: 36px; margin-bottom: 8px; }
 .choice-card .name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
-.choice-card .desc { font-size: 13px; color: #666; }
-.choice-card .price { font-size: 14px; font-weight: 600; color: #2563EB; margin-top: 6px; }
+.choice-card .desc { font-size: 13px; color: #c6cad7; }
+.choice-card .price { font-size: 14px; font-weight: 600; color: #b8caff; margin-top: 6px; }
 
 /* ===== STEP LABEL ===== */
 .step-label {
   display: inline-block;
-  background: #1a1a1a;
-  color: #fff;
+  background: #282932;
+  color: #f6f6fa;
   padding: 4px 14px;
   border-radius: 20px;
   font-size: 13px;
@@ -346,9 +346,9 @@ body {
   letter-spacing: 0.5px;
   margin-bottom: 10px;
 }
-.step-label.blue { background: #2563EB; }
-.step-label.green { background: #16A34A; }
-.step-label.orange { background: #EA580C; }
+.step-label.blue { background: #403446; }
+.step-label.green { background: #235647; }
+.step-label.orange { background: #235647; }
 
 /* ===== PREREQ ===== */
 .prereq {
@@ -356,13 +356,13 @@ body {
   gap: 8px;
   align-items: center;
   padding: 8px 14px;
-  background: #FEF3C7;
+  background: #2c2227;
   border-radius: 8px;
   font-size: 14px;
   margin-bottom: 12px;
 }
 .prereq .icon { font-size: 16px; }
-.prereq .text { color: #92400E; font-weight: 500; }
+.prereq .text { color: #ffa5ba; font-weight: 500; }
 
 /* ===== TWO COL ===== */
 .two-col {
@@ -375,31 +375,31 @@ body {
 .footer {
   text-align: center;
   padding: 30px 0 10px;
-  border-top: 2px solid #E5E5E5;
+  border-top: 2px solid #40424f;
   margin-top: 40px;
 }
 .footer .main { font-size: 15px; font-weight: 600; }
-.footer .sub { font-size: 13px; color: #999; margin-top: 4px; }
+.footer .sub { font-size: 13px; color: #c6cad7; margin-top: 4px; }
 
 /* ===== INLINE ===== */
 code {
   font-family: 'JetBrains Mono', monospace;
-  background: #F1F5F9;
+  background: #191b22;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 14px;
 }
 .bold { font-weight: 700; }
-.muted { color: #888; }
+.muted { color: #c6cad7; }
 .small { font-size: 14px; }
 mark {
-  background: #FEF08A;
+  background: #ffea47;
   padding: 1px 4px;
   border-radius: 3px;
 }
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="dieu-huong.css"><script defer src="dieu-huong.js"></script></head>
+<body class="lag-guide"><!-- LAG:NAV START --><nav class="lag-nav"><a class="lag-brand" href="./">Lazy AI Guide</a><a class="lag-start" href="./bat-dau-voi-claude/">Bắt đầu với Claude/GPT/Gemini</a><button class="lag-toggle" type="button" aria-label="Menu" aria-controls="lag-menu" aria-expanded="false" hidden>☰</button><div id="lag-menu"><a href="./#tong-hop">Mới nhất</a><a href="./video/">Video</a><a href="./bai-viet/">Tất cả bài</a><a href="./thiet-ke-ai-ca-nhan/">Thiết kế AI</a><a href="./#chung-minh">Chúng mình</a><a href="https://github.com/areaoneamusement/lazy-ai-guide">GitHub</a></div></nav><!-- LAG:NAV END -->
 <div class="container">
 
 <!-- ==================== TITLE ==================== -->
@@ -556,14 +556,14 @@ mark {
 
   <div class="diagram-box">
     <h4 style="text-align: center; margin-bottom: 14px;">🔄 CLIProxyAPI hoạt động như thế nào?</h4>
-    <p style="text-align: center; margin-bottom: 14px; color: #666;">Ví von: Giống như bạn thuê 1 người <span class="bold">đi dịch hộ</span>. App của bạn nói "tiếng OpenAI", CLIProxy dịch sang "tiếng Claude" rồi dùng tài khoản đăng ký của bạn để gửi đi.</p>
+    <p style="text-align: center; margin-bottom: 14px; color: #c6cad7;">Ví von: Giống như bạn thuê 1 người <span class="bold">đi dịch hộ</span>. App của bạn nói "tiếng OpenAI", CLIProxy dịch sang "tiếng Claude" rồi dùng tài khoản đăng ký của bạn để gửi đi.</p>
 
     <div class="flow-row">
       <div class="flow-node">🤖 Hermes<br><span class="small muted">gửi yêu cầu</span></div>
       <div class="flow-arrow">→</div>
-      <div class="flow-node dark">🔄 CLIProxyAPI<br><span class="small" style="color: #aaa;">chạy trên máy bạn<br>port 8317</span></div>
+      <div class="flow-node dark">🔄 CLIProxyAPI<br><span class="small" style="color: #c6cad7;">chạy trên máy bạn<br>port 8317</span></div>
       <div class="flow-arrow">→</div>
-      <div class="flow-node blue">☁️ Claude / GPT<br><span class="small" style="color:#1E40AF;">dùng token đăng ký<br>KHÔNG tốn thêm tiền</span></div>
+      <div class="flow-node blue">☁️ Claude / GPT<br><span class="small" style="color: #b8caff;">dùng token đăng ký<br>KHÔNG tốn thêm tiền</span></div>
     </div>
 
     <div style="text-align: center; margin-top: 14px;">
@@ -916,13 +916,13 @@ mark {
     <span class="step-label green">TEST</span>
     <h3>✅ Kiểm tra kết quả</h3>
     <p>Mở Discord → vào server → mention bot:</p>
-    <div class="code-block" style="background: #166534; color: #D1FAE5;"><span class="highlight-line">@Coordinator Xin chào! Giới thiệu bản thân đi</span>
+    <div class="code-block" style="background: #235647; color: #d1fae5;"><span class="highlight-line">@Coordinator Xin chào! Giới thiệu bản thân đi</span>
 
-<span class="comment" style="color: #86EFAC;"># Nếu bot trả lời = THÀNH CÔNG! 🎉🎉🎉</span>
-<span class="comment" style="color: #86EFAC;"># Nếu không trả lời → kiểm tra:</span>
-<span class="comment" style="color: #86EFAC;">#   1. Bot có online (chấm xanh) trên Discord không?</span>
-<span class="comment" style="color: #86EFAC;">#   2. Message Content Intent đã bật chưa?</span>
-<span class="comment" style="color: #86EFAC;">#   3. DISCORD_ALLOWED_USERS có đúng ID không?</span></div>
+<span class="comment" style="color: #88e6c2;"># Nếu bot trả lời = THÀNH CÔNG! 🎉🎉🎉</span>
+<span class="comment" style="color: #88e6c2;"># Nếu không trả lời → kiểm tra:</span>
+<span class="comment" style="color: #88e6c2;">#   1. Bot có online (chấm xanh) trên Discord không?</span>
+<span class="comment" style="color: #88e6c2;">#   2. Message Content Intent đã bật chưa?</span>
+<span class="comment" style="color: #88e6c2;">#   3. DISCORD_ALLOWED_USERS có đúng ID không?</span></div>
   </div>
 </div>
 
@@ -1084,7 +1084,7 @@ mark {
     </div>
     <div class="compare-col right">
       <div class="compare-header">🏠 Setup tại nhà (Hermes)</div>
-      <div class="compare-body" style="color: #1a1a1a;">
+      <div class="compare-body" style="color: #f6f6fa;">
         <ul>
           <li>🆓 Dùng máy có sẵn: $0 tiền server</li>
           <li>💬 Không cần biết Linux — quản lý qua Discord</li>
