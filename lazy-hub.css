@@ -126,7 +126,7 @@ html body.lazy-hub-page {
 }
 
 .lazy-hub-page main p,
-.lazy-hub-page header.lh-hero p {
+:where(.lazy-hub-page header.lh-hero) p {
   margin: 0;
   color: var(--lh-soft);
   text-wrap: pretty;
